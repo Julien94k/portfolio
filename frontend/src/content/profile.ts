@@ -136,24 +136,6 @@ export const tools: Tool[] = [
     stack: 'Python, Flask, WebSocket',
   },
   {
-    title: 'zip-solver',
-    description:
-      'Résout le puzzle Zip de LinkedIn à partir d’une capture d’écran : détection de la grille, des murs et des numéros, puis recherche du chemin.',
-    stack: 'Python, traitement d’image, Android',
-    image: {
-      src: '/images/zip-solver.webp',
-      caption: 'Une grille résolue : le chemin passe par les numéros dans l’ordre, sans traverser les murs.',
-      width: 314,
-      height: 309,
-    },
-  },
-  {
-    title: 'gamesolver',
-    description:
-      'Un bot qui joue à un jeu de type Mahjong à ma place : il lit l’écran, reconstruit le plateau et clique en évitant de perdre.',
-    stack: 'Python, vision par ordinateur',
-  },
-  {
     title: 'AI Radar',
     description:
       'Ma veille sur les modèles d’IA : annonces, prix et performances, avec des sources classées par fiabilité.',

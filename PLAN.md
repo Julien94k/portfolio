@@ -152,7 +152,7 @@ sur ce qui rend un portfolio de développeur efficace, puis appliquée ici.
       personnel : je me fabrique les outils qui me manquent
 - [x] Projets en premier, avec captures : Tima, ManGuessr, PianoLearn, JobRadar, ce portfolio
 - [x] Études de cas PianoLearn et JobRadar (sourcées sur leurs README)
-- [x] Section « petits outils » : ClipShare, zip-solver, gamesolver, AI Radar, et ce qui tourne sur le Pi
+- [x] Section « petits outils » : ClipShare, AI Radar, et ce qui tourne sur le Pi (zip-solver et gamesolver retirés en v5 : ils donnaient une image de tricheur)
 - [x] Recommandation de Mathilde Lorrain déplacée dans l'étude de cas Tima, rappel court sur l'accueil
 - [x] Nouvelle page `/parcours` : la version CV (expérience détaillée, compétences avec contexte, formation)
 - [x] Navigation : Projets, Parcours, Contact

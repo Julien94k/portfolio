@@ -426,9 +426,6 @@
 }
 
 .tool {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
   padding: 1.25rem 1.35rem;
 }
 
@@ -445,15 +442,6 @@
 .tool .tool-stack {
   margin: 0;
   font-size: 13px;
-}
-
-.tool img {
-  flex-shrink: 0;
-  width: 76px;
-  height: 76px;
-  object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px var(--trait);
 }
 
 /* ---------- Recommandation ---------- */
@@ -957,10 +945,5 @@
 
   .specs-grid dd {
     font-size: 1.75rem;
-  }
-
-  .tool img {
-    width: 60px;
-    height: 60px;
   }
 }

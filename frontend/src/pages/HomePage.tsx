@@ -133,21 +133,9 @@ export function HomePage() {
         <ul className="tools" data-reveal>
           {tools.map((tool) => (
             <li key={tool.title} className="tool">
-              <div>
-                <h3>{tool.title}</h3>
-                <p>{tool.description}</p>
-                <p className="tool-stack">{tool.stack}</p>
-              </div>
-              {tool.image && (
-                <img
-                  src={tool.image.src}
-                  alt={tool.image.caption}
-                  width={tool.image.width}
-                  height={tool.image.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
+              <h3>{tool.title}</h3>
+              <p>{tool.description}</p>
+              <p className="tool-stack">{tool.stack}</p>
             </li>
           ))}
         </ul>

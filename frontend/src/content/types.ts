@@ -59,7 +59,6 @@ export type Tool = {
   title: string
   description: string
   stack: string
-  image?: { src: string; caption: string; width: number; height: number }
 }
 
 /** Une compétence et l'endroit où je m'en suis réellement servi. */
