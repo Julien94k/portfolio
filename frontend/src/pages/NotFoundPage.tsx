@@ -2,7 +2,7 @@ import { Link } from '../router/router'
 
 export function NotFoundPage() {
   return (
-    <section className="not-found">
+    <section className="wrap not-found enter">
       <h1>Cette page n’existe pas</h1>
       <p>Le lien est peut-être ancien, ou mal recopié.</p>
       <p>

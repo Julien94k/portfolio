@@ -219,3 +219,33 @@ Ce brief prime sur la liste d'interdits de `docs/design.md`.
       par projet (étiquette, titre en deux temps, visuel), fiche du Pi, outils en tuiles, contact
 - [x] Études de cas, parcours et admin dans le même style
 - [x] Rendu contrôlé (mobile, ordinateur), Lighthouse, déploiement
+
+---
+
+# Version 5 : un portfolio de développeur, sobre et animé
+
+Retour de Julien sur la v4 : plus de visuel « iPhone Air », un rendu propre et professionnel, avec des
+animations, qui parte de vrais portfolios. Mouvement selon les skills d'Emil Kowalski.
+
+## Ce qu'on reprend des portfolios observés (24/10/2026)
+
+| Constat | Où |
+|---|---|
+| Fond blanc cassé, colonne étroite centrée, alignée à gauche | Emil Kowalski, Jakub Krehel, Paco Coursey |
+| Nom, puis rôle en gris ; texte gris, seuls les repères en noir | Emil Kowalski, Jakub Krehel |
+| Projets en liste ou en cartes, avec une phrase chacun | Jakub Krehel, Emil Kowalski |
+| Expérience en lignes : dates à gauche, poste à droite | Brittany Chiang |
+| Entrée en cascade au chargement, rien de plus voyant | Emil Kowalski |
+
+## Étapes
+
+- [x] Palette monochrome sur fond cassé, une couleur d'accent, voyant vert
+- [x] Accueil : pastille de disponibilité, nom, intro, cartes de projet (Tima en grand), expérience
+      et formation, fiche du Pi en direct, petits outils, recommandation, contact
+- [x] Études de cas, parcours, 404 et admin dans le même style
+- [x] `motion.css` : entrée en cascade, apparition au défilement (`useReveal`), appui, survol des
+      cartes, voyants, mesures du Pi, confirmation d'envoi ; mouvement réduit = fondus seulement
+- [x] Contrastes AA vérifiés, aucune animation hors `transform` / `opacity` / `filter`, CSP intacte
+- [x] Fond du haut de page : points sur halos, choisi parmi quatre maquettes
+- [x] Déploiement sur le Pi
+

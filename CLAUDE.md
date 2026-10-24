@@ -10,8 +10,9 @@ Plan suivi et état d'avancement : `PLAN.md`. Direction artistique et liste d'in
   de collègue, hormis Mathilde Lorrain (accord donné pour la citation).
 - **Ton** : vouvoiement envers le visiteur, première personne, phrases concrètes. Typographie
   française : espace fine insécable (U+202F) avant `: ; ? !`, apostrophe typographique `’`.
-- **Design** : clair, façon page produit Apple, à la demande de Julien. Suivre `docs/design.md`
-  (jetons de couleur, police Onest, titres en deux temps, visuels avant le texte).
+- **Design** : clair, sobre et animé, comme les portfolios de développeurs professionnels (plus de
+  style Apple, à la demande de Julien). Suivre `docs/design.md` (jetons, police Onest, cartes de
+  projet) ; tout le mouvement vit dans `frontend/src/styles/motion.css`.
 - **Commits** : sans trailer `Co-Authored-By` ni mention d'IA.
 - **Sécurité** : toute nouvelle route API doit être ajoutée explicitement à `SecurityConfig` et
   couverte par un test d'accès. Toute ressource tierce casse la CSP de `frontend/nginx/snippets/`.

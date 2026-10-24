@@ -4,8 +4,8 @@ import { Link } from '../router/router'
 /** La version CV du site, pour qui veut tout voir d'un coup. */
 export function ParcoursPage() {
   return (
-    <div className="parcours">
-      <header className="parcours-header">
+    <div className="wrap parcours">
+      <header className="parcours-header enter">
         <h1>Mon parcours</h1>
         <p className="lead">
           La version CV : expérience, compétences et formation. Les projets, eux, sont racontés{' '}
@@ -13,7 +13,7 @@ export function ParcoursPage() {
         </p>
       </header>
 
-      <section className="row" aria-labelledby="experience-titre">
+      <section className="row" data-reveal aria-labelledby="experience-titre">
         <h2 id="experience-titre" className="row-label">
           Expérience
         </h2>
@@ -40,7 +40,7 @@ export function ParcoursPage() {
         </div>
       </section>
 
-      <section className="row" aria-labelledby="competences-titre">
+      <section className="row" data-reveal aria-labelledby="competences-titre">
         <h2 id="competences-titre" className="row-label">
           Compétences
         </h2>
@@ -61,7 +61,7 @@ export function ParcoursPage() {
         </div>
       </section>
 
-      <section className="row" aria-labelledby="formation-titre">
+      <section className="row" data-reveal aria-labelledby="formation-titre">
         <h2 id="formation-titre" className="row-label">
           Formation
         </h2>

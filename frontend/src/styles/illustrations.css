@@ -1,20 +1,20 @@
-/* Illustrations dessinées en SVG : uniquement les couleurs du site, elles suivent le thème clair ou sombre. */
+/* Schémas dessinés en SVG, avec les couleurs du site : le noir du texte et la seule couleur d'accent. */
 
 .ill {
   display: block;
   width: 100%;
   height: auto;
-  font-family: var(--sans);
+  font-family: var(--police);
 }
 
 .ill-board {
-  fill: var(--bleu-clair);
+  fill: var(--accent-clair);
   stroke: var(--texte);
   stroke-width: 1.5;
 }
 
 .ill-hole {
-  fill: var(--blanc);
+  fill: var(--surface);
   stroke: var(--texte);
   stroke-width: 1.5;
 }
@@ -26,7 +26,7 @@
 }
 
 .ill-chip-text {
-  fill: var(--blanc);
+  fill: var(--surface);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -38,7 +38,7 @@
 
 .ill-port,
 .ill-paper {
-  fill: var(--blanc);
+  fill: var(--surface);
   stroke: var(--texte);
   stroke-width: 1.5;
   stroke-linejoin: round;
@@ -55,17 +55,17 @@
 
 .ill-accent-line {
   fill: none;
-  stroke: var(--bleu);
+  stroke: var(--accent);
   stroke-width: 2;
   stroke-linecap: round;
 }
 
 .ill-solid {
-  fill: var(--bleu);
+  fill: var(--accent);
 }
 
 .ill-solid-text {
-  fill: var(--blanc);
+  fill: var(--surface);
   font-size: 20px;
   font-weight: 700;
 }
@@ -75,7 +75,7 @@
 }
 
 .ill-mark {
-  fill: var(--ciel);
+  fill: var(--accent-pale);
 }
 
 .ill-empty {
@@ -93,7 +93,7 @@
 }
 
 .ill-sweep {
-  fill: var(--bleu);
+  fill: var(--accent);
   opacity: 0.16;
 }
 
@@ -111,8 +111,8 @@
 }
 
 .ill-dot-match {
-  fill: var(--bleu);
-  stroke: var(--ciel);
+  fill: var(--accent);
+  stroke: var(--accent-pale);
   stroke-width: 3;
 }
 
@@ -129,31 +129,4 @@
 .ill-small {
   fill: var(--texte-doux);
   font-size: 13px;
-}
-
-/* La diode d'activité clignote quand les mesures du Pi arrivent : le seul mouvement de la page. */
-.ill-led {
-  fill: var(--texte-doux);
-}
-
-.ill-led-live {
-  fill: var(--bleu);
-  animation: activite 2.4s ease-in-out infinite;
-}
-
-@keyframes activite {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.25;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ill-led-live {
-    animation: none;
-  }
 }

@@ -18,6 +18,8 @@ export type Education = {
   title: string
   organization: string
   detail?: string
+  /** Diplôme : repris dans le résumé de l'accueil, le reste ne figure que sur /parcours. */
+  degree?: boolean
 }
 
 /** Un paragraphe de texte, ou un court extrait de code avec sa légende. */

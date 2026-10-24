@@ -1,0 +1,221 @@
+/*
+ * Tout le mouvement du site, au même endroit. Règles suivies (skills d'Emil Kowalski) :
+ * - seulement transform, opacity et filter, qui ne recalculent pas la mise en page ;
+ * - ease-out franc pour ce qui entre, jamais ease-in ; rien ne part de scale(0) ;
+ * - ce qu'on voit une fois par visite peut prendre son temps, ce qu'on touche souvent est bref ;
+ * - survol réservé aux souris, mouvement réduit = fondus seulement, pas zéro.
+ */
+
+/* Entrée d'une page : le haut de page arrive en cascade, net après un léger flou. Animation CSS et non
+   JS, pour rester fluide pendant que le navigateur charge le reste. */
+@keyframes entree {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+}
+
+.enter > * {
+  animation: entree 700ms var(--ease-out) both;
+}
+
+.enter > :nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.enter > :nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.enter > :nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.enter > :nth-child(5) {
+  animation-delay: 280ms;
+}
+
+.enter > :nth-child(n + 6) {
+  animation-delay: 350ms;
+}
+
+/* Apparition au défilement, une seule fois. L'état caché n'existe que si le script l'a armé
+   (html[data-motion]) : sans JavaScript, tout reste visible. */
+/* La transition ne vaut que pour l'arrivée : armer l'état caché doit être instantané, sinon ce qui est
+   sous la ligne de flottaison s'effacerait en fondu au chargement. */
+html[data-motion] [data-reveal][data-visible] {
+  transition:
+    opacity 800ms var(--ease-out),
+    transform 800ms var(--ease-out);
+}
+
+html[data-motion] [data-reveal]:not([data-visible]) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Dans une grille, la seconde colonne suit la première d'un temps. */
+html[data-motion] .cards > [data-reveal][data-visible]:nth-child(odd):not(:first-child) {
+  transition-delay: 90ms;
+}
+
+/* Appui : le bouton cède un peu sous le doigt. */
+.button,
+.nav-link {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+.button:active:not(:disabled),
+.nav-link:active {
+  transform: scale(0.97);
+}
+
+/* Les cartes de projet : l'appareil se soulève, la flèche avance. Survol à la souris uniquement :
+   sur écran tactile, un toucher déclencherait un faux survol. */
+.card {
+  transition: transform 200ms var(--ease-out);
+}
+
+.card:has(.card-link:active) {
+  transform: scale(0.99);
+}
+
+.media > * {
+  transition: transform 500ms var(--ease-out);
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.3em;
+  transition: transform 200ms var(--ease-out);
+}
+
+.back .arrow {
+  margin: 0 0.3em 0 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .media > * {
+    transform: translateY(-6px);
+  }
+
+  .card:hover .arrow,
+  .lien:hover .arrow,
+  .next:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  .back:hover .arrow {
+    transform: translateX(-3px);
+  }
+}
+
+/* Voyant « en direct » : une onde qui s'élargit et s'efface, en continu, donc linéaire. */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vert);
+}
+
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--vert);
+  animation: onde 2s linear infinite;
+}
+
+@keyframes onde {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* Une mesure qui arrive ou change remplace les points de suspension par un fondu, au lieu de sauter. */
+@keyframes valeur {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+}
+
+.value {
+  display: inline-block;
+  animation: valeur 450ms var(--ease-out) both;
+}
+
+/* Confirmation d'envoi : moment rare, il peut se montrer. */
+@keyframes confirmation {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.form-success {
+  animation: confirmation 350ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes entree {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes valeur {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes confirmation {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .enter > * {
+    animation-duration: 300ms;
+  }
+
+  html[data-motion] [data-reveal][data-visible] {
+    transition: opacity 400ms ease;
+  }
+
+  html[data-motion] [data-reveal]:not([data-visible]) {
+    transform: none;
+  }
+
+  .card,
+  .media > *,
+  .arrow,
+  .button,
+  .nav-link {
+    transform: none !important;
+  }
+
+  .live-dot::after {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

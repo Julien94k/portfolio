@@ -1,15 +1,10 @@
-.contact-form {
-  max-width: 34rem;
-  margin: 0 auto;
-}
-
 .field {
   margin-bottom: 1rem;
 }
 
 .field label {
   display: block;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   margin-bottom: 0.4rem;
 }
@@ -26,29 +21,32 @@ button {
   letter-spacing: inherit;
 }
 
+/* Bord à 3:1 sur blanc : un champ doit se repérer sans sa couleur de fond (WCAG 1.4.11). */
 .field input,
 .field textarea {
   width: 100%;
-  min-height: 52px;
-  padding: 0.8rem 1rem;
+  min-height: 46px;
+  padding: 0.65rem 0.9rem;
   color: var(--texte);
-  background: var(--blanc);
-  border: 1px solid #86868b;
-  border-radius: 12px;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  background: var(--surface);
+  border: 1px solid #8f8f8a;
+  border-radius: 10px;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .field textarea {
   resize: vertical;
-  min-height: 10rem;
-  line-height: 1.45;
+  min-height: 9rem;
+  line-height: 1.5;
 }
 
 .field input:focus-visible,
 .field textarea:focus-visible {
   outline: none;
-  border-color: var(--bleu);
-  box-shadow: 0 0 0 4px var(--ciel);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-pale);
 }
 
 .field [aria-invalid='true'] {
@@ -75,46 +73,75 @@ button {
   margin: 1.5rem 0 1rem;
 }
 
-.button {
+.form-actions .button {
   width: 100%;
-  min-height: 52px;
-  padding: 0 1.5rem;
+}
+
+/* Boutons : plein et sombre pour l'action principale, contour discret pour le reste. */
+.button,
+.button-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0 1.15rem;
   border: 0;
-  border-radius: 12px;
-  background: var(--bleu);
-  color: var(--blanc);
-  font-size: 17px;
+  border-radius: 10px;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 150ms ease;
+}
+
+.button {
+  background: var(--texte);
+  color: var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 1px 2px rgb(0 0 0 / 0.12);
 }
 
 .button:hover:not(:disabled) {
-  background: #0077ed;
+  background: #33332f;
 }
 
-.button:disabled {
+.button-quiet,
+.button.button-quiet {
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow:
+    inset 0 0 0 1px var(--trait),
+    0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.button-quiet:hover:not(:disabled),
+.button.button-quiet:hover:not(:disabled) {
+  background: var(--gris);
+}
+
+.button:disabled,
+.button-quiet:disabled {
   opacity: 0.6;
   cursor: progress;
 }
 
 .button-quiet {
-  min-height: 40px;
-  padding: 0 1.1rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--blanc);
-  color: var(--bleu-lien);
-  box-shadow: inset 0 0 0 1px var(--trait);
-  cursor: pointer;
+  min-height: 36px;
+  padding: 0 0.9rem;
+  font-size: 14px;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease;
 }
 
-.button-quiet:hover:not(:disabled) {
-  box-shadow: inset 0 0 0 1px var(--bleu-lien);
+.button-quiet:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
-.button-quiet:disabled {
-  opacity: 0.6;
+.button.button-quiet {
+  min-height: 42px;
+  padding: 0 1.15rem;
+  font-size: 15px;
 }
 
 .button-danger {
@@ -124,7 +151,7 @@ button {
 .form-error {
   color: var(--danger);
   background: var(--danger-fond);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 0.8rem 1rem;
   margin: 1rem 0;
 }
@@ -134,10 +161,8 @@ button {
 }
 
 .form-success {
-  max-width: 34rem;
-  margin: 0 auto;
   padding: 1.5rem;
-  border-radius: 18px;
+  border-radius: 14px;
   background: var(--succes-fond);
   text-align: center;
 }
@@ -146,4 +171,5 @@ button {
   color: var(--texte-doux);
   font-size: 13px;
   text-align: center;
+  margin: 0;
 }

@@ -5,6 +5,11 @@ export function BrowserFrame({ src, alt, width, height, url, eager }: Shot & { u
   return (
     <div className="device-browser">
       <div className="device-browser-bar" aria-hidden="true">
+        <span className="device-browser-dots">
+          <span />
+          <span />
+          <span />
+        </span>
         <span className="device-browser-url">{url}</span>
       </div>
       <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />

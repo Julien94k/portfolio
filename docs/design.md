@@ -2,54 +2,80 @@
 
 ## Brief
 
-Retour de Julien après trois versions : il veut un site **clair, façon page produit Apple (iPhone Air)**,
-avec peu de texte et de beaux visuels. Ce brief prime sur toute préférence de style antérieure.
-L'historique des versions et de ce qui a été tenté est dans `PLAN.md`.
+Retour de Julien après la v4 : plus de visuel « iPhone Air ». Il veut un site **propre, sobre, animé,
+qui ressemble aux vrais portfolios de développeurs professionnels**. Ce brief prime sur toute
+préférence de style antérieure. L'historique des versions et de ce qui a été tenté est dans `PLAN.md`.
+
+Références observées le 24/10/2026 : Emil Kowalski (emilkowal.ski), Jakub Krehel (jakub.kr), Paco
+Coursey (paco.me), Brittany Chiang (brittanychiang.com), Lee Robinson (leerob.com). Mouvement : skills
+d'Emil Kowalski (`emil-design-eng`, `animate`, `animation-performance`), installés dans
+`~/.agents/skills/`.
 
 ## Principes
 
-- **Les visuels d'abord, le texte ensuite.** L'accueil montre les applis en grand ; le détail vit
-  dans les études de cas et la page `/parcours`.
-- **Titres en deux temps**, comme sur apple.com : une affirmation en noir, sa précision en gris
-  bleuté (`--ardoise`) sur la ligne suivante.
-- **Un seul paragraphe « mots-clés »** sur l'accueil : texte gris, seuls les segments importants en noir.
-- **Bandes alternées** blanc / `#F5F5F7` pour rythmer la page, sans filets ni bordures colorées.
-- **Les applis dans leur appareil** : navigateur pour un site, iPhone pour une appli mobile. Les projets
-  sans capture montrable (Tima, JobRadar, ce portfolio) ont un schéma SVG sur une tuile grise.
-- **Fiche technique** : les mesures du Pi en grands chiffres sur des tuiles blanches.
+- **Une colonne centrée, alignée à gauche** (`--page`, 52rem). Toutes les sections partagent le même
+  bord gauche ; le texte courant ne dépasse pas `--mesure` (40rem).
+- **Texte gris, l'essentiel en noir.** Le gris (`--texte-doux`) porte le secondaire ; les faits qui
+  comptent passent en noir, comme dans l'intro de l'accueil.
+- **Sections courtes** : un titre de 22 px, une ligne grise qui dit à quoi sert la section, le contenu.
+- **Projets en cartes** : une tuile grise où la capture déborde du cadre, puis nom, une phrase, quatre
+  technologies. Toute la carte mène à l'étude de cas ; les liens externes passent au-dessus. Le premier
+  projet (Tima) occupe toute la largeur.
+- **Les applis dans leur appareil** : navigateur pour un site, téléphone pour une appli mobile. Les
+  projets sans capture montrable (Tima, JobRadar, ce portfolio) ont un schéma SVG.
+- **Fond du haut de page** : trame de points sur trois halos flous (bleu d'accent, vert du voyant,
+  violet), qui s'efface avant les projets (`body::before` dans `layout.css`). Choisi par Julien parmi
+  quatre maquettes (points seuls, halo seul, courbes de niveau, points sur halo).
+- **Cartes blanches** posées sur le fond cassé, avec un filet d'un pixel plutôt qu'une ombre. Seuls les
+  appareils ont une vraie ombre portée.
 
 ## Couleurs
 
-Thème clair uniquement.
+Thème clair uniquement, monochrome, une seule couleur d'accent.
 
 | Jeton | Valeur | Rôle |
 |---|---|---|
-| `--blanc` | `#FFFFFF` | fond principal |
-| `--gris-fond` | `#F5F5F7` | bandes et tuiles |
-| `--texte` | `#1D1D1F` | texte, titres |
-| `--texte-doux` | `#6E6E73` | texte secondaire, légendes |
-| `--ardoise` | `#5C6B7A` | seconde ligne des titres, intro |
-| `--bleu` | `#0071E3` | boutons en pilule, accents des schémas |
-| `--bleu-lien` | `#0066CC` | liens |
-| `--ciel` | `#CFE3F7` | focus, sélection, surlignage des schémas |
+| `--fond` | `#FCFCFB` | fond de page, blanc cassé |
+| `--surface` | `#FFFFFF` | cartes, champs |
+| `--gris` | `#F3F3F1` | étiquettes, blocs de code |
+| `--gris-fonce` | `#EBEBE8` | bas du dégradé des tuiles, avatar |
+| `--trait` | `#E6E6E3` | filets, contours des cartes |
+| `--texte` | `#1A1A19` | texte, titres, bouton principal |
+| `--texte-doux` | `#5F5F5A` | texte secondaire (6,3:1 sur le fond, 4,7:1 au cœur des halos) |
+| `--accent` | `#2B5FD9` | schémas, focus, badge de l'admin |
+| `--vert` | `#1F9D55` | voyant « disponible » et « en direct » |
 
 ## Typographie
 
-Une seule famille : **Onest** (variable, auto-hébergée), la police libre la plus proche de SF Pro.
-Titres en demi-gras (600), approche serrée (`-0.02em` à `-0.035em`), texte courant en 17 px.
+Une seule famille : **Onest** (variable, auto-hébergée). Texte courant en 16 px, interligne 1,6.
+Titres en demi-gras (600), approche serrée (`-0.02em` à `-0.04em`). Nom en 56 px au plus.
 
 ## Composants
 
-- Boutons en pilule (`.pill`) : plein bleu pour l'action principale, contour bleu pour la secondaire.
-- Barre de navigation translucide, floutée, de 48 px.
-- Tuiles arrondies (28 px) sur fond gris ou blanc, sans ombre.
-- Cadres d'appareils (`DeviceFrames.tsx`) : la seule ombre portée du site, douce, pour les faire flotter.
-- Les liens au milieu d'une phrase sont soulignés (accessibilité) ; les liens de navigation non.
+- Boutons (`.button`) : plein et sombre pour l'action principale, contour discret (`.button-quiet`)
+  pour la secondaire. Rayon de 10 px.
+- Barre de navigation translucide de 60 px, monogramme « JL », liens en pastille grise au survol.
+- Pastille de disponibilité avec voyant vert en haut de l'accueil.
+- Les liens au milieu d'une phrase sont soulignés d'un trait gris (accessibilité) ; les liens de
+  navigation et les liens fléchés (`.lien`) non.
 
 ## Mouvement
 
-Le visuel d'un projet remonte de 4 px au survol. Aucune animation d'entrée.
-`prefers-reduced-motion` coupe tout.
+Tout est dans `frontend/src/styles/motion.css`, avec ses règles en tête de fichier.
+
+| Où | Quoi | Pourquoi |
+|---|---|---|
+| Haut de chaque page (`.enter`) | Cascade de 70 ms : fondu, montée de 10 px, flou de 4 px, 700 ms | Vu une fois par page : le budget « plaisir » |
+| Sections (`data-reveal`) | Apparition au défilement, une seule fois, 800 ms | Rythme de lecture ; armé par `useReveal`, sans JS tout est visible |
+| Boutons, liens du menu | `scale(0.97)` à l'appui, 160 ms | Retour immédiat au toucher |
+| Cartes de projet | L'appareil monte de 6 px, la flèche avance de 3 px (souris uniquement) | Indique que la carte entière est cliquable |
+| Voyants | Onde verte continue, linéaire | État « en direct » |
+| Mesures du Pi | Fondu flouté quand une valeur arrive ou change | Évite que le chiffre saute |
+| Envoi du formulaire | La confirmation apparaît en `scale(0.96)` → 1 | Moment rare |
+
+Courbes : `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` pour tout ce qui entre. Jamais `ease-in`, jamais
+`scale(0)`, seulement `transform`, `opacity` et `filter`. Avec `prefers-reduced-motion`, il ne reste
+que des fondus : aucun déplacement, pas d'onde.
 
 ## États
 
@@ -59,11 +85,6 @@ Le visuel d'un projet remonte de 4 px au survol. Aucune animation d'entrée.
 | Erreur de saisie | Contact | Message sous chaque champ fautif, focus sur le premier |
 | Succès | Contact | Confirmation qui remplace le formulaire, focus dessus |
 | Trop de requêtes | Contact, admin | « Trop d’envois depuis votre connexion. Réessayez dans une minute. » |
-| Mesures du Pi indisponibles | Accueil | « … » à la place des chiffres, phrase d'explication |
+| Mesures du Pi indisponibles | Accueil | « … » à la place des chiffres, « Hors ligne » à la place du voyant |
 | Permission | Admin | Formulaire de connexion, « Identifiant ou mot de passe incorrect. » |
 | Vide | Admin | « Aucun message pour l’instant. » |
-
-## Sources
-
-- Page iPhone Air d'Apple, observée le 23/10/2026 : https://www.apple.com/fr/iphone-air/
-- Skill `frontend-design` d'Anthropic et skill Impeccable (pbakaus), lus le 23/10/2026.

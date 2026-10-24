@@ -12,6 +12,15 @@ function uptime({ uptimeSeconds }: PiStatus): [string, string] {
   return [String(days), days > 1 ? 'jours' : 'jour']
 }
 
+/** Une mesure : la clé change avec la valeur, ce qui rejoue le fondu d'arrivée (voir `.value`). */
+function Value({ text }: { text: string }) {
+  return (
+    <span key={text} className="value">
+      {text}
+    </span>
+  )
+}
+
 /**
  * Les mesures du Pi qui sert le site, en grands chiffres comme une fiche technique. Les pages sont
  * statiques ; seules ces valeurs arrivent après coup, et leur absence n'empêche rien.
@@ -23,24 +32,38 @@ export function PiSpecs() {
 
   return (
     <div className="specs">
+      <p className="specs-head">
+        <span>Raspberry Pi 5, chez moi</span>
+        <span className="specs-live">
+          {status.isError ? (
+            'Hors ligne'
+          ) : (
+            <>
+              <span className="live-dot" aria-hidden="true" /> En direct
+            </>
+          )}
+        </span>
+      </p>
       <dl className="specs-grid" aria-live="polite">
         <div>
           <dt>Température du processeur</dt>
           <dd>
-            {data?.temperatureCelsius != null ? decimal.format(data.temperatureCelsius) : '…'}
-            <span>{' '}°C</span>
+            <Value text={data?.temperatureCelsius != null ? decimal.format(data.temperatureCelsius) : '…'} />
+            <span className="unit">{' '}°C</span>
           </dd>
         </div>
         <div>
           <dt>Allumé depuis</dt>
           <dd>
-            {upValue}
-            <span>{' '}{upUnit}</span>
+            <Value text={upValue} />
+            <span className="unit">{' '}{upUnit}</span>
           </dd>
         </div>
         <div>
           <dt>Charge sur une minute</dt>
-          <dd>{data ? loadFormat.format(data.load) : '…'}</dd>
+          <dd>
+            <Value text={data ? loadFormat.format(data.load) : '…'} />
+          </dd>
         </div>
       </dl>
       <p className="specs-note">

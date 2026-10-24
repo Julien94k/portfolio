@@ -51,6 +51,7 @@ export const education: Education[] = [
     period: '2026',
     title: 'Master 2 Informatique, parcours IMPAIRS',
     organization: 'Université Paris Cité',
+    degree: true,
     detail: 'Mention assez bien. Bases de données avancées, génie logiciel, interfaces graphiques.',
   },
   {
@@ -71,6 +72,7 @@ export const education: Education[] = [
     period: '2024',
     title: 'Licence Informatique générale',
     organization: 'Université Paris Cité',
+    degree: true,
     detail: 'Mention assez bien.',
   },
   {

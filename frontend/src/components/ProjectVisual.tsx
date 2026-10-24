@@ -10,13 +10,25 @@ const illustrations = {
   portfolio: PortfolioIllustration,
 }
 
-/** Le visuel d'un projet : sa capture dans le bon appareil, sinon un schéma sur une tuile grise. */
-export function ProjectVisual({ project, decorative = false }: { project: Project; decorative?: boolean }) {
+/**
+ * Le visuel d'un projet sur sa tuile grise : la capture dans le bon appareil, qui déborde du cadre comme
+ * sur une photo produit, sinon un schéma centré.
+ */
+export function ProjectVisual({
+  project,
+  decorative = false,
+  large = false,
+}: {
+  project: Project
+  decorative?: boolean
+  large?: boolean
+}) {
   const image = project.image
+  const size = large ? ' media-large' : ''
   if (image) {
     const shot = { ...image, alt: decorative ? '' : image.alt }
     return (
-      <div className="visual">
+      <div className={`media media-${image.kind}${size}`}>
         {image.kind === 'phone' ? (
           <PhoneFrame {...shot} />
         ) : (
@@ -28,7 +40,7 @@ export function ProjectVisual({ project, decorative = false }: { project: Projec
   if (project.illustration) {
     const Illustration = illustrations[project.illustration]
     return (
-      <div className="visual visual-tile" aria-hidden={decorative ? true : undefined}>
+      <div className={`media media-illustration${size}`} aria-hidden={decorative ? true : undefined}>
         <Illustration />
       </div>
     )

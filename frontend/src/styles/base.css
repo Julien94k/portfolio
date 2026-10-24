@@ -7,17 +7,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
   margin: 0;
-  background: var(--blanc);
+  background: var(--fond);
   color: var(--texte);
   font-family: var(--police);
-  font-size: 17px;
-  line-height: 1.47;
-  letter-spacing: -0.012em;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.008em;
   -webkit-font-smoothing: antialiased;
   font-kerning: normal;
 }
@@ -26,7 +26,7 @@ h1,
 h2,
 h3 {
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
   margin: 0;
@@ -43,18 +43,13 @@ p {
 }
 
 a {
-  color: var(--bleu-lien);
+  color: var(--texte);
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
 :focus-visible {
-  outline: 3px solid var(--ciel);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
   border-radius: 6px;
 }
 
@@ -63,7 +58,7 @@ a:hover {
 }
 
 ::selection {
-  background: var(--ciel);
+  background: var(--accent-pale);
   color: var(--texte);
 }
 
@@ -82,35 +77,20 @@ pre {
   color: var(--texte-doux);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Un lien au milieu d'une phrase ne se repère pas qu'à sa couleur (accessibilité) : il est souligné. */
-p a:not(.pill),
-li a {
+/* Un lien au milieu d'une phrase ne se repère pas qu'à sa couleur (accessibilité) : il est souligné,
+   d'un trait gris qui fonce au survol. */
+p a:not(.button, .lien),
+li a:not(.lien),
+dd a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-decoration-color: rgb(0 0 0 / 0.25);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 150ms ease;
 }
 
-.project-links a,
-.case-links a,
-.case-back a,
-.site-footer a,
-.site-header a,
-.intro-links a {
-  text-decoration: none;
-}
-
-.project-links a:hover,
-.case-back a:hover,
-.site-footer a:hover {
-  text-decoration: underline;
+p a:not(.button, .lien):hover,
+li a:not(.lien):hover,
+dd a:hover {
+  text-decoration-color: currentColor;
 }
