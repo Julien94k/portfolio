@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
@@ -23,28 +24,44 @@ class PiStatusServiceTest {
 
     private Path thermal;
     private Path uptime;
-    private Path loadavg;
+    private Path stat;
+    private Path meminfo;
 
     @BeforeEach
     void setUp() throws IOException {
         thermal = Files.writeString(dir.resolve("temp"), "50712\n");
         uptime = Files.writeString(dir.resolve("uptime"), "7210237.70 28470057.72\n");
-        loadavg = Files.writeString(dir.resolve("loadavg"), "0.40 0.24 0.23 1/1065 1293\n");
+        stat = Files.writeString(dir.resolve("stat"), "cpu  877105 6921 290065 61607591 64511 0 3130 0 0 0\n"
+                + "cpu0 227021 1192 72455 15388700 15397 0 2504 0 0 0\n");
+        meminfo = Files.writeString(dir.resolve("meminfo"), "MemTotal:        8255872 kB\n"
+                + "MemFree:          277504 kB\n" + "MemAvailable:    3670704 kB\n");
     }
 
     private PiStatusService service(Clock clock) {
         var properties = new PortfolioProperties(null, null, null,
-                new PortfolioProperties.Status(thermal, uptime, loadavg));
+                new PortfolioProperties.Status(thermal, uptime, stat, meminfo, Duration.ZERO));
         return new PiStatusService(properties, clock);
     }
 
     @Test
-    void lit_temperature_duree_et_charge() {
+    void lit_temperature_duree_et_memoire() {
         var status = service(Clock.systemUTC()).current();
 
         assertThat(status.temperatureCelsius()).isEqualTo(50.7);
         assertThat(status.uptimeSeconds()).isEqualTo(7_210_237L);
-        assertThat(status.load()).isEqualTo(0.40);
+        assertThat(status.memoryTotalBytes()).isEqualTo(8_255_872L * 1024);
+        assertThat(status.memoryUsedBytes()).isEqualTo((8_255_872L - 3_670_704L) * 1024);
+    }
+
+    @Test
+    void le_processeur_se_mesure_sur_l_ecart_entre_deux_lectures() {
+        // 200 unités de temps écoulées, dont 50 occupées.
+        assertThat(PiStatusService.cpuPercent(new long[] { 1_000, 300 }, new long[] { 1_200, 350 })).isEqualTo(25);
+    }
+
+    @Test
+    void sans_temps_ecoule_le_processeur_est_a_zero() {
+        assertThat(service(Clock.systemUTC()).current().cpuPercent()).isZero();
     }
 
     @Test

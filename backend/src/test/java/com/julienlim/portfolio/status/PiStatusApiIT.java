@@ -28,7 +28,10 @@ class PiStatusApiIT extends IntegrationTest {
         Path dir = Files.createTempDirectory("pi-status");
         registry.add("portfolio.status.thermal-path", () -> write(dir, "temp", "48250"));
         registry.add("portfolio.status.uptime-path", () -> write(dir, "uptime", "86400.5 1000.0"));
-        registry.add("portfolio.status.loadavg-path", () -> write(dir, "loadavg", "0.12 0.10 0.08 1/200 42"));
+        registry.add("portfolio.status.stat-path", () -> write(dir, "stat", "cpu  100 0 50 800 50 0 0 0 0 0"));
+        registry.add("portfolio.status.meminfo-path",
+                () -> write(dir, "meminfo", "MemTotal: 8000 kB\nMemAvailable: 6000 kB"));
+        registry.add("portfolio.status.cpu-sample", () -> "0ms");
     }
 
     private static String write(Path dir, String name, String content) {
@@ -45,7 +48,9 @@ class PiStatusApiIT extends IntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.temperatureCelsius").value(48.3))
                 .andExpect(jsonPath("$.uptimeSeconds").value(86400))
-                .andExpect(jsonPath("$.load").value(0.12));
+                .andExpect(jsonPath("$.cpuPercent").value(0))
+                .andExpect(jsonPath("$.memoryUsedBytes").value(2000 * 1024))
+                .andExpect(jsonPath("$.memoryTotalBytes").value(8000 * 1024));
     }
 
     @Test

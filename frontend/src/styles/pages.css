@@ -373,7 +373,7 @@
 
 .specs-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 1.5rem;
   margin: 0;
 }
@@ -887,6 +887,11 @@
     padding-top: 4rem;
   }
 
+  .specs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.25rem;
+  }
+
   .cards,
   .tools {
     grid-template-columns: minmax(0, 1fr);
@@ -930,6 +935,7 @@
 @media (max-width: 560px) {
   .specs-grid {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
   }
 
   .specs-grid > div {

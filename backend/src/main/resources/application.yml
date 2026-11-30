@@ -65,4 +65,7 @@ portfolio:
   status:
     thermal-path: /sys/class/thermal/thermal_zone0/temp
     uptime-path: /proc/uptime
-    loadavg-path: /proc/loadavg
+    stat-path: /proc/stat
+    meminfo-path: /proc/meminfo
+    # L'occupation du processeur se mesure entre deux lectures de /proc/stat.
+    cpu-sample: 500ms

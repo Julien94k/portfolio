@@ -183,7 +183,8 @@ Freiberg, Josh Comeau, Brittany Chiang). Ce qu'ils ont et que ce site n'avait pa
 - [x] Ouverture en grande serif : « Je m'appelle Julien Lim. Je construis des applications web de bout
       en bout, et les outils qui me manquent. »
 - [x] Élément signature : un dessin de la carte du Raspberry Pi 5, avec ce qui tourne dessus et des
-      mesures en direct (température, jours sans redémarrage, charge) servies par l'API
+      mesures en direct (processeur, mémoire, température, jours sans
+      redémarrage) servies par l'API
 - [x] `GET /api/status` : lecture de `/sys` et `/proc`, cache de 30 s, route publique ajoutée à
       `SecurityConfig` et testée, limite de débit dans nginx
 - [x] Projets en grille, chacun avec son visuel dans un cadre teinté : captures réelles, et

@@ -28,6 +28,6 @@ public record PortfolioProperties(Admin admin, Contact contact, Notify notificat
     }
 
     /** Fichiers lus pour les mesures du Pi affichées sur l'accueil. */
-    public record Status(Path thermalPath, Path uptimePath, Path loadavgPath) {
+    public record Status(Path thermalPath, Path uptimePath, Path statPath, Path meminfoPath, Duration cpuSample) {
     }
 }

@@ -3,7 +3,9 @@ import { request } from './http'
 export type PiStatus = {
   temperatureCelsius?: number
   uptimeSeconds: number
-  load: number
+  cpuPercent: number
+  memoryUsedBytes: number
+  memoryTotalBytes: number
 }
 
 export function fetchStatus(): Promise<PiStatus> {
