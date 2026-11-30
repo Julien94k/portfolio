@@ -1,6 +1,6 @@
 /*
  * Tout le mouvement du site, au même endroit. Règles suivies (skills d'Emil Kowalski) :
- * - seulement transform, opacity et filter, qui ne recalculent pas la mise en page ;
+ * - seulement transform, rotate, opacity et filter, qui ne recalculent pas la mise en page ;
  * - ease-out franc pour ce qui entre, jamais ease-in ; rien ne part de scale(0) ;
  * - ce qu'on voit une fois par visite peut prendre son temps, ce qu'on touche souvent est bref ;
  * - survol réservé aux souris, mouvement réduit = fondus seulement, pas zéro.
@@ -170,6 +170,49 @@ html[data-motion] .cards > [data-reveal][data-visible]:nth-child(odd):not(:first
 
 .form-success {
   animation: confirmation 350ms var(--ease-out) both;
+}
+
+/* Relief des appareils au défilement : sur les cartes, la capture part légèrement inclinée et se
+   redresse à mesure que son cadre monte à l'écran. Seul `rotate` est animé, `transform` reste libre
+   pour le survol. La timeline est posée sur le cadre : comme il masque ce qui déborde, un view() sur
+   l'appareil suivrait le cadre et non la page. Sans prise en charge ou en mouvement réduit, à plat. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .card .media-screen,
+    .card .media-phone {
+      perspective: 900px;
+      view-timeline: --cadre block;
+    }
+
+    @keyframes redressement {
+      from {
+        rotate: x var(--incl, 10deg);
+      }
+
+      to {
+        rotate: x 0deg;
+      }
+    }
+
+    /* Pas de raccourci `animation`, qui annulerait animation-timeline : elle reste en dernier. */
+    .card .media-screen > .device-browser,
+    .card .media-phone > .device-phone {
+      transform-origin: 50% 100%;
+      animation-name: redressement;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --cadre;
+      animation-range: entry 0% entry 180%;
+    }
+
+    @media (max-width: 760px) {
+      .card .media-screen,
+      .card .media-phone {
+        --incl: 6deg;
+      }
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

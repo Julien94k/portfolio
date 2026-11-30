@@ -69,13 +69,14 @@ Tout est dans `frontend/src/styles/motion.css`, avec ses règles en tête de fic
 | Sections (`data-reveal`) | Apparition au défilement, une seule fois, 800 ms | Rythme de lecture ; armé par `useReveal`, sans JS tout est visible |
 | Boutons, liens du menu | `scale(0.97)` à l'appui, 160 ms | Retour immédiat au toucher |
 | Cartes de projet | L'appareil monte de 6 px, la flèche avance de 3 px (souris uniquement) | Indique que la carte entière est cliquable |
+| Appareils des cartes de l'accueil | Partent inclinés de quelques degrés (10°, 6° sur mobile) et se redressent quand la carte entre à l'écran, liés au défilement, CSS seul. À plat sans prise en charge ou en mouvement réduit | Donner du relief aux vraies applis sans script |
 | Voyants | Onde verte continue, linéaire | État « en direct » |
 | Mesures du Pi | Fondu flouté quand une valeur arrive ou change | Évite que le chiffre saute |
 | Envoi du formulaire | La confirmation apparaît en `scale(0.96)` → 1 | Moment rare |
 
 Courbes : `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` pour tout ce qui entre. Jamais `ease-in`, jamais
-`scale(0)`, seulement `transform`, `opacity` et `filter`. Avec `prefers-reduced-motion`, il ne reste
-que des fondus : aucun déplacement, pas d'onde.
+`scale(0)`, seulement `transform`, `rotate`, `opacity` et `filter`. Avec `prefers-reduced-motion`, il ne
+reste que des fondus : aucun déplacement, pas d'onde.
 
 ## États
 
