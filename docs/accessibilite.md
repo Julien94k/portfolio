@@ -29,7 +29,7 @@ autres que l'accueil s'ouvrent avec une barre finale (`/parcours/`).
 | Parcours au clavier | Sur chaque page, `Tab` puis `Maj+Tab` de bout en bout ; `Entrée` sur un lien du menu | Tout ce qui se clique est atteint, dans l'ordre de lecture, sans piège ; après un changement de page, le focus repart du contenu |
 | Focus visible | Pendant ce parcours, suivre le contour à l'écran, aussi en bas de fenêtre et sous la barre du haut | L'élément actif se voit toujours |
 | Lien d'évitement | Recharger, un `Tab`, `Entrée`, puis `Tab` | « Aller au contenu » apparaît ; le focus suivant est dans le contenu |
-| Mouvement réduit | Activer « Réduire les animations » dans le système (ou l'émuler dans les outils de développement), recharger, faire défiler l'accueil | Des fondus seulement : aucun déplacement, appareils à plat, voyants sans onde |
+| Mouvement réduit | Activer « Réduire les animations » dans le système (ou l'émuler dans les outils de développement), recharger, faire défiler l'accueil | Des fondus seulement : aucun déplacement, appareils à plat, frise statique et rail entier, voyants sans onde |
 | Zoom 200 % | Zoom du navigateur à 200 % sur une fenêtre de 1280 px, puis 400 % | Rien de coupé ni de superposé, pas de défilement horizontal de la page |
 | Formulaire au lecteur d'écran | VoiceOver ou NVDA : envoyer le formulaire vide, puis un message valide (API lancée) | Chaque champ annonce son nom et son erreur ; la confirmation est lue |
 

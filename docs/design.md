@@ -70,6 +70,7 @@ Tout est dans `frontend/src/styles/motion.css`, avec ses règles en tête de fic
 | Boutons, liens du menu | `scale(0.97)` à l'appui, 160 ms | Retour immédiat au toucher |
 | Cartes de projet | L'appareil monte de 6 px, la flèche avance de 3 px (souris uniquement) | Indique que la carte entière est cliquable |
 | Appareils des cartes de l'accueil | Partent inclinés de quelques degrés (10°, 6° sur mobile) et se redressent quand la carte entre à l'écran, liés au défilement, CSS seul. À plat sans prise en charge ou en mouvement réduit | Donner du relief aux vraies applis sans script |
+| Frise du parcours (Formation) | Le rail se trace, les points s'allument et la jauge sous le titre collant « Formation » se remplit au défilement ; `timeline-scope` relie la frise à son titre. CSS seul, frise statique et complète sans prise en charge ou en mouvement réduit | Donner du relief au parcours sans script |
 | Voyants | Onde verte continue, linéaire | État « en direct » |
 | Mesures du Pi | Fondu flouté quand une valeur arrive ou change | Évite que le chiffre saute |
 | Envoi du formulaire | La confirmation apparaît en `scale(0.96)` → 1 | Moment rare |

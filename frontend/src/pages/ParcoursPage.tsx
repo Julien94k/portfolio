@@ -61,10 +61,13 @@ export function ParcoursPage() {
         </div>
       </section>
 
-      <section className="row" data-reveal aria-labelledby="formation-titre">
-        <h2 id="formation-titre" className="row-label">
-          Formation
-        </h2>
+      <section className="row row-frise" data-reveal aria-labelledby="formation-titre">
+        <div className="row-head">
+          <h2 id="formation-titre" className="row-label">
+            Formation
+          </h2>
+          <span className="frise-jauge" aria-hidden="true" />
+        </div>
         <div className="row-body">
           <ol className="timeline">
             {education.map((item) => (

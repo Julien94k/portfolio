@@ -760,12 +760,61 @@
 }
 
 .timeline {
+  position: relative;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 1.5rem;
+}
+
+/* Rail vertical : un trait fin à gauche de la colonne des périodes. */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 3px;
+  width: 1px;
+  background: var(--trait);
+}
+
+/* Un point par diplôme, posé sur le rail. */
+.timeline li::before {
+  content: '';
+  position: absolute;
+  top: 0.55rem;
+  left: -1.5rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--texte);
+}
+
+/* Titre « Formation » collant sous la barre de 60 px, avec une jauge pleine par défaut. */
+@media (min-width: 761px) {
+  .row-frise .row-head {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+}
+
+.frise-jauge {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: 0.6rem;
+  background: var(--texte);
+  transform-origin: left center;
+}
+
+@media (max-width: 760px) {
+  .frise-jauge {
+    display: none;
+  }
 }
 
 .timeline li {
+  position: relative;
   display: grid;
   grid-template-columns: 9rem minmax(0, 1fr);
   gap: 1rem;
