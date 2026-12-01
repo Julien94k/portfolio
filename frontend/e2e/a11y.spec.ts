@@ -34,6 +34,8 @@ for (const route of routes) {
     // texte sur le fond de la page. Le contraste sur les halos se contrôle à la main.
     await page.addStyleTag({ content: 'body::before { display: none }' })
     if (route === '/') await expect(page.getByText('Hors ligne')).toBeVisible()
+    // L’administration est chargée à la demande : axe doit voir le formulaire, pas le repli.
+    if (route === '/admin') await expect(page.getByLabel('Identifiant')).toBeVisible()
     await page.evaluate(() => document.fonts.ready)
     await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== 'running'))
 

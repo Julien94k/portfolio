@@ -52,6 +52,16 @@ jobs:
           name: rapport-accessibilite
           path: frontend/playwright-report/
           if-no-files-found: ignore
+      # Seuils de performance, accessibilité et SEO sur dist/, dans le Chrome du runner (voir docs/performance.md).
+      - run: npm run test:lighthouse
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: rapport-lighthouse
+          path: frontend/.lighthouseci/
+          # Le dossier commence par un point : sans cette option, l'action n'y prend rien.
+          include-hidden-files: true
+          if-no-files-found: ignore
 
   docker:
     name: Images Docker

@@ -1,10 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react'
 
 import { Layout } from './components/Layout'
 import { findProject } from './content/projects'
 import { metaFor } from './meta'
-import { AdminPage } from './pages/AdminPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { ParcoursPage } from './pages/ParcoursPage'
@@ -19,6 +18,36 @@ import './styles/forms.css'
 import './styles/illustrations.css'
 import './styles/motion.css'
 
+// L’administration ne sert pas aux visiteurs : son code n’est téléchargé que sur /admin.
+const AdminPage = lazy(() => import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })))
+
+const adminFallback = (
+  <section className="admin">
+    <h1>Messages</h1>
+    <p className="muted">Chargement…</p>
+  </section>
+)
+
+const subscribeToNothing = () => () => {}
+
+/**
+ * Le pré-rendu et l’hydratation n’affichent que le repli : `renderToString` ne sait pas attendre un module
+ * différé, et React signalerait une erreur en reprenant la page.
+ */
+function AdminRoute() {
+  const hydrated = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  )
+  if (!hydrated) return adminFallback
+  return (
+    <Suspense fallback={adminFallback}>
+      <AdminPage />
+    </Suspense>
+  )
+}
+
 function CurrentPage() {
   const { path } = useRouter()
 
@@ -28,7 +57,7 @@ function CurrentPage() {
 
   if (path === '/') return <HomePage />
   if (path === '/parcours') return <ParcoursPage />
-  if (path === '/admin') return <AdminPage />
+  if (path === '/admin') return <AdminRoute />
   const project = path.startsWith('/projets/') ? findProject(path.slice('/projets/'.length)) : undefined
   if (project) return <ProjectPage key={project.slug} project={project} />
   return <NotFoundPage />

@@ -109,8 +109,9 @@ Raspberry Pi 5 posé chez moi ») et chaque étude de cas raconte un problème r
 
 ### 7. Vérification
 - [x] Tests backend verts, lint + build frontend verts
-- [x] Rendu contrôlé dans un vrai navigateur : 390 px et 1440 px, clair et sombre
+- [x] Rendu contrôlé dans un vrai navigateur : 390 px et 1440 px (thème sombre retiré depuis la v4)
 - [x] Lighthouse : 100/100/100/100 en bureau, 97/100/100/100 en mobile 4G simulée, CLS 0
+- [x] Lighthouse CI à chaque pull request : seuils bloquants et rapports en artefact (`docs/performance.md`)
 - [x] En-têtes de sécurité vérifiés avec `curl`, formulaire et limites de débit testés
 - [x] Revue de code et revue sécurité
 

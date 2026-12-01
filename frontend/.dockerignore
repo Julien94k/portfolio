@@ -3,3 +3,4 @@ dist/
 dist-server/
 test-results/
 playwright-report/
+.lighthouseci/
