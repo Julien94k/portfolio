@@ -57,7 +57,7 @@ cd frontend && npm install && npm run dev      # front sur :3000, /api relayé v
 
 ```bash
 cd backend && mvn verify                       # unitaires + intégration (Docker requis)
-cd frontend && npm run lint && npm run build
+cd frontend && npm run lint && npm run test:unit && npm run build
 cd frontend && npx playwright install chromium      # une fois, puis après une mise à jour de Playwright
 cd frontend && npm run build && npm run test:a11y   # axe-core sur chaque page pré-générée
 cd frontend && npm run build && npm run test:lighthouse   # seuils Lighthouse, Chrome ou Chromium requis
@@ -69,6 +69,15 @@ détectée. Il n'en voit qu'une partie : le reste se contrôle à la main avec
 
 La CI mesure aussi trois pages avec Lighthouse et échoue sous les seuils fixés : commandes, seuils et
 poids du bundle dans [`docs/performance.md`](docs/performance.md).
+
+## WebMCP
+
+La page `/webmcp` démontre trois outils en lecture seule, définis dans `frontend/src/webmcp/` : `list_projects`,
+`get_project` et `get_public_links`. Ils ne lisent que le contenu déjà public de `frontend/src/content/`.
+Si le navigateur fournit `document.modelContext`, ils sont enregistrés au démarrage. Sinon, le polyfill du W3C
+n'est téléchargé qu'après un clic sur la page. Pour essayer : `npm run test:unit` (outils, enregistrement,
+politique CSP du snippet nginx), puis `npm run build && npm run test:a11y` (`e2e/webmcp.spec.ts` appelle les
+outils via le polyfill). WebMCP reste un brouillon : la page en explique les limites.
 
 ## Design
 

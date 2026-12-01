@@ -21,6 +21,8 @@ import './styles/motion.css'
 // L’administration ne sert pas aux visiteurs : son code n’est téléchargé que sur /admin.
 const AdminPage = lazy(() => import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })))
 
+const WebMcpPage = lazy(() => import('./pages/WebMcpPage').then((module) => ({ default: module.WebMcpPage })))
+
 const adminFallback = (
   <section className="admin">
     <h1>Messages</h1>
@@ -48,6 +50,28 @@ function AdminRoute() {
   )
 }
 
+const webMcpFallback = (
+  <section className="admin">
+    <h1>WebMCP</h1>
+    <p className="muted">Chargement…</p>
+  </section>
+)
+
+/** Même principe que l’administration : le pré-rendu et l’hydratation n’affichent que le repli. */
+function WebMcpRoute() {
+  const hydrated = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  )
+  if (!hydrated) return webMcpFallback
+  return (
+    <Suspense fallback={webMcpFallback}>
+      <WebMcpPage />
+    </Suspense>
+  )
+}
+
 function CurrentPage() {
   const { path } = useRouter()
 
@@ -58,6 +82,7 @@ function CurrentPage() {
   if (path === '/') return <HomePage />
   if (path === '/parcours') return <ParcoursPage />
   if (path === '/admin') return <AdminRoute />
+  if (path === '/webmcp') return <WebMcpRoute />
   const project = path.startsWith('/projets/') ? findProject(path.slice('/projets/'.length)) : undefined
   if (project) return <ProjectPage key={project.slug} project={project} />
   return <NotFoundPage />

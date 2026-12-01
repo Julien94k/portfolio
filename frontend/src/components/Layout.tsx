@@ -56,6 +56,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <a href={profile.repository}>Code source du site</a>
               <a href={profile.linkedin}>LinkedIn</a>
               <a href={profile.github}>GitHub</a>
+              <Link href="/webmcp">WebMCP</Link>
             </div>
           </div>
         </div>

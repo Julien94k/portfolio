@@ -24,7 +24,7 @@ const preloads = [/^onest-latin-wght-normal-.*\.woff2$/]
   .map((file) => `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`)
 if (preloads.length !== 1) throw new Error('Police à précharger introuvable dans dist/assets')
 
-const routes = ['/', '/parcours', ...projects.map((project) => `/projets/${project.slug}`), '/admin', '/404']
+const routes = ['/', '/parcours', '/webmcp', ...projects.map((project) => `/projets/${project.slug}`), '/admin', '/404']
 
 function head(path, meta) {
   const tags = [

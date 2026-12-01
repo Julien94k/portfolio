@@ -9,12 +9,14 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc -b",
     "preview": "vite preview",
+    "test:unit": "vitest run",
     "test:a11y": "playwright test",
     "test:lighthouse": "lhci autorun"
   },
   "dependencies": {
     "@fontsource-variable/onest": "^5.3.1",
     "@tanstack/react-query": "^5.104.5",
+    "@w3c/webmcp-polyfill": "^0.2.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -28,6 +30,8 @@
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.88.0",
     "typescript": "~6.0.3",
-    "vite": "^8.3.4"
+    "vite": "^8.3.4",
+    "vitest": "^5.1.2",
+    "webmcp-types": "^0.2.1"
   }
 }

@@ -31,6 +31,13 @@ export function metaFor(path: string): PageMeta {
         'Expérience chez Takima, compétences avec le contexte où je m’en suis servi, formation : la version CV de mon portfolio.',
     }
   }
+  if (path === '/webmcp') {
+    return {
+      title: `WebMCP · ${siteName}`,
+      description:
+        'Démonstration : trois outils WebMCP en lecture seule pour interroger ce portfolio depuis un agent dans le navigateur, et les limites d’un standard encore expérimental.',
+    }
+  }
   if (path === '/admin') {
     return { title: `Messages · ${siteName}`, description: 'Administration des messages.', noindex: true }
   }

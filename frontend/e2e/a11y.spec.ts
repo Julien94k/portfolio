@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 import { projects } from '../src/content/projects'
 import { metaFor, notFoundMeta } from '../src/meta'
 
-const routes = ['/', '/parcours', ...projects.map((project) => `/projets/${project.slug}`), '/admin', '/404']
+const routes = ['/', '/parcours', '/webmcp', ...projects.map((project) => `/projets/${project.slug}`), '/admin', '/404']
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
@@ -36,6 +36,8 @@ for (const route of routes) {
     if (route === '/') await expect(page.getByText('Hors ligne')).toBeVisible()
     // L’administration est chargée à la demande : axe doit voir le formulaire, pas le repli.
     if (route === '/admin') await expect(page.getByLabel('Identifiant')).toBeVisible()
+    // Même chose pour la page WebMCP, chargée à la demande.
+    if (route === '/webmcp') await expect(page.getByTestId('webmcp-mode')).toBeVisible()
     await page.evaluate(() => document.fonts.ready)
     await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== 'running'))
 
