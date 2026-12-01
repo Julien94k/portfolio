@@ -46,7 +46,7 @@ jobs:
       # axe-core sur chaque page pré-générée de dist/ (voir docs/accessibilite.md).
       - run: npx playwright install --with-deps chromium
       - run: npm run test:a11y
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: rapport-accessibilite
@@ -54,7 +54,7 @@ jobs:
           if-no-files-found: ignore
       # Seuils de performance, accessibilité et SEO sur dist/, dans le Chrome du runner (voir docs/performance.md).
       - run: npm run test:lighthouse
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: rapport-lighthouse
