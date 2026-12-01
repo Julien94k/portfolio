@@ -8,7 +8,8 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           <p key={index}>{block}</p>
         ) : (
           <figure key={index} className="code">
-            <pre>
+            {/* Les longues lignes défilent : le bloc doit pouvoir recevoir le focus pour défiler au clavier. */}
+            <pre tabIndex={0} role="group" aria-label={`Extrait de code ${block.language}`}>
               <code data-language={block.language}>{block.code}</code>
             </pre>
             <figcaption>{block.caption}</figcaption>

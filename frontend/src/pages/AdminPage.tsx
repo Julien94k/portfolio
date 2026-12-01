@@ -44,6 +44,7 @@ function Login({ onSuccess }: { onSuccess: (credentials: Credentials) => void })
 
   function submit(event: FormEvent) {
     event.preventDefault()
+    if (login.isPending) return
     login.mutate({ username, password })
   }
 
@@ -78,7 +79,7 @@ function Login({ onSuccess }: { onSuccess: (credentials: Credentials) => void })
           </p>
         )}
         <div className="form-actions">
-          <button type="submit" className="button" disabled={login.isPending}>
+          <button type="submit" className="button" aria-disabled={login.isPending}>
             {login.isPending ? 'Connexion…' : 'Se connecter'}
           </button>
         </div>

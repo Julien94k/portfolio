@@ -72,6 +72,7 @@ export function ContactForm() {
 
   function submit(event: FormEvent) {
     event.preventDefault()
+    if (mutation.isPending) return
     const found = validate(values)
     if (Object.keys(found).length > 0) {
       showErrors(found)
@@ -180,7 +181,8 @@ export function ContactForm() {
       )}
 
       <div className="form-actions">
-        <button type="submit" className="button" disabled={mutation.isPending}>
+        {/* aria-disabled et non disabled, qui ferait perdre le focus clavier pendant l'envoi. */}
+        <button type="submit" className="button" aria-disabled={mutation.isPending}>
           {mutation.isPending ? 'Envoi en cours…' : 'Envoyer le message'}
         </button>
       </div>

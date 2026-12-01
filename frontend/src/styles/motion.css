@@ -70,7 +70,7 @@ html[data-motion] .cards > [data-reveal][data-visible]:nth-child(odd):not(:first
     color 150ms ease;
 }
 
-.button:active:not(:disabled),
+.button:active:not(:disabled, [aria-disabled='true']),
 .nav-link:active {
   transform: scale(0.97);
 }

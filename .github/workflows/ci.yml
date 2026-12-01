@@ -27,7 +27,7 @@ jobs:
       - run: mvn -B -ntp verify
 
   frontend:
-    name: Front (lint, types, build)
+    name: Front (lint, types, build, accessibilité)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -43,6 +43,15 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm run build
+      # axe-core sur chaque page pré-générée de dist/ (voir docs/accessibilite.md).
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:a11y
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: rapport-accessibilite
+          path: frontend/playwright-report/
+          if-no-files-found: ignore
 
   docker:
     name: Images Docker

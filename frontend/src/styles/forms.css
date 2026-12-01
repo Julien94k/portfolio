@@ -101,7 +101,7 @@ button {
     0 1px 2px rgb(0 0 0 / 0.12);
 }
 
-.button:hover:not(:disabled) {
+.button:hover:not(:disabled, [aria-disabled='true']) {
   background: #33332f;
 }
 
@@ -115,11 +115,12 @@ button {
 }
 
 .button-quiet:hover:not(:disabled),
-.button.button-quiet:hover:not(:disabled) {
+.button.button-quiet:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--gris);
 }
 
 .button:disabled,
+.button[aria-disabled='true'],
 .button-quiet:disabled {
   opacity: 0.6;
   cursor: progress;

@@ -19,7 +19,8 @@ visiteur ──► Cloudflare (HTTPS) ──► tunnel ──► nginx (pages HT
   Flyway, Bean Validation.
 - **Front** : React 19, TypeScript, TanStack Query, Vite, rendu statique au build. Polices
   auto-hébergées, aucune ressource tierce.
-- **Tests** : JUnit 5, Mockito, MockMvc, Testcontainers (vrai PostgreSQL), JaCoCo.
+- **Tests** : JUnit 5, Mockito, MockMvc, Testcontainers (vrai PostgreSQL), JaCoCo ; Playwright et
+  axe-core pour l'accessibilité.
 - **Exploitation** : Docker Compose sur un Raspberry Pi 5, nginx, tunnel Cloudflare, GitHub Actions.
 
 ## Sécurité
@@ -57,7 +58,13 @@ cd frontend && npm install && npm run dev      # front sur :3000, /api relayé v
 ```bash
 cd backend && mvn verify                       # unitaires + intégration (Docker requis)
 cd frontend && npm run lint && npm run build
+cd frontend && npx playwright install chromium      # une fois, puis après une mise à jour de Playwright
+cd frontend && npm run build && npm run test:a11y   # axe-core sur chaque page pré-générée
 ```
+
+Le test d'accessibilité tourne aussi dans la CI et la fait échouer à la moindre violation WCAG 2.2 AA
+détectée. Il n'en voit qu'une partie : le reste se contrôle à la main avec
+[`docs/accessibilite.md`](docs/accessibilite.md).
 
 ## Design
 

@@ -26,6 +26,16 @@ export function useReveal(path: string) {
     }
     document.documentElement.setAttribute('data-motion', '')
 
-    return () => observer.disconnect()
+    // Au clavier, un lien peut recevoir le focus en bas d'écran, sous le seuil d'apparition : sa section
+    // se montre aussitôt, sinon le focus serait invisible.
+    const revealFocused = (event: FocusEvent) => {
+      if (event.target instanceof Element) event.target.closest('[data-reveal]')?.setAttribute('data-visible', '')
+    }
+    document.addEventListener('focusin', revealFocused)
+
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('focusin', revealFocused)
+    }
   }, [path])
 }
