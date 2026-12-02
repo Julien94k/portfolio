@@ -219,13 +219,13 @@ export const projects: Project[] = [
   {
     slug: 'jobradar',
     name: 'JobRadar',
-    headline: ['Ma recherche d’emploi, automatisée.', 'Un LLM note les offres, mon téléphone sonne pour les meilleures.'],
+    headline: ['Les offres d’emploi, réunies et triées.', 'Un LLM les note, mon téléphone sonne pour les meilleures.'],
     illustration: 'jobradar',
     title: 'JobRadar',
     summary:
-      'Mon outil de recherche d’emploi : il collecte les offres, les note selon mon profil avec un LLM, et me prévient des meilleures sur mon téléphone.',
+      'Mon outil pour chercher des offres d’emploi : il les collecte, les note selon mon profil avec un LLM, et me prévient des meilleures sur mon téléphone.',
     tagline:
-      'Une veille d’offres d’emploi auto-hébergée. Elle collecte plusieurs sources, retire les doublons, note chaque offre selon mon profil et suit mes candidatures jusqu’à la réponse.',
+      'Une veille d’offres d’emploi auto-hébergée. Elle collecte plusieurs sources, retire les doublons et note les offres selon mon profil.',
     context: 'Projet personnel',
     period: '2026',
     role: 'Seul',
@@ -247,7 +247,6 @@ export const projects: Project[] = [
         heading: 'Le problème',
         blocks: [
           'Chercher un emploi, c’est relire chaque jour les mêmes annonces sur plusieurs sites, souvent publiées en double. JobRadar interroge les API officielles de France Travail, Adzuna et Jooble selon un calendrier, et ne garde qu’une fois une annonce publiée à plusieurs endroits. Pour les reconnaître, il compare une empreinte de l’entreprise et de l’intitulé, normalisés : accents, mentions H/F, forme juridique.',
-          'Mes candidatures se suivent ensuite dans un tableau par étapes, avec notes, dates et rappels de relance.',
         ],
       },
       {
