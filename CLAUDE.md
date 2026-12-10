@@ -13,6 +13,9 @@ Plan suivi et état d'avancement : `PLAN.md`. Direction artistique et liste d'in
 - **Design** : clair, sobre et animé, comme les portfolios de développeurs professionnels (plus de
   style Apple, à la demande de Julien). Suivre `docs/design.md` (jetons, police Onest, cartes de
   projet) ; tout le mouvement vit dans `frontend/src/styles/motion.css`.
+- **Bureau 3D de l’accueil** : scène dans `frontend/src/desk/`, fiches dans `src/content/desk.ts`. Après
+  tout changement de la scène ou d’un cadrage : `npm run build && npm run affiches && npm run build`
+  (affiches WebP et position des étiquettes). three.js ne doit jamais entrer dans le JavaScript commun.
 - **Commits** : sans trailer `Co-Authored-By` ni mention d'IA.
 - **Sécurité** : toute nouvelle route API doit être ajoutée explicitement à `SecurityConfig` et
   couverte par un test d'accès. Toute ressource tierce casse la CSP de `frontend/nginx/snippets/`.

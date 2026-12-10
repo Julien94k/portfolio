@@ -1,4 +1,5 @@
 import { ContactForm } from '../components/ContactForm'
+import { Desk } from '../components/Desk'
 import { PiSpecs } from '../components/PiSpecs'
 import { ProjectVisual } from '../components/ProjectVisual'
 import { education, experiences, homelab, profile, testimonial, tools } from '../content/profile'
@@ -9,14 +10,14 @@ export function HomePage() {
   const degrees = education.filter((item) => item.degree)
 
   return (
-    <div className="wrap home">
-      <section className="hero enter" aria-labelledby="hero-titre">
+    <>
+      <Desk />
+      <div className="wrap home">
+      <section className="intro enter" aria-label="Présentation">
         <p className="status">
           <span className="live-dot" aria-hidden="true" />
           {profile.availability}
         </p>
-        <h1 id="hero-titre">{profile.name}</h1>
-        <p className="hero-role">Développeur full-stack Java et React.</p>
         <p className="story">
           {profile.story.map(([text, strong]) => (strong ? <strong key={text}>{text}</strong> : text))}
         </p>
@@ -169,6 +170,7 @@ export function HomePage() {
           <ContactForm />
         </div>
       </section>
-    </div>
+      </div>
+    </>
   )
 }

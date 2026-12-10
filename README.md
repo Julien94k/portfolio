@@ -17,8 +17,8 @@ visiteur ──► Cloudflare (HTTPS) ──► tunnel ──► nginx (pages HT
 
 - **API** : Java 25, Spring Boot 3.5, Spring Security, Spring Data JPA / Hibernate, PostgreSQL 16,
   Flyway, Bean Validation.
-- **Front** : React 19, TypeScript, TanStack Query, Vite, rendu statique au build. Polices
-  auto-hébergées, aucune ressource tierce.
+- **Front** : React 19, TypeScript, TanStack Query, Vite, rendu statique au build. Accueil en 3D avec
+  three.js, chargé à la demande. Polices auto-hébergées, aucune ressource tierce.
 - **Tests** : JUnit 5, Mockito, MockMvc, Testcontainers (vrai PostgreSQL), JaCoCo ; Playwright et
   axe-core pour l'accessibilité, Lighthouse CI pour les performances.
 - **Exploitation** : Docker Compose sur un Raspberry Pi 5, nginx, tunnel Cloudflare, GitHub Actions.
@@ -51,6 +51,16 @@ docker compose up -d --build    # http://localhost:8094
 docker compose up -d postgres                  # puis, pour l'atteindre hors Docker, publier 5432
 cd backend && mvn spring-boot:run              # API sur :8080
 cd frontend && npm install && npm run dev      # front sur :3000, /api relayé vers :8080
+```
+
+### Bureau 3D de l’accueil
+
+La scène est dans `frontend/src/desk/` (objets dans `scene.js`, caméra et cadrages dans `engine.ts`), les
+textes des fiches dans `frontend/src/content/desk.ts`. Après une modification de la scène ou d’un cadrage,
+régénérer l’affiche et la position des étiquettes :
+
+```bash
+cd frontend && npm run build && npm run affiches && npm run build
 ```
 
 ### Tests

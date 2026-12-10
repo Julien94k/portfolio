@@ -11,14 +11,17 @@
     "preview": "vite preview",
     "test:unit": "vitest run",
     "test:a11y": "playwright test",
-    "test:lighthouse": "lhci autorun"
+    "test:lighthouse": "lhci autorun",
+    "affiches": "node scripts/desk-posters.mjs"
   },
   "dependencies": {
     "@fontsource-variable/onest": "^5.3.1",
     "@tanstack/react-query": "^5.104.5",
     "@w3c/webmcp-polyfill": "^0.2.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "suncalc": "^2.1.4",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -27,6 +30,8 @@
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/suncalc": "^1.9.2",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.88.0",
     "typescript": "~6.0.3",

@@ -319,9 +319,16 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: 'Clair, comme une page produit',
+        heading: 'Un bureau en 3D qui ne ralentit pas l’accueil',
         blocks: [
-          'Le site s’inspire des pages produit d’Apple : blanc et gris très clair en bandes, une seule police sans-serif, peu de texte et de grands visuels. Mes applis sont montrées dans un cadre de navigateur ou de téléphone, dessiné en CSS ; les projets sans capture montrable ont un schéma dessiné à la main.',
+          'L’accueil est mon bureau, dessiné en code avec three.js : chaque objet ouvre la fiche d’un projet, et la lumière suit l’heure qu’il est à Paris. Sur téléphone, le bureau ne prend que le haut de l’écran, et la fiche s’ouvre juste en dessous.',
+          'La scène pèse plus que tout le reste du site. Le HTML pré-généré montre donc une affiche de la scène, avec les étiquettes à leur place ; three.js n’est téléchargé qu’au premier mouvement de souris, défilement ou toucher, puis remplace l’affiche en fondu. Le cadrage de la scène reproduit celui de l’affiche à tous les formats, pour que rien ne saute. Sans WebGL, l’affiche reste et les fiches s’ouvrent quand même.',
+        ],
+      },
+      {
+        heading: 'Sobre sous le bureau',
+        blocks: [
+          'Sous le bureau, le site reste sobre : une colonne centrée, une seule police (Onest), du texte gris où l’essentiel passe en noir, et des cartes blanches posées sur un fond cassé. Mes applis sont montrées dans un cadre de navigateur ou de téléphone, dessiné en CSS ; les projets sans capture montrable ont un schéma dessiné à la main.',
           'Les mesures du Raspberry Pi, température, durée depuis le dernier démarrage et charge, sont lues dans /sys et /proc par l’API au moment de la visite, et affichées en grands chiffres comme une fiche technique.',
         ],
       },

@@ -1,0 +1,555 @@
+/* ---------- Le bureau en 3D de l’accueil ----------
+   Large : la scène occupe l’écran sous la barre, la fiche s’ouvre à droite par-dessus.
+   Étroit (sous 900 px ou en portrait) : la scène ne prend que le haut de l’écran, la fiche s’ouvre
+   juste en dessous, dans le flux, et le reste du site suit. Même requête que `narrowQuery` (Desk.tsx). */
+
+:root {
+  --bureau: #205a4b;
+  --bureau-pale: #dce8dd;
+  --bureau-encre: #1c2821;
+  --bureau-encre-douce: #39463d;
+  --bureau-voile: #e7e7d8;
+}
+
+:root[data-light='night'] {
+  --bureau-encre: #f7f2e4;
+  --bureau-encre-douce: #dfdfcf;
+  --bureau-voile: #17241e;
+}
+
+.desk {
+  position: relative;
+}
+
+.desk-stage {
+  position: relative;
+  height: calc(100svh - 60px);
+  min-height: 520px;
+  max-height: 1100px;
+  overflow: hidden;
+  container-type: size;
+  background: #c3c8c1;
+  /* Format de l’affiche large, et facteur qui ramène ses pixels à ceux de la scène (object-fit: cover). */
+  --affiche: max(100cqw / 1920, 100cqh / 1477);
+}
+
+.desk-poster img,
+.desk-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.desk-poster img {
+  object-fit: cover;
+}
+
+.desk-canvas {
+  opacity: 0;
+}
+
+.desk[data-scene='ready'] .desk-canvas {
+  opacity: 1;
+}
+
+.desk-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+.desk-canvas canvas[data-pickable='true'] {
+  cursor: pointer;
+}
+
+/* Voiles en haut et en bas : le texte posé sur la scène reste lisible, de jour comme de nuit. */
+.desk-identity,
+.desk-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: 1.25rem var(--gouttiere);
+  color: var(--bureau-encre);
+  pointer-events: none;
+}
+
+.desk-identity {
+  top: 0;
+  padding-bottom: 2.5rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bureau-voile) 82%, transparent), transparent);
+}
+
+.desk-identity h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 640;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.desk-identity p {
+  margin: 0.35rem 0 0;
+  color: var(--bureau-encre-douce);
+  font-size: 14px;
+}
+
+.desk-hud {
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  padding-top: 2.5rem;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--bureau-voile) 88%, transparent), transparent);
+  font-size: 13px;
+}
+
+.desk-hud p {
+  margin: 0;
+}
+
+.desk-hud time {
+  flex-shrink: 0;
+  min-width: 9.5em;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.desk[data-object] .desk-hud p {
+  visibility: hidden;
+}
+
+/* ---------- Étiquettes posées sur les objets ----------
+   Avant la scène, chaque étiquette suit l’affiche : `--x` et `--y` sont ses coordonnées sur l’affiche,
+   comptées depuis le centre (desk-anchors.css, écrit par `npm run affiches`). Ensuite, la scène les
+   place elle-même à chaque image. */
+
+.desk-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.hotspot,
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid rgb(255 255 255 / 0.58);
+  border-radius: 8px;
+  background: #fbfcf1;
+  box-shadow: 0 4px 17px rgb(25 43 37 / 0.16);
+  color: #1c2821;
+  font-size: 13px;
+  font-weight: 640;
+  cursor: pointer;
+}
+
+.hotspot {
+  position: absolute;
+  left: calc(50% + var(--x, 0) * var(--affiche));
+  top: calc(50% + var(--y, 0) * var(--affiche));
+  translate: -50% -50%;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.hotspot span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bureau);
+}
+
+.hotspot[data-hover='true'] {
+  background: #e5eee0;
+}
+
+.hotspot:active,
+.desk-back:active {
+  background: #d9e7d7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hotspot:hover,
+  .desk-back:hover {
+    background: #e5eee0;
+  }
+}
+
+.desk-back {
+  position: absolute;
+  z-index: 2;
+  top: 6.5rem;
+  left: var(--gouttiere);
+}
+
+.desk-back span {
+  color: var(--bureau);
+}
+
+/* ---------- La fiche d’un objet ---------- */
+
+.desk-panel {
+  position: absolute;
+  z-index: 2;
+  top: 1.25rem;
+  right: var(--gouttiere);
+  bottom: 1.25rem;
+  width: min(36%, 30rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--rayon);
+  background: #f9f8f2;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.7),
+    0 12px 38px rgb(28 48 38 / 0.23);
+}
+
+.desk-panel-body {
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+.desk-panel h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.desk-panel h2:focus {
+  outline: none;
+}
+
+.desk-type {
+  margin: 0;
+  color: var(--bureau);
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.desk-summary,
+.desk-detail {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.desk-detail {
+  color: var(--texte-doux);
+  font-size: 15px;
+}
+
+.desk-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.desk-switch button {
+  min-height: 38px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--trait);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texte);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.desk-switch button[aria-pressed='true'] {
+  border-color: #b7c9b9;
+  background: var(--bureau-pale);
+  color: #1d4a3c;
+}
+
+.desk-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0.25rem 0 0;
+}
+
+.desk-study {
+  color: var(--bureau);
+  font-weight: 620;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Visuels propres au bureau, dans la même tuile que les cartes de projet. */
+.desk-figure,
+.desk-infra section,
+.desk-tools li {
+  margin: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f6f6f4, var(--gris-fonce));
+}
+
+.desk-figure {
+  padding: 0.85rem;
+}
+
+.desk-figure figcaption {
+  margin-top: 0.4rem;
+  color: var(--texte-doux);
+  font-size: 12px;
+}
+
+.desk-trad-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.desk-trad-panel {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: end;
+  min-height: 84px;
+  padding: 0.35rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 30% 33%, #d67752 0 16%, transparent 17%),
+    #e9d8bd;
+}
+
+.desk-trad-panel::before {
+  content: '';
+  position: absolute;
+  inset: 21% 0 0;
+  background: #725065;
+  clip-path: polygon(0 100%, 33% 34%, 50% 62%, 79% 15%, 100% 74%, 100% 100%);
+}
+
+.desk-trad-panel span {
+  z-index: 1;
+  padding: 0.2rem 0.5rem;
+  border-radius: 10px;
+  background: #fffaf0;
+  color: var(--texte);
+  font-size: 12px;
+}
+
+.desk-workflow {
+  margin: 0;
+  padding: 0 0 0 0.35rem;
+  list-style: none;
+}
+
+.desk-workflow li {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0 0 0.75rem 1rem;
+  border-left: 1px solid #8eada0;
+  font-size: 13.5px;
+}
+
+.desk-workflow li:last-child {
+  padding-bottom: 0;
+}
+
+.desk-workflow li::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bureau);
+}
+
+.desk-workflow span,
+.desk-infra p,
+.desk-tools p {
+  color: var(--texte-doux);
+  line-height: 1.45;
+}
+
+.desk-infra,
+.desk-tools {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-infra section,
+.desk-tools li {
+  padding: 0.8rem 0.9rem;
+  font-size: 13.5px;
+}
+
+.desk-infra h3,
+.desk-tools h3 {
+  margin: 0 0 0.3rem;
+  font-size: 14px;
+}
+
+.desk-infra p,
+.desk-tools p {
+  margin: 0;
+}
+
+.desk-infra p + p {
+  margin-top: 0.35rem;
+}
+
+.desk-tools .tool-stack {
+  margin-top: 0.35rem;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.desk-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: #0b0b0b;
+  cursor: zoom-in;
+}
+
+.desk-zoom img,
+.desk-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.desk-dialog {
+  width: min(94vw, 1100px);
+  max-height: 90dvh;
+  padding: 0.85rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+.desk-dialog::backdrop {
+  background: rgb(16 25 39 / 0.85);
+}
+
+.desk-dialog form {
+  margin-bottom: 0.6rem;
+}
+
+.desk-dialog figure {
+  margin: 0;
+}
+
+.desk-dialog figcaption {
+  margin-top: 0.5rem;
+  color: var(--texte-doux);
+  font-size: 13px;
+}
+
+/* La présentation, juste sous le bureau. */
+.intro {
+  max-width: var(--mesure);
+  padding: 3.5rem 0 0;
+}
+
+/* ---------- Étroit : le bureau en haut, la fiche et le site en dessous ---------- */
+
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .desk-stage {
+    height: min(62svh, 110vw);
+    min-height: 300px;
+    --affiche: max(100cqw / 900, 100cqh / 1000);
+  }
+
+  .desk-identity {
+    padding: 0.85rem var(--gouttiere) 2rem;
+  }
+
+  .desk-identity h1 {
+    font-size: 1.5rem;
+  }
+
+  .desk-identity p {
+    font-size: 12.5px;
+  }
+
+  .desk-hud {
+    padding: 1.5rem var(--gouttiere) 0.65rem;
+    font-size: 12px;
+  }
+
+  .hotspot {
+    min-height: 32px;
+    padding: 5px 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .hotspot span {
+    width: 5px;
+    height: 5px;
+  }
+
+  /* Zoom sur un objet : le nom s’efface pour laisser toute la hauteur à l’objet. */
+  .desk[data-object] .desk-identity {
+    opacity: 0;
+  }
+
+  .desk-back {
+    top: 0.85rem;
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .desk-panel {
+    position: static;
+    width: auto;
+    overflow: visible;
+    border-radius: 0;
+    background: var(--fond);
+    box-shadow: 0 -1px 0 var(--trait);
+  }
+
+  .desk-panel-body {
+    max-width: calc(var(--page) + 2 * var(--gouttiere));
+    margin: 0 auto;
+    padding: 1.5rem var(--gouttiere) 0.5rem;
+  }
+
+  .desk-panel h2 {
+    font-size: 2.25rem;
+  }
+
+  .intro {
+    padding-top: 2.5rem;
+  }
+}
+
+@media (pointer: coarse) {
+  /* Cible tactile d’au moins 44 px, sans grossir l’étiquette. */
+  .hotspot::after {
+    content: '';
+    position: absolute;
+    inset: -6px -2px;
+  }
+}

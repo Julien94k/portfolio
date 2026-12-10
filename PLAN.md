@@ -251,3 +251,27 @@ animations, qui parte de vrais portfolios. Mouvement selon les skills d'Emil Kow
 - [x] Fond du haut de page : points sur halos, choisi parmi quatre maquettes
 - [x] Déploiement sur le Pi
 
+
+---
+
+# Version 6 : le bureau en 3D
+
+Retour de Julien sur les maquettes de décembre (`work/portfolio-concepts/bureau-3d`, captures sur ClipShare
+« Portfolio/Recherche design - décembre 2026 ») : il retient le bureau en 3D, en demandant que, sur mobile,
+le bureau ne prenne que le haut de l’écran au lieu des deux tiers occupés par les murs et le sol.
+
+## Ce qui change
+
+- [x] L’accueil s’ouvre sur le bureau (three.js) : un objet par contenu réel. Enveloppe → Tima, manga →
+      ManGuessr et trad-manga, clavier → PianoLearn, téléphone → JobRadar, carnet → ce portfolio,
+      écran → L’Atelier, Raspberry Pi → serveurs, dashboard et petits outils
+- [x] Chaque fiche reprend le visuel de l’étude de cas et y renvoie ; textes dans `src/content/desk.ts`
+- [x] Large : scène plein écran sous la barre, fiche à droite. Étroit (sous 900 px ou en portrait) : scène
+      dans le haut de l’écran (62 % au plus), fiche juste en dessous, puis le site classique
+- [x] Lumière réglée sur l’heure de Paris (soleil et lune calculés), voiles du texte clair ou sombre
+- [x] Affiche WebP pré-rendue (`npm run affiches`) : three.js ne se charge qu’au premier signe d’activité
+- [x] Repli sans WebGL : l’affiche reste, les fiches s’ouvrent. Mouvement réduit : la caméra saute
+- [x] Le reste de l’accueil est conservé sous le bureau : présentation, projets, parcours, Pi, outils,
+      recommandation, contact
+- [x] Tests `e2e/desk.spec.ts` (fiches, clavier, mise en page mobile, chargement différé, axe fiche ouverte)
+- [x] Lighthouse inchangé : 100 partout en bureau, 97/100/100/100 en mobile, CLS 0

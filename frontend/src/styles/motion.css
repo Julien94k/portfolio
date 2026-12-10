@@ -299,6 +299,53 @@ html[data-motion] .cards > [data-reveal][data-visible]:nth-child(odd):not(:first
   }
 }
 
+/* Bureau 3D : la scène remplace l'affiche en fondu, sans rien déplacer. La caméra elle-même est animée
+   par le moteur (desk/engine.ts), et saute directement à sa place en mouvement réduit. */
+.desk-canvas {
+  transition: opacity 500ms var(--ease-out);
+}
+
+.desk-identity {
+  transition: opacity 200ms ease;
+}
+
+.hotspot,
+.desk-back {
+  transition:
+    background-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.hotspot:active,
+.desk-back:active {
+  transform: scale(0.97);
+}
+
+/* La fiche glisse depuis la droite en large, monte légèrement sous le bureau en étroit. */
+@keyframes fiche {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+@keyframes fiche-dessous {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.desk-panel:not([hidden]) {
+  animation: fiche 320ms var(--ease-out) both;
+}
+
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .desk-panel:not([hidden]) {
+    animation-name: fiche-dessous;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   @keyframes entree {
     from {
@@ -340,6 +387,23 @@ html[data-motion] .cards > [data-reveal][data-visible]:nth-child(odd):not(:first
 
   .live-dot::after {
     animation: none;
+  }
+
+  @keyframes fiche {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fiche-dessous {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .hotspot,
+  .desk-back {
+    transform: none !important;
   }
 
   html {

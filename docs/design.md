@@ -11,6 +11,24 @@ Coursey (paco.me), Brittany Chiang (brittanychiang.com), Lee Robinson (leerob.co
 d'Emil Kowalski (`emil-design-eng`, `animate`, `animation-performance`), installés dans
 `~/.agents/skills/`.
 
+## Accueil : le bureau en 3D (v6)
+
+L’accueil s’ouvre sur mon bureau dessiné en three.js, choisi par Julien parmi les maquettes de décembre
+2026. Chaque objet porte une étiquette et ouvre une fiche : enveloppe (Tima), manga (ManGuessr,
+trad-manga), clavier (PianoLearn), téléphone (JobRadar), carnet (ce portfolio), écran (L’Atelier),
+Raspberry Pi (serveurs, dashboard, petits outils). Le reste du site suit sous le bureau, inchangé.
+
+- **Large** : scène sur toute la hauteur sous la barre, fiche à droite par-dessus la scène, l’objet
+  zoomé décalé à gauche.
+- **Étroit** (sous 900 px ou en portrait) : la scène ne prend que le haut de l’écran (`min(62svh,
+  110vw)`), cadrée en plongée pour que le bureau la remplisse. La fiche s’ouvre dans le flux, juste
+  sous la scène, et le nom s’efface pendant le zoom.
+- **Couleurs du bureau** : vert `--bureau` (#205A4B) pour les points des étiquettes, le type de projet
+  et le lien d’étude de cas ; voiles clairs le jour, sombres la nuit (`html[data-light]`).
+- **Affiche** : `public/images/bureau*.webp`, rendue depuis la scène elle-même. La scène reproduit
+  le cadrage `object-fit: cover` de l’affiche à tous les formats, pour que le passage de l’une à
+  l’autre ne se voie pas. Les étiquettes suivent l’affiche par `desk-anchors.css`, puis la scène.
+
 ## Principes
 
 - **Une colonne centrée, alignée à gauche** (`--page`, 52rem). Toutes les sections partagent le même
@@ -24,7 +42,7 @@ d'Emil Kowalski (`emil-design-eng`, `animate`, `animation-performance`), install
 - **Les applis dans leur appareil** : navigateur pour un site, téléphone pour une appli mobile. Les
   projets sans capture montrable (Tima, JobRadar, ce portfolio) ont un schéma SVG.
 - **Fond du haut de page** : trame de points sur trois halos flous (bleu d'accent, vert du voyant,
-  violet), qui s'efface avant les projets (`body::before` dans `layout.css`). Choisi par Julien parmi
+  violet), qui s'efface avant les projets (`body::before` dans `layout.css`). Sur l'accueil, le bureau la recouvre. Choisi par Julien parmi
   quatre maquettes (points seuls, halo seul, courbes de niveau, points sur halo).
 - **Cartes blanches** posées sur le fond cassé, avec un filet d'un pixel plutôt qu'une ombre. Seuls les
   appareils ont une vraie ombre portée.
@@ -48,7 +66,7 @@ Thème clair uniquement, monochrome, une seule couleur d'accent.
 ## Typographie
 
 Une seule famille : **Onest** (variable, auto-hébergée). Texte courant en 16 px, interligne 1,6.
-Titres en demi-gras (600), approche serrée (`-0.02em` à `-0.04em`). Nom en 56 px au plus.
+Titres en demi-gras (600), approche serrée (`-0.02em` à `-0.04em`). Nom en 44 px au plus, posé sur le bureau.
 
 ## Composants
 
@@ -73,6 +91,7 @@ Tout est dans `frontend/src/styles/motion.css`, avec ses règles en tête de fic
 | Frise du parcours (Formation) | Le rail se trace, les points s'allument et la jauge sous le titre collant « Formation » se remplit au défilement ; `timeline-scope` relie la frise à son titre. CSS seul, frise statique et complète sans prise en charge ou en mouvement réduit | Donner du relief au parcours sans script |
 | Voyants | Onde verte continue, linéaire | État « en direct » |
 | Mesures du Pi | Fondu flouté quand une valeur arrive ou change | Évite que le chiffre saute |
+| Bureau 3D | La scène remplace l’affiche en fondu (500 ms) ; la caméra vole vers l’objet (760 ms, `--ease-in-out`) ; la fiche glisse de 18 px (320 ms) ou monte de 10 px en étroit. Mouvement réduit : caméra immédiate, fiche en fondu | Raconter le geste « je m’approche de l’objet » |
 | Envoi du formulaire | La confirmation apparaît en `scale(0.96)` → 1 | Moment rare |
 
 Courbes : `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` pour tout ce qui entre. Jamais `ease-in`, jamais

@@ -16,6 +16,8 @@ import './styles/layout.css'
 import './styles/pages.css'
 import './styles/forms.css'
 import './styles/illustrations.css'
+import './styles/desk.css'
+import './styles/desk-anchors.css'
 import './styles/motion.css'
 
 // L’administration ne sert pas aux visiteurs : son code n’est téléchargé que sur /admin.
