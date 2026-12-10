@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 
-import { deskAliases, deskObjects, findDeskObject, type DeskEntry, type DeskObjectKey } from '../content/desk'
-import { profile, tools } from '../content/profile'
+import { deskAliases, deskObjects, findDeskObject, type DeskEntry, type DeskObjectKey, type DeskShot } from '../content/desk'
+import { profile } from '../content/profile'
 import { findProject } from '../content/projects'
 import type { DeskEngine, Layout } from '../desk/engine'
 import { Link } from '../router/router'
+import { PhoneFrame } from './DeviceFrames'
 import { ProjectVisual } from './ProjectVisual'
 
 /** Même requête que `desk.css` : sous 900 px ou en portrait, la fiche passe sous le bureau. */
@@ -35,6 +36,7 @@ export function Desk() {
   const [selected, setSelected] = useState<DeskObjectKey | null>(null)
   const [entryKey, setEntryKey] = useState<string>('')
   const [time, setTime] = useState<{ label: string; iso: string } | null>(null)
+  const [zoom, setZoom] = useState<DeskShot | null>(null)
 
   const object = selected ? findDeskObject(selected) : undefined
   const entry = object?.entries.find((item) => item.key === entryKey) ?? object?.entries[0]
@@ -148,6 +150,11 @@ export function Desk() {
     }
   }, [selected])
 
+  // Capture agrandie : la fenêtre s’ouvre une fois l’image choisie rendue.
+  useEffect(() => {
+    if (zoom && !dialogRef.current?.open) dialogRef.current?.showModal()
+  }, [zoom])
+
   useEffect(() => {
     if (!selected) return
     const onKey = (event: KeyboardEvent) => {
@@ -163,7 +170,7 @@ export function Desk() {
   }
 
   return (
-    <section className="desk" aria-labelledby="hero-titre" data-object={selected ?? undefined} data-scene={scene}>
+    <section className="desk" id="bureau" tabIndex={-1} aria-labelledby="hero-titre" data-object={selected ?? undefined} data-scene={scene}>
       <div className="desk-stage">
         <picture className="desk-poster">
           <source media={narrowQuery} srcSet="/images/bureau-mobile.webp" width={900} height={1000} />
@@ -241,8 +248,13 @@ export function Desk() {
               {entry.title}
             </h2>
             <p className="desk-summary">{entry.summary}</p>
-            <DeskVisual entry={entry} onZoom={() => dialogRef.current?.showModal()} />
+            <DeskVisual key={entry.key} entry={entry} onZoom={setZoom} />
             <p className="desk-detail">{entry.detail}</p>
+            <ul className="desk-points">
+              {entry.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
             <ul className="tags" aria-label="Technologies">
               {entry.stack.map((tech) => (
                 <li key={tech}>{tech}</li>
@@ -253,23 +265,23 @@ export function Desk() {
         )}
       </section>
 
-      <dialog className="desk-dialog" ref={dialogRef} aria-label="Capture du dashboard">
+      <dialog
+        className="desk-dialog"
+        ref={dialogRef}
+        aria-label={zoom ? `Capture agrandie : ${zoom.label}` : 'Capture agrandie'}
+        onClose={() => setZoom(null)}
+      >
         <form method="dialog">
           <button type="submit" className="button button-quiet">
             Fermer
           </button>
         </form>
-        <figure>
-          <img
-            src="/images/dashboard-demo.webp"
-            alt="Mon dashboard : services privés et publics en ligne, température du Raspberry Pi sur 24 heures, processeur, mémoire, stockage et connexion internet. Données de démonstration."
-            width={1440}
-            height={710}
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Mon dashboard, avec des données de démonstration.</figcaption>
-        </figure>
+        {zoom && (
+          <figure>
+            <img src={zoom.src} alt={zoom.alt} width={zoom.width} height={zoom.height} decoding="async" />
+            <figcaption>{zoom.caption}</figcaption>
+          </figure>
+        )}
       </dialog>
     </section>
   )
@@ -298,97 +310,48 @@ function DeskLinks({ entry }: { entry: DeskEntry }) {
   )
 }
 
-function DeskVisual({ entry, onZoom }: { entry: DeskEntry; onZoom: () => void }) {
-  const project = entry.project ? findProject(entry.project) : undefined
-  if (project) return <ProjectVisual project={project} />
-
-  switch (entry.visual) {
-    case 'trad':
-      return (
-        <figure className="desk-figure desk-trad">
-          <div className="desk-trad-pair">
-            <div className="desk-trad-panel">
-              <span lang="ja">おはよう</span>
-            </div>
-            <div className="desk-trad-panel">
-              <span>Bonjour{' '}!</span>
-            </div>
-          </div>
-          <figcaption>Exemple de traduction et de lettrage</figcaption>
-        </figure>
-      )
-    case 'workflow':
-      return (
-        <ol className="desk-workflow" aria-label="Étapes du workflow de l’Atelier">
-          <li>
-            <strong>Idée</strong>
-            <span>Je propose un sujet, ou je reprends une idée issue de la veille ou de mes audits.</span>
-          </li>
-          <li>
-            <strong>Enquête et plan</strong>
-            <span>Le chercheur rassemble les sources. L’architecte détaille les changements et les tests.</span>
-          </li>
-          <li>
-            <strong>Validation du plan</strong>
-            <span>Je réponds aux questions, je demande des corrections ou je donne mon feu vert.</span>
-          </li>
-          <li>
-            <strong>Réalisation</strong>
-            <span>Le codeur travaille sur une branche dédiée. Les vérifications encadrent ce qu’il peut modifier.</span>
-          </li>
-          <li>
-            <strong>Relecture et aperçu</strong>
-            <span>Un agent relit le diff. Je teste l’aperçu avant de valider la fusion.</span>
-          </li>
-          <li>
-            <strong>Mise en ligne</strong>
-            <span>Je valide le déploiement. Un contrôle de santé peut déclencher le retour arrière.</span>
-          </li>
-        </ol>
-      )
-    case 'infra':
-      return (
-        <div className="desk-infra">
-          <section>
-            <h3>Raspberry Pi 5</h3>
-            <p>Docker héberge ce portfolio et ManGuessr. Un tunnel Cloudflare permet au public d’y accéder.</p>
-            <p>L’Atelier, ClipShare, AI Radar et le dashboard restent accessibles sur mon réseau.</p>
-          </section>
-          <section>
-            <h3>Dell Inspiron · Debian</h3>
-            <p>Le Dell héberge trad-manga et un GitLab privé pour mes dépôts. J’accède aux outils privés par le réseau local ou WireGuard.</p>
-          </section>
-        </div>
-      )
-    case 'dashboard':
-      return (
-        <figure className="desk-figure desk-dashboard">
-          <button type="button" className="desk-zoom" onClick={onZoom} aria-label="Agrandir la capture du dashboard">
-            <img
-              src="/images/dashboard-demo.webp"
-              alt=""
-              width={1440}
-              height={710}
-              loading="lazy"
-              decoding="async"
-            />
-          </button>
-          <figcaption>Mon dashboard, avec des données de démonstration.</figcaption>
-        </figure>
-      )
-    case 'tools':
-      return (
-        <ul className="desk-tools">
-          {tools.map((tool) => (
-            <li key={tool.title}>
-              <h3>{tool.title}</h3>
-              <p>{tool.description}</p>
-              <p className="tool-stack">{tool.stack}</p>
-            </li>
-          ))}
-        </ul>
-      )
-    default:
-      return null
+/** Les captures de la fiche, avec des miniatures quand il y en a plusieurs ; sinon le visuel de l’étude de cas. */
+function DeskVisual({ entry, onZoom }: { entry: DeskEntry; onZoom: (shot: DeskShot) => void }) {
+  const [index, setIndex] = useState(0)
+  const shots = entry.shots ?? []
+  const shot = shots[index]
+  if (!shot) {
+    const project = entry.project ? findProject(entry.project) : undefined
+    return project ? <ProjectVisual project={project} /> : null
   }
+
+  return (
+    <div className="desk-gallery">
+      <figure className={shot.phone ? 'desk-figure desk-figure-phone' : 'desk-figure'}>
+        <button
+          type="button"
+          className="desk-zoom"
+          onClick={() => onZoom(shot)}
+          aria-label={`Agrandir la capture : ${shot.label}`}
+        >
+          {shot.phone ? (
+            <PhoneFrame src={shot.src} alt="" width={shot.width} height={shot.height} />
+          ) : (
+            <img src={shot.src} alt="" width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+          )}
+        </button>
+        <figcaption>{shot.caption}</figcaption>
+      </figure>
+      {shots.length > 1 && (
+        <div className="desk-thumbs" role="group" aria-label="Captures">
+          {shots.map((item, position) => (
+            <button
+              key={item.src}
+              type="button"
+              aria-pressed={position === index}
+              onClick={() => setIndex(position)}
+            >
+              <img src={item.src} alt="" width={item.width} height={item.height} loading="lazy" decoding="async" />
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
 }

@@ -271,7 +271,9 @@ le bureau ne prenne que le haut de l’écran au lieu des deux tiers occupés pa
 - [x] Lumière réglée sur l’heure de Paris (soleil et lune calculés), voiles du texte clair ou sombre
 - [x] Affiche WebP pré-rendue (`npm run affiches`) : three.js ne se charge qu’au premier signe d’activité
 - [x] Repli sans WebGL : l’affiche reste, les fiches s’ouvrent. Mouvement réduit : la caméra saute
-- [x] Le reste de l’accueil est conservé sous le bureau : présentation, projets, parcours, Pi, outils,
-      recommandation, contact
+- [x] Sous le bureau : présentation, parcours, Pi, recommandation, contact. Les sections Projets et
+      Petits outils sont retirées (doublon avec les objets) ; « Projets » dans la barre mène au bureau
+- [x] Fiches enrichies : points concrets par projet, vraies captures de chaque service (galerie et
+      agrandissement), L’Atelier présenté comme amélioration continue de mes projets et veille
 - [x] Tests `e2e/desk.spec.ts` (fiches, clavier, mise en page mobile, chargement différé, axe fiche ouverte)
 - [x] Lighthouse inchangé : 100 partout en bureau, 97/100/100/100 en mobile, CLS 0

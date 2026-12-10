@@ -55,12 +55,6 @@ export type Project = {
 }
 
 /** Petit outil écrit pour moi, présenté en une ligne. */
-export type Tool = {
-  title: string
-  description: string
-  stack: string
-}
-
 /** Une compétence et l'endroit où je m'en suis réellement servi. */
 export type Skill = {
   name: string

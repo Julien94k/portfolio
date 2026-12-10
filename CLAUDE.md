@@ -11,8 +11,8 @@ Plan suivi et état d'avancement : `PLAN.md`. Direction artistique et liste d'in
 - **Ton** : vouvoiement envers le visiteur, première personne, phrases concrètes. Typographie
   française : espace fine insécable (U+202F) avant `: ; ? !`, apostrophe typographique `’`.
 - **Design** : clair, sobre et animé, comme les portfolios de développeurs professionnels (plus de
-  style Apple, à la demande de Julien). Suivre `docs/design.md` (jetons, police Onest, cartes de
-  projet) ; tout le mouvement vit dans `frontend/src/styles/motion.css`.
+  style Apple, à la demande de Julien). Suivre `docs/design.md` (jetons, police Onest, fiches du
+  bureau) ; tout le mouvement vit dans `frontend/src/styles/motion.css`.
 - **Bureau 3D de l’accueil** : scène dans `frontend/src/desk/`, fiches dans `src/content/desk.ts`. Après
   tout changement de la scène ou d’un cadrage : `npm run build && npm run affiches && npm run build`
   (affiches WebP et position des étiquettes). three.js ne doit jamais entrer dans le JavaScript commun.

@@ -16,7 +16,8 @@ d'Emil Kowalski (`emil-design-eng`, `animate`, `animation-performance`), install
 L’accueil s’ouvre sur mon bureau dessiné en three.js, choisi par Julien parmi les maquettes de décembre
 2026. Chaque objet porte une étiquette et ouvre une fiche : enveloppe (Tima), manga (ManGuessr,
 trad-manga), clavier (PianoLearn), téléphone (JobRadar), carnet (ce portfolio), écran (L’Atelier),
-Raspberry Pi (serveurs, dashboard, petits outils). Le reste du site suit sous le bureau, inchangé.
+Raspberry Pi (serveurs, dashboard, petits outils). Sous le bureau : présentation, parcours, hébergement,
+recommandation et contact ; les sections Projets et Petits outils ont été retirées, car elles doublaient les objets.
 
 - **Large** : scène sur toute la hauteur sous la barre, fiche à droite par-dessus la scène, l’objet
   zoomé décalé à gauche.
@@ -36,9 +37,11 @@ Raspberry Pi (serveurs, dashboard, petits outils). Le reste du site suit sous le
 - **Texte gris, l'essentiel en noir.** Le gris (`--texte-doux`) porte le secondaire ; les faits qui
   comptent passent en noir, comme dans l'intro de l'accueil.
 - **Sections courtes** : un titre de 22 px, une ligne grise qui dit à quoi sert la section, le contenu.
-- **Projets en cartes** : une tuile grise où la capture déborde du cadre, puis nom, une phrase, quatre
-  technologies. Toute la carte mène à l'étude de cas ; les liens externes passent au-dessus. Le premier
-  projet (Tima) occupe toute la largeur.
+- **Les projets sont sur le bureau**, plus en cartes sous lui (retiré le 10/12/2026 : doublon avec les
+  objets). Chaque fiche : type, titre, une phrase, captures, détail, points concrets, technologies.
+- **Captures des fiches** : vrais écrans de mes services (`public/images/bureau/`), agrandissables, avec
+  des miniatures quand il y en a plusieurs. Données privées floutées (noms d'entreprises dans JobRadar).
+  Aucune capture de Tima. Pour les refaire : Playwright sur le réseau local, puis WebP qualité 80.
 - **Les applis dans leur appareil** : navigateur pour un site, téléphone pour une appli mobile. Les
   projets sans capture montrable (Tima, JobRadar, ce portfolio) ont un schéma SVG.
 - **Fond du haut de page** : trame de points sur trois halos flous (bleu d'accent, vert du voyant,
@@ -87,7 +90,7 @@ Tout est dans `frontend/src/styles/motion.css`, avec ses règles en tête de fic
 | Sections (`data-reveal`) | Apparition au défilement, une seule fois, 800 ms | Rythme de lecture ; armé par `useReveal`, sans JS tout est visible |
 | Boutons, liens du menu | `scale(0.97)` à l'appui, 160 ms | Retour immédiat au toucher |
 | Cartes de projet | L'appareil monte de 6 px, la flèche avance de 3 px (souris uniquement) | Indique que la carte entière est cliquable |
-| Appareils des cartes de l'accueil | Partent inclinés de quelques degrés (10°, 6° sur mobile) et se redressent quand la carte entre à l'écran, liés au défilement, CSS seul. À plat sans prise en charge ou en mouvement réduit | Donner du relief aux vraies applis sans script |
+| ~~Appareils des cartes de l'accueil~~ (retiré avec les cartes, v6) | Partent inclinés de quelques degrés (10°, 6° sur mobile) et se redressent quand la carte entre à l'écran, liés au défilement, CSS seul. À plat sans prise en charge ou en mouvement réduit | Donner du relief aux vraies applis sans script |
 | Frise du parcours (Formation) | Le rail se trace, les points s'allument et la jauge sous le titre collant « Formation » se remplit au défilement ; `timeline-scope` relie la frise à son titre. CSS seul, frise statique et complète sans prise en charge ou en mouvement réduit | Donner du relief au parcours sans script |
 | Voyants | Onde verte continue, linéaire | État « en direct » |
 | Mesures du Pi | Fondu flouté quand une valeur arrive ou change | Évite que le chiffre saute |

@@ -291,133 +291,105 @@
   text-underline-offset: 0.25em;
 }
 
-/* Visuels propres au bureau, dans la même tuile que les cartes de projet. */
-.desk-figure,
-.desk-infra section,
-.desk-tools li {
+/* Captures des fiches, dans la même tuile que les cartes de projet. */
+.desk-gallery {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.desk-figure {
   margin: 0;
+  padding: 0.85rem;
   border-radius: 12px;
   background: linear-gradient(180deg, #f6f6f4, var(--gris-fonce));
 }
 
-.desk-figure {
-  padding: 0.85rem;
-}
-
 .desk-figure figcaption {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
   color: var(--texte-doux);
   font-size: 12px;
-}
-
-.desk-trad-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.4rem;
-}
-
-.desk-trad-panel {
-  position: relative;
-  display: grid;
-  align-items: end;
-  justify-items: end;
-  min-height: 84px;
-  padding: 0.35rem;
-  overflow: hidden;
-  border-radius: 8px;
-  background:
-    radial-gradient(circle at 30% 33%, #d67752 0 16%, transparent 17%),
-    #e9d8bd;
-}
-
-.desk-trad-panel::before {
-  content: '';
-  position: absolute;
-  inset: 21% 0 0;
-  background: #725065;
-  clip-path: polygon(0 100%, 33% 34%, 50% 62%, 79% 15%, 100% 74%, 100% 100%);
-}
-
-.desk-trad-panel span {
-  z-index: 1;
-  padding: 0.2rem 0.5rem;
-  border-radius: 10px;
-  background: #fffaf0;
-  color: var(--texte);
-  font-size: 12px;
-}
-
-.desk-workflow {
-  margin: 0;
-  padding: 0 0 0 0.35rem;
-  list-style: none;
-}
-
-.desk-workflow li {
-  position: relative;
-  display: grid;
-  gap: 0.1rem;
-  padding: 0 0 0.75rem 1rem;
-  border-left: 1px solid #8eada0;
-  font-size: 13.5px;
-}
-
-.desk-workflow li:last-child {
-  padding-bottom: 0;
-}
-
-.desk-workflow li::before {
-  content: '';
-  position: absolute;
-  top: 0.4rem;
-  left: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--bureau);
-}
-
-.desk-workflow span,
-.desk-infra p,
-.desk-tools p {
-  color: var(--texte-doux);
   line-height: 1.45;
 }
 
-.desk-infra,
-.desk-tools {
+.desk-figure-phone .desk-zoom {
+  width: min(52%, 190px);
+  margin-inline: auto;
+  border-radius: 0;
+  background: none;
+}
+
+.desk-figure-phone .device-phone {
+  max-width: none;
+}
+
+.desk-thumbs {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.desk-thumbs button {
   display: grid;
-  gap: 0.5rem;
+  flex: 1 1 0;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.3rem 0.3rem 0.4rem;
+  border: 1px solid var(--trait);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--texte-doux);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.desk-thumbs button[aria-pressed='true'] {
+  border-color: var(--bureau);
+  color: var(--texte);
+  box-shadow: inset 0 0 0 1px var(--bureau);
+}
+
+.desk-thumbs img {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: 5px;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.desk-thumbs span {
+  overflow: hidden;
+  padding-inline: 0.15rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desk-points {
+  display: grid;
+  gap: 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.desk-infra section,
-.desk-tools li {
-  padding: 0.8rem 0.9rem;
-  font-size: 13.5px;
-}
-
-.desk-infra h3,
-.desk-tools h3 {
-  margin: 0 0 0.3rem;
   font-size: 14px;
+  line-height: 1.5;
 }
 
-.desk-infra p,
-.desk-tools p {
-  margin: 0;
+.desk-points li {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--texte-doux);
 }
 
-.desk-infra p + p {
-  margin-top: 0.35rem;
-}
-
-.desk-tools .tool-stack {
-  margin-top: 0.35rem;
-  font-family: var(--mono);
-  font-size: 12px;
+.desk-points li::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  left: 0.1rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bureau);
 }
 
 .desk-zoom {
@@ -436,6 +408,13 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.desk-dialog img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(90dvh - 6.5rem);
+  margin-inline: auto;
 }
 
 .desk-dialog {

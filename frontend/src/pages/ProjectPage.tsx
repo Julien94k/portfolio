@@ -12,7 +12,7 @@ export function ProjectPage({ project }: { project: Project }) {
     <article className="wrap case">
       <header className="case-header enter">
         <p>
-          <Link href="/#projets" className="back lien">
+          <Link href="/#bureau" className="back lien">
             <span className="arrow" aria-hidden="true">
               ←
             </span>

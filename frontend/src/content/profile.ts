@@ -1,4 +1,4 @@
-import type { Education, Experience, Skill, Testimonial, Tool } from './types'
+import type { Education, Experience, Skill, Testimonial } from './types'
 
 export const profile = {
   name: 'Julien Lim',
@@ -126,21 +126,6 @@ export const skills: Skill[] = [
     context: 'Formation Master 3 : la même marketplace écrite en Java puis en Kotlin, avec un front Angular.',
   },
   { name: 'Méthode', context: 'Scrumban chez Takima : tickets, revue de code, QA, sprints de deux semaines.' },
-]
-
-export const tools: Tool[] = [
-  {
-    title: 'ClipShare',
-    description:
-      'Pour passer un fichier ou une note de mon téléphone à mon PC sans passer par une messagerie. Une page web sur mon réseau local, mise à jour en direct.',
-    stack: 'Python, Flask, WebSocket',
-  },
-  {
-    title: 'AI Radar',
-    description:
-      'Ma veille sur les modèles d’IA : annonces, prix et performances, avec des sources classées par fiabilité.',
-    stack: 'Python, FastAPI, SQLite',
-  },
 ]
 
 export const homelab =

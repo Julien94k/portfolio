@@ -9,7 +9,7 @@ export function ParcoursPage() {
         <h1>Mon parcours</h1>
         <p className="lead">
           La version CV : expérience, compétences et formation. Les projets, eux, sont racontés{' '}
-          <Link href="/#projets">sur l’accueil</Link>.
+          <Link href="/#bureau">sur l’accueil</Link>.
         </p>
       </header>
 

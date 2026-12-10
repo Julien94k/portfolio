@@ -56,7 +56,8 @@ cd frontend && npm install && npm run dev      # front sur :3000, /api relayé v
 ### Bureau 3D de l’accueil
 
 La scène est dans `frontend/src/desk/` (objets dans `scene.js`, caméra et cadrages dans `engine.ts`), les
-textes des fiches dans `frontend/src/content/desk.ts`. Après une modification de la scène ou d’un cadrage,
+textes et captures des fiches dans `frontend/src/content/desk.ts` (images dans
+`frontend/public/images/bureau/`, données privées floutées, aucune capture de Tima). Après une modification de la scène ou d’un cadrage,
 régénérer l’affiche et la position des étiquettes :
 
 ```bash

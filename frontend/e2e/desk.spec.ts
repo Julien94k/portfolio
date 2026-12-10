@@ -67,6 +67,27 @@ test('au clavier : focus sur la fiche, Échap revient à l’objet', async ({ pa
   await expect(tima).toBeFocused()
 })
 
+test('les captures se changent par leurs miniatures et s’agrandissent', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('html[data-motion]').waitFor({ state: 'attached' })
+  await page.getByRole('button', { name: 'L’Atelier', exact: true }).click()
+
+  const panel = page.locator('#bureau-fiche')
+  const atelier = deskObjects.find((object) => object.key === 'atelier')!.entries[0]
+  const thumbs = panel.getByRole('group', { name: 'Captures' }).getByRole('button')
+  await expect(thumbs).toHaveCount(atelier.shots!.length)
+  await thumbs.nth(1).click()
+  await expect(thumbs.nth(1)).toHaveAttribute('aria-pressed', 'true')
+  await expect(panel.locator('.desk-figure figcaption')).toHaveText(atelier.shots![1].caption)
+
+  await panel.getByRole('button', { name: /Agrandir la capture/ }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByRole('img')).toHaveAttribute('alt', atelier.shots![1].alt)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(panel).toBeVisible()
+})
+
 test('en étroit, le bureau reste en haut et la fiche s’ouvre en dessous', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', 'mise en page mobile')
   await page.goto('/')

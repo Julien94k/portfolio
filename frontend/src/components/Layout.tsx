@@ -6,7 +6,7 @@ import { useRouter } from '../router/context'
 import { Link } from '../router/router'
 
 const nav = [
-  { href: '/#projets', label: 'Projets' },
+  { href: '/#bureau', label: 'Projets' },
   { href: '/parcours', label: 'Parcours' },
   { href: '/#contact', label: 'Contact' },
 ]

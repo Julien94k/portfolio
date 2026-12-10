@@ -55,11 +55,6 @@ html[data-motion] [data-reveal]:not([data-visible]) {
   transform: translateY(18px);
 }
 
-/* Dans une grille, la seconde colonne suit la première d'un temps. */
-html[data-motion] .cards > [data-reveal][data-visible]:nth-child(odd):not(:first-child) {
-  transition-delay: 90ms;
-}
-
 /* Appui : le bouton cède un peu sous le doigt. */
 .button,
 .nav-link {
@@ -75,16 +70,8 @@ html[data-motion] .cards > [data-reveal][data-visible]:nth-child(odd):not(:first
   transform: scale(0.97);
 }
 
-/* Les cartes de projet : l'appareil se soulève, la flèche avance. Survol à la souris uniquement :
-   sur écran tactile, un toucher déclencherait un faux survol. */
-.card {
-  transition: transform 200ms var(--ease-out);
-}
-
-.card:has(.card-link:active) {
-  transform: scale(0.99);
-}
-
+/* Les liens fléchés : la flèche avance au survol. Survol à la souris uniquement : sur écran tactile,
+   un toucher déclencherait un faux survol. */
 .media > * {
   transition: transform 500ms var(--ease-out);
 }
@@ -100,11 +87,6 @@ html[data-motion] .cards > [data-reveal][data-visible]:nth-child(odd):not(:first
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .card:hover .media > * {
-    transform: translateY(-6px);
-  }
-
-  .card:hover .arrow,
   .lien:hover .arrow,
   .next:hover .arrow {
     transform: translateX(3px);
@@ -170,49 +152,6 @@ html[data-motion] .cards > [data-reveal][data-visible]:nth-child(odd):not(:first
 
 .form-success {
   animation: confirmation 350ms var(--ease-out) both;
-}
-
-/* Relief des appareils au défilement : sur les cartes, la capture part légèrement inclinée et se
-   redresse à mesure que son cadre monte à l'écran. Seul `rotate` est animé, `transform` reste libre
-   pour le survol. La timeline est posée sur le cadre : comme il masque ce qui déborde, un view() sur
-   l'appareil suivrait le cadre et non la page. Sans prise en charge ou en mouvement réduit, à plat. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .card .media-screen,
-    .card .media-phone {
-      perspective: 900px;
-      view-timeline: --cadre block;
-    }
-
-    @keyframes redressement {
-      from {
-        rotate: x var(--incl, 10deg);
-      }
-
-      to {
-        rotate: x 0deg;
-      }
-    }
-
-    /* Pas de raccourci `animation`, qui annulerait animation-timeline : elle reste en dernier. */
-    .card .media-screen > .device-browser,
-    .card .media-phone > .device-phone {
-      transform-origin: 50% 100%;
-      animation-name: redressement;
-      animation-duration: 1ms;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --cadre;
-      animation-range: entry 0% entry 180%;
-    }
-
-    @media (max-width: 760px) {
-      .card .media-screen,
-      .card .media-phone {
-        --incl: 6deg;
-      }
-    }
-  }
 }
 
 /* Frise du parcours : le rail se trace, les points s'allument et la jauge sous « Formation » se remplit
@@ -377,7 +316,6 @@ html[data-motion] .cards > [data-reveal][data-visible]:nth-child(odd):not(:first
     transform: none;
   }
 
-  .card,
   .media > *,
   .arrow,
   .button,

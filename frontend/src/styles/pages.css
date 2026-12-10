@@ -1,9 +1,7 @@
 /* ---------- Surfaces communes ---------- */
 
 /* Carte blanche posée sur le fond cassé : un filet d'un pixel plutôt qu'une ombre. */
-.card,
 .specs,
-.tool,
 .quote,
 .contact-card,
 .testimonial,
@@ -106,75 +104,6 @@
   font-size: 15px;
 }
 
-/* ---------- Cartes de projet ---------- */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 8px;
-}
-
-.card-featured {
-  grid-column: 1 / -1;
-}
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 1rem 0.75rem 0.75rem;
-}
-
-.card-body h3 {
-  font-size: 17px;
-  letter-spacing: -0.015em;
-}
-
-.card-body > p {
-  margin: 0.35rem 0 1rem;
-  color: var(--texte-doux);
-  font-size: 15px;
-}
-
-/* Toute la carte mène à l'étude de cas : le lien du titre s'étend sur elle. */
-.card-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.card-link:focus-visible {
-  outline: none;
-}
-
-.card:has(.card-link:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.card-body .tags {
-  margin-top: auto;
-}
-
-/* Les liens externes passent au-dessus du lien étendu. */
-.card-links {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0.9rem 0 0;
-  font-size: 14px;
-}
-
 /* ---------- Visuels : tuile grise, appareil qui déborde ---------- */
 
 .media {
@@ -183,10 +112,6 @@
   aspect-ratio: 16 / 10;
   border-radius: 12px;
   background: linear-gradient(180deg, #f6f6f4, var(--gris-fonce));
-}
-
-.card-featured .media {
-  aspect-ratio: 2 / 1;
 }
 
 .media-large {
@@ -391,36 +316,6 @@
 .specs-note {
   margin: 1.1rem 0 0;
   color: var(--texte-doux);
-  font-size: 13px;
-}
-
-/* ---------- Petits outils ---------- */
-
-.tools {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-}
-
-.tool {
-  padding: 1.25rem 1.35rem;
-}
-
-.tool h3 {
-  font-size: 16px;
-}
-
-.tool p {
-  margin: 0.35rem 0 0.75rem;
-  color: var(--texte-doux);
-  font-size: 15px;
-}
-
-.tool .tool-stack {
-  margin: 0;
   font-size: 13px;
 }
 
@@ -915,15 +810,6 @@
   .specs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 1.25rem;
-  }
-
-  .cards,
-  .tools {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .card-featured .media {
-    aspect-ratio: 16 / 10;
   }
 
   .rows li,
