@@ -11,6 +11,8 @@ import { ProjectVisual } from './ProjectVisual'
 /** Même requête que `desk.css` : sous 900 px ou en portrait, la fiche passe sous le bureau. */
 const narrowQuery = '(max-width: 899px), (max-aspect-ratio: 1/1)'
 const reducedQuery = '(prefers-reduced-motion: reduce)'
+/** À changer après chaque `npm run affiches` : les affiches gardent leur nom et sont en cache 7 jours (Cloudflare, navigateurs). */
+const posterVersion = '2026-12-10'
 
 type SceneState = 'poster' | 'loading' | 'ready' | 'fallback'
 
@@ -173,9 +175,9 @@ export function Desk() {
     <section className="desk" id="bureau" tabIndex={-1} aria-labelledby="hero-titre" data-object={selected ?? undefined} data-scene={scene}>
       <div className="desk-stage">
         <picture className="desk-poster">
-          <source media={narrowQuery} srcSet="/images/bureau-mobile.webp" width={900} height={1000} />
+          <source media={narrowQuery} srcSet={`/images/bureau-mobile.webp?v=${posterVersion}`} width={900} height={1000} />
           <img
-            src="/images/bureau.webp"
+            src={`/images/bureau.webp?v=${posterVersion}`}
             alt="Mon bureau dessiné en 3D : une enveloppe Tima, un manga sur l’étagère, un clavier de piano, un téléphone, un carnet, deux écrans et un Raspberry Pi."
             width={1920}
             height={1477}

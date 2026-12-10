@@ -29,7 +29,7 @@ type Pose = { eye: [number, number, number]; target: [number, number, number]; z
  * et la scène se superposent donc exactement, quel que soit le format.
  */
 const overview: Record<Layout, Pose & { ratio: number }> = {
-  wide: { eye: [5.5, 6.2, 10.45], target: [0, 2.23, -0.46], zoom: 0.91, ratio: 1.3 },
+  wide: { eye: [5.5, 6.2, 10.45], target: [0, 2.23, -0.46], zoom: 0.82, ratio: 1.3 },
   narrow: { eye: [3.2, 9.6, 8.0], target: [0.1, 2.3, -0.3], zoom: 0.68, ratio: 0.9 },
 }
 

@@ -2,38 +2,38 @@
    Position de chaque étiquette sur l’affiche, en pixels de l’affiche, comptés depuis son centre. */
 
 .hotspot[data-object='tima'] {
-  --x: -637;
-  --y: 113;
+  --x: -574;
+  --y: 102;
 }
 
 .hotspot[data-object='manga'] {
-  --x: 385;
-  --y: -314;
+  --x: 347;
+  --y: -283;
 }
 
 .hotspot[data-object='piano'] {
-  --x: -303;
-  --y: 55;
+  --x: -273;
+  --y: 49;
 }
 
 .hotspot[data-object='jobradar'] {
-  --x: -100;
-  --y: 214;
+  --x: -90;
+  --y: 193;
 }
 
 .hotspot[data-object='portfolio'] {
-  --x: -548;
-  --y: -45;
+  --x: -493;
+  --y: -41;
 }
 
 .hotspot[data-object='atelier'] {
-  --x: 307;
-  --y: -264;
+  --x: 277;
+  --y: -238;
 }
 
 .hotspot[data-object='pi'] {
-  --x: 199;
-  --y: 315;
+  --x: 179;
+  --y: 284;
 }
 
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {

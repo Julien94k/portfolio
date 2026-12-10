@@ -3,6 +3,7 @@
 //   npm run build && npm run affiches
 // Le script sert `dist` avec `vite preview`, ouvre l’accueil dans Chromium (rendu WebGL logiciel), fige
 // l’horloge sur une fin de matinée, puis écrit public/images/bureau*.webp et src/styles/desk-anchors.css.
+// Changer ensuite `posterVersion` dans src/components/Desk.tsx, sinon le cache sert l’ancienne affiche.
 import { spawn } from 'node:child_process'
 import { writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
