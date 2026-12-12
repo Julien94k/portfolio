@@ -19,7 +19,7 @@ function validate(values: Values): Errors {
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Cette adresse e-mail n’est pas valide.'
   const length = values.message.trim().length
   if (length === 0) errors.message = 'Écrivez votre message.'
-  else if (length < 10 || length > 4000) errors.message = 'Entre 10 et 4000 caractères.'
+  else if (length < 10 || length > 4000) errors.message = 'Votre message doit contenir entre 10 et 4 000 caractères.'
   return errors
 }
 
@@ -27,8 +27,8 @@ function generalError(error: unknown): string | undefined {
   if (!(error instanceof ApiError)) return undefined
   const { status, detail } = error.problem
   if (status === 400) return undefined
-  if (status === 429) return detail ?? 'Trop d’envois depuis votre connexion. Réessayez dans une minute.'
-  return detail ?? 'L’envoi a échoué. Réessayez dans un instant, ou écrivez-moi sur LinkedIn.'
+  if (status === 429) return detail ?? 'La limite d’envoi est atteinte. Réessayez dans une minute.'
+  return detail ?? 'L’envoi a échoué. Réessayez dans un instant ou écrivez-moi sur LinkedIn.'
 }
 
 export function ContactForm() {
@@ -84,7 +84,7 @@ export function ContactForm() {
   if (mutation.isSuccess) {
     return (
       <div className="form-success" ref={confirmation} tabIndex={-1} role="status">
-        <p>Message envoyé, merci. Il arrive directement sur mon téléphone, je vous réponds par e-mail.</p>
+        <p>Merci pour votre message ! Je vous répondrai par e-mail.</p>
         <button
           type="button"
           className="button-quiet"
@@ -187,7 +187,7 @@ export function ContactForm() {
         </button>
       </div>
       <p className="form-note">
-        Votre message est conservé un an au plus, puis supprimé. Il n’est transmis à personne.
+        Je conserve votre message pendant un an maximum et je ne le partage avec personne.
       </p>
     </form>
   )

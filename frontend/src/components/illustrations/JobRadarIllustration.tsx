@@ -17,7 +17,7 @@ export function JobRadarIllustration() {
       className="ill"
       viewBox="0 0 520 320"
       role="img"
-      aria-label="Schéma : un radar balaie les offres de France Travail, Adzuna et Jooble ; trois offres ressortent et déclenchent une notification sur le téléphone."
+      aria-label="JobRadar compare les offres de France Travail, Adzuna et Jooble et envoie une notification pour les trois offres retenues."
     >
       {[45, 90, 130].map((r) => (
         <circle key={r} className="ill-ring" cx={cx} cy={cy} r={r} />

@@ -4,23 +4,35 @@ export const profile = {
   name: 'Julien Lim',
   role: 'Développeur full-stack Java, Spring Boot et React',
   location: 'Île-de-France',
+  /** Chaque paragraphe met en valeur un passage entre deux segments de texte. */
   intro: [
-    'J’ai fait mon stage de fin d’études chez Takima : une formation interne, puis Tima, un logiciel de recrutement en production. J’y ai livré une trentaine de fonctionnalités et de correctifs, dont la création automatique de missions à partir des e-mails clients, analysés par un LLM.',
-    'Chez moi, je me fabrique les outils qui me manquent. Je cherche du travail avec un radar d’offres que j’ai écrit, j’apprends le piano avec ma propre appli, et tout ça tourne sur un Raspberry Pi.',
+    [
+      'Je suis Julien, ',
+      'développeur full-stack spécialisé en Java, Spring Boot et React',
+      '. J’aime comprendre comment les choses fonctionnent et trouver des moyens d’automatiser les tâches qui me prennent du temps au quotidien.',
+    ],
+    [
+      'C’est souvent comme ça que naissent mes applications. Je les héberge et les maintiens chez moi sur ',
+      'mon Raspberry Pi 5',
+      '. J’ai par exemple créé ClipShare pour transférer des fichiers entre mon téléphone et mon ordinateur sans passer par une messagerie. J’ai aussi développé un tableau de bord pour surveiller mes serveurs et vérifier que mes applications restent accessibles.',
+    ],
+    [
+      'Pour faire évoluer ces applications, j’ai conçu ',
+      'L’Atelier, une plateforme qui coordonne plusieurs agents IA',
+      '. Chaque matin, j’y retrouve une sélection d’articles pour ma veille technologique. Les agents croisent cette veille avec les résultats des audits de mes projets pour me proposer des améliorations.',
+    ],
+    [
+      'J’ai défini ',
+      'le rôle de chaque agent, ses outils et ses droits d’accès',
+      '. Une fois que j’ai validé un plan, un agent écrit le code sur une branche dédiée et un autre le relit. Je teste ensuite les changements avant de les mettre en ligne. C’est ainsi que j’ai intégré les tests automatiques d’accessibilité à ce portfolio.',
+    ],
+    [
+      'Chez Takima, j’ai travaillé sur ',
+      'Tima, le logiciel de suivi des candidatures',
+      ' de l’entreprise. Pendant mon stage de fin d’études, j’ai développé une fonctionnalité qui préremplit les fiches de mission à partir des e-mails des clients et de leurs pièces jointes. Les recruteurs peuvent ainsi vérifier et compléter les informations sans tout ressaisir.',
+    ],
   ],
-  /** L'intro de l'accueil : texte gris, seuls les segments `true` passent en noir. */
-  story: [
-    ['J’ai fait mon stage de fin d’études chez Takima, sur ', false],
-    ['un logiciel de recrutement en production', true],
-    ['. J’y ai livré ', false],
-    ['une trentaine de fonctionnalités et de correctifs', true],
-    [', dont ', false],
-    ['un LLM qui transforme les e-mails des clients en missions pré-remplies', true],
-    ['. Chez moi, ', false],
-    ['je me fabrique les outils qui me manquent', true],
-    [', et ils tournent sur un Raspberry Pi.', false],
-  ] as Array<[string, boolean]>,
-  availability: 'Je cherche un CDI en développement full-stack en Île-de-France, disponible dès maintenant.',
+  availability: 'Je recherche un CDI de développeur full-stack en Île-de-France. Je suis disponible dès maintenant.',
   linkedin: 'https://www.linkedin.com/in/lim-julien',
   github: 'https://github.com/Julien94k',
   repository: 'https://github.com/Julien94k/portfolio',
@@ -28,19 +40,18 @@ export const profile = {
 
 export const experiences: Experience[] = [
   {
-    title: 'Développeur full-stack, stage de fin d’études',
+    title: 'Développeur full-stack · Stage de fin d’études',
     organization: 'Takima',
     place: 'Bagneux (92)',
     period: 'd’avril à septembre 2026',
     summary:
-      'Takima est une ESN d’environ 200 personnes spécialisée en Java, Spring et React. Après la formation interne, j’ai rejoint l’équipe de Tima, l’outil de recrutement utilisé par les recruteurs de Takima et d’un client externe.',
+      'Après huit semaines de formation interne, j’ai rejoint l’équipe qui développe Tima pour les recruteurs de Takima et d’une entreprise cliente. En quatre mois, j’ai livré une trentaine de fonctionnalités et de correctifs.',
     items: [
-      'Une trentaine de fonctionnalités et de correctifs livrés, en Scrumban : sprints de deux semaines, revue de code et validation QA avant chaque mise en production.',
-      'Création automatique des missions de recrutement à partir des e-mails clients et de leurs pièces jointes, analysés par un LLM (Spring AI, sorties JSON structurées, stockage S3). Les recruteurs n’ont plus à tout ressaisir.',
-      'Récupération des comptes rendus d’entretien Gemini (API Google Meet et Drive) pour pré-remplir les évaluations, et changement de fournisseur de LLM par simple configuration (OpenAI vers OpenRouter).',
-      'Contrôle d’accès au niveau de chaque objet sur l’API REST (Spring Security, Keycloak) et formulaire d’inscription public protégé contre le mass-assignment, couverts par des tests.',
-      'Fonctionnalités de bout en bout, de la migration Flyway à l’écran React : notification des candidats par e-mail via un microservice Kafka, entretiens avec participants externes, champs mission et TJM.',
-      'Bugs de production corrigés, dont une recherche insensible aux accents qui ne l’était pas toujours, et une pipeline GitLab CI qui bloquait toute l’équipe.',
+      'J’ai développé un outil qui extrait les informations des e-mails et des pièces jointes pour préremplir les fiches de mission avec Spring AI.',
+      'J’ai intégré les API de Google Meet et Drive pour reprendre les éléments factuels des comptes rendus de Gemini dans les fiches d’évaluation.',
+      'J’ai renforcé les contrôles d’accès aux dossiers des candidats et limité les champs que les freelances peuvent renseigner à l’inscription.',
+      'J’ai travaillé sur les notifications par e-mail et l’ajout de participants externes aux entretiens, de la base de données jusqu’à l’interface React.',
+      'J’ai corrigé un problème de recherche sur les prénoms accentués et débloqué un pipeline GitLab CI qui empêchait l’équipe d’avancer.',
     ],
     caseStudy: 'tima',
   },
@@ -52,21 +63,21 @@ export const education: Education[] = [
     title: 'Master 2 Informatique, parcours IMPAIRS',
     organization: 'Université Paris Cité',
     degree: true,
-    detail: 'Mention assez bien. Bases de données avancées, génie logiciel, interfaces graphiques.',
+    detail: 'Mention assez bien. J’ai notamment étudié les bases de données avancées, le génie logiciel et la conception d’interfaces graphiques.',
   },
   {
     period: 'avril – juin 2026',
-    title: 'Programme Master 3',
+    title: 'Programme interne « Master 3 »',
     organization: 'Takima',
     detail:
-      'Huit semaines de formation interne autour d’un fil rouge : une marketplace full-stack, écrite en Java puis en Kotlin. Spring Boot, JPA et Hibernate, PostgreSQL, Flyway, React et Angular, pipeline GitLab CI avec SonarQube, Testcontainers et JaCoCo, Docker et Kubernetes. Chaque étape relue par des experts de Takima.',
+      'Pendant huit semaines, j’ai développé une place de marché en Java, puis en Kotlin, avec Spring Boot et PostgreSQL. J’ai travaillé sur les interfaces en React et Angular, les tests automatisés et le déploiement avec Docker et Kubernetes. Des développeurs de Takima ont relu mon code à chaque étape.',
   },
   {
     period: '2026',
-    title: 'Formations Kubernetes, GitOps et Helm, puis Apache Kafka',
+    title: 'Kubernetes, GitOps, Helm et Apache Kafka',
     organization: 'Takima',
     detail:
-      'Deployments, Services, Ingress et TLS, StatefulSets, autoscaling, opérateurs, Argo CD. Puis architecture orientée événements : producteurs, consommateurs, topics.',
+      'J’ai appris à déployer des applications sur Kubernetes avec Helm et Argo CD. J’ai aussi étudié les échanges de messages entre producteurs et consommateurs avec Kafka.',
   },
   {
     period: '2024',
@@ -86,50 +97,55 @@ export const skills: Skill[] = [
   {
     name: 'Java et Spring Boot',
     context:
-      'Quatre mois en production sur Tima (Java 25, Spring Boot 3.5), après la formation Master 3. Mes projets ManGuessr, JobRadar et ce site.',
+      'J’ai travaillé quatre mois sur l’API de Tima en Java 25 et Spring Boot 3.5. J’utilise aussi Spring Boot pour ManGuessr, JobRadar et ce site.',
   },
   {
     name: 'Spring Security et Keycloak',
     context:
-      'Contrôle d’accès objet par objet sur l’API de Tima. Authentification JWT sur ManGuessr. Administration de ce site.',
+      'Sur Tima, j’ai ajouté des contrôles pour vérifier qui peut consulter ou modifier chaque dossier de candidature. Sur ManGuessr, j’ai mis en place une authentification par jeton JWT.',
   },
   {
     name: 'Hibernate, PostgreSQL, Flyway',
-    context: 'Tima, ManGuessr, JobRadar et ce site : schéma versionné, de la migration jusqu’à l’écran.',
+    context: 'Chez Takima, j’ai utilisé Hibernate pour accéder aux données et Flyway pour faire évoluer le schéma PostgreSQL. Je les utilise aussi sur ManGuessr et JobRadar.',
   },
   {
     name: 'React et TypeScript',
     context:
-      'Le front de Tima (Next.js, TanStack Query, Tailwind). ManGuessr, JobRadar, ce site. React Native pour PianoLearn.',
+      'Chez Takima, j’ai développé des écrans avec Next.js, TanStack Query et Tailwind. J’utilise aussi React pour mes projets web et React Native pour PianoLearn.',
   },
   {
     name: 'Tests',
     context:
-      'JUnit 5, Mockito et Testcontainers sur Tima, JobRadar et ce site. 263 tests sur ManGuessr. SonarQube et JaCoCo en CI.',
+      'J’écris des tests unitaires avec JUnit 5 et Mockito et des tests d’intégration avec Testcontainers. Sur ManGuessr, GitHub Actions exécute 263 tests à chaque envoi de code.',
   },
   {
-    name: 'LLM en production',
+    name: 'Conception et orchestration d’agents IA',
     context:
-      'Spring AI et sorties structurées sur Tima. Notation d’offres par lots dans JobRadar. Assistant Gemini dans PianoLearn.',
+      'J’ai développé L’Atelier en Python avec FastAPI. J’y coordonne des agents spécialisés dans la veille, la planification, le développement et la revue de code. J’ai aussi développé un serveur MCP pour que mes assistants puissent consulter mes notes et retrouver les idées proposées par L’Atelier.',
+  },
+  {
+    name: 'Intégration de modèles de langage',
+    context:
+      'J’ai utilisé Spring AI pour extraire des informations de documents dans Tima. Dans JobRadar, un modèle analyse les offres par lots et explique en quoi elles correspondent à mon profil.',
   },
   {
     name: 'Docker et intégration continue',
     context:
-      'GitLab CI chez Takima. Docker Compose et GitHub Actions sur mes projets web, tous déployés sur mon Raspberry Pi.',
+      'J’ai utilisé GitLab CI chez Takima. Pour mes projets web, j’automatise les tests avec GitHub Actions et je déploie les applications avec Docker Compose.',
   },
   {
     name: 'Kafka, Kubernetes, Helm, Argo CD',
-    context: 'Microservice de notification Kafka sur Tima. Formations Takima pour Kubernetes et GitOps.',
+    context: 'Sur Tima, j’ai travaillé sur un service qui envoie des e-mails à partir d’événements Kafka. J’ai découvert Kubernetes, Helm et Argo CD en formation chez Takima.',
   },
   {
     name: 'Kotlin et Angular',
-    context: 'Formation Master 3 : la même marketplace écrite en Java puis en Kotlin, avec un front Angular.',
+    context: 'Pendant ma formation chez Takima, j’ai réécrit en Kotlin le serveur d’une application Java et développé une interface en Angular.',
   },
-  { name: 'Méthode', context: 'Scrumban chez Takima : tickets, revue de code, QA, sprints de deux semaines.' },
+  { name: 'Travail en équipe', context: 'Chez Takima, nous travaillions par cycles de deux semaines en Scrumban. Chaque modification passait par une revue de code et une validation par l’équipe qualité avant la mise en production.' },
 ]
 
 export const homelab =
-  'Tout tourne sur un Raspberry Pi 5 chez moi, en Docker Compose : ManGuessr et ce site sont publics, derrière un tunnel Cloudflare. Le reste n’est accessible que depuis mon réseau ou par un VPN WireGuard que j’ai monté pour y accéder de l’extérieur.'
+  'Je déploie ce site et ManGuessr avec Docker Compose et je les rends accessibles via un tunnel Cloudflare. Pour accéder à mes outils privés en dehors de chez moi, j’ai configuré un VPN WireGuard.'
 
 export const languages = 'Français (langue maternelle), anglais (B2).'
 
@@ -139,6 +155,6 @@ export const testimonial: Testimonial = {
     'Julien a su s’approprier assez vite les outils d’intelligence artificielle appliqués au développement. Il les a utilisés de façon pertinente dans son travail quotidien, ce qui a eu un effet positif sur la vélocité de l’équipe.',
   ],
   author: 'Mathilde Lorrain',
-  role: 'Engineering Manager chez Takima, ma tech lead pendant le stage',
+  role: 'Engineering Manager chez Takima et responsable technique de mon équipe pendant le stage',
   context: 'Extrait de sa lettre de recommandation, octobre 2026',
 }

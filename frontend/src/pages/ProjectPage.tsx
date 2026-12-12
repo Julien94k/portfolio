@@ -68,7 +68,7 @@ export function ProjectPage({ project }: { project: Project }) {
 
       {project.testimonial && (
         <section className="case-section">
-          <h2>Ce qu’en dit ma tech lead</h2>
+          <h2>Le témoignage de ma responsable technique</h2>
           <figure className="testimonial" data-reveal>
             <blockquote>
               {project.testimonial.quote.map((paragraph) => (

@@ -39,7 +39,7 @@ export function PiSpecs() {
   return (
     <div className="specs">
       <p className="specs-head">
-        <span>Raspberry Pi 5, chez moi</span>
+        <span>Raspberry Pi 5</span>
         <span className="specs-live">
           {status.isError ? (
             'Hors ligne'
@@ -52,7 +52,7 @@ export function PiSpecs() {
       </p>
       <dl className="specs-grid" aria-live="polite">
         <div>
-          <dt>Processeur utilisé</dt>
+          <dt>Charge du processeur</dt>
           <dd>
             <Value text={data ? String(data.cpuPercent) : '…'} />
             <span className="unit">{' '}%</span>
@@ -73,7 +73,7 @@ export function PiSpecs() {
           </dd>
         </div>
         <div>
-          <dt>Allumé depuis</dt>
+          <dt>En service depuis</dt>
           <dd>
             <Value text={upValue} />
             <span className="unit">{' '}{upUnit}</span>
@@ -82,8 +82,8 @@ export function PiSpecs() {
       </dl>
       <p className="specs-note">
         {status.isError
-          ? 'Les mesures sont indisponibles pour le moment. Le site, lui, reste en ligne.'
-          : 'Mesures prises à l’instant, relues chaque minute.'}
+          ? 'Les mesures sont momentanément indisponibles.'
+          : 'Les mesures sont mises à jour chaque minute.'}
       </p>
     </div>
   )

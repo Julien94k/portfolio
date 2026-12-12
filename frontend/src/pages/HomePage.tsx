@@ -12,12 +12,14 @@ export function HomePage() {
       <Desk />
       <div className="wrap home">
       <section className="intro enter" aria-label="Présentation">
+        {profile.intro.map(([before, highlight, after]) => (
+          <p className="story" key={highlight}>
+            {before}<strong>{highlight}</strong>{after}
+          </p>
+        ))}
         <p className="status">
           <span className="live-dot" aria-hidden="true" />
           {profile.availability}
-        </p>
-        <p className="story">
-          {profile.story.map(([text, strong]) => (strong ? <strong key={text}>{text}</strong> : text))}
         </p>
         <p className="hero-actions">
           <Link href="/#contact" className="button">
@@ -33,9 +35,8 @@ export function HomePage() {
         <header className="section-head" data-reveal>
           <h2 id="experience-titre">Expérience et formation</h2>
           <p>
-            Le détail est sur{' '}
             <Link href="/parcours" className="lien">
-              la page Parcours
+              Voir mon parcours en détail
               <span className="arrow" aria-hidden="true">
                 →
               </span>
@@ -69,7 +70,7 @@ export function HomePage() {
       <section className="section" aria-labelledby="pi-titre">
         <header className="section-head" data-reveal>
           <h2 id="pi-titre">Hébergement</h2>
-          <p>Ce site ne tourne pas dans le cloud, mais sur un Raspberry Pi posé chez moi.</p>
+          <p>J’héberge ce site sur un Raspberry Pi 5 installé chez moi.</p>
         </header>
         <div data-reveal>
           <PiSpecs />
@@ -88,7 +89,7 @@ export function HomePage() {
             </span>
             <span>
               <strong>{testimonial.author}</strong>
-              <span className="muted">Ma tech lead chez Takima</span>
+              <span className="muted">Responsable technique de mon équipe chez Takima</span>
             </span>
           </figcaption>
         </figure>
@@ -98,7 +99,7 @@ export function HomePage() {
         <header className="section-head" data-reveal>
           <h2 id="contact-titre">Un poste à pourvoir{' '}?</h2>
           <p>
-            Écrivez-moi, je réponds par e-mail. Ou sur <a href={profile.linkedin}>LinkedIn</a>.
+            Vous pouvez me contacter via ce formulaire ou sur <a href={profile.linkedin}>LinkedIn</a>.
           </p>
         </header>
         <div className="contact-card" data-reveal>

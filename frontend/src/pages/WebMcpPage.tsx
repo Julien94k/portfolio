@@ -10,9 +10,9 @@ const labels: Record<WebMcpMode, string> = {
 }
 
 const explanations: Record<WebMcpMode, string> = {
-  natif: 'Votre navigateur fournit l’API : les outils sont enregistrés directement.',
-  polyfill: 'Les outils passent par le polyfill du W3C, chargé après votre clic.',
-  absent: 'Aucun outil n’est exposé pour le moment : votre navigateur ne fournit pas l’API et le polyfill n’est pas chargé.',
+  natif: 'Votre navigateur prend en charge WebMCP. Les outils sont déjà disponibles.',
+  polyfill: 'Les outils sont disponibles grâce au module de compatibilité du W3C (polyfill).',
+  absent: 'Votre navigateur ne prend pas en charge WebMCP. Vous pouvez activer le module de compatibilité (polyfill) pour essayer les outils.',
 }
 
 export function WebMcpPage() {
@@ -39,8 +39,7 @@ export function WebMcpPage() {
       <header className="parcours-header enter">
         <h1>WebMCP</h1>
         <p className="lead">
-          Une démonstration : ce portfolio expose trois outils en lecture seule à un agent qui tourne dans votre
-          navigateur.
+          J’ai intégré trois outils WebMCP pour qu’un assistant dans votre navigateur puisse consulter mes projets et retrouver mes coordonnées.
         </p>
       </header>
 
@@ -70,8 +69,7 @@ export function WebMcpPage() {
         </h2>
         <div className="row-body">
           <p>
-            Tous lisent le contenu déjà visible sur ce site. Aucun n’écrit quoi que ce soit et aucun n’appelle
-            l’API du site.
+            Les outils consultent uniquement les informations publiques déjà présentes dans la page, sans modifier le contenu ni contacter le serveur.
           </p>
           <ul className="entry-list">
             {tools.map((tool) => (
@@ -89,16 +87,14 @@ export function WebMcpPage() {
         </h2>
         <div className="row-body">
           <ul className="entry-list">
-            <li>WebMCP est un brouillon d’un groupe communautaire du W3C, pas un standard, et il change vite.</li>
+            <li>WebMCP est une proposition expérimentale d’un groupe communautaire du W3C.</li>
             <li>
-              Côté navigateur, l’API n’existe pour l’instant que dans Chromium, derrière un drapeau ou un essai
-              d’origine. Elle est passée de <code>navigator.modelContext</code> à <code>document.modelContext</code>.
+              La prise en charge dépend de votre navigateur et de ses réglages. L’API a déjà évolué en passant de <code>navigator.modelContext</code> à <code>document.modelContext</code>.
             </li>
             <li>
-              Le polyfill ne parle à aucun agent à lui seul : il permet d’enregistrer et d’appeler les outils depuis
-              la page, par exemple dans la console.
+              Le module de compatibilité permet de tester les outils depuis la console du navigateur. Il ne connecte pas automatiquement un assistant à la page.
             </li>
-            <li>Cette page est susceptible d’être mise à jour ou retirée si l’API évolue.</li>
+            <li>Je pourrai adapter ou retirer cette démonstration si l’API évolue.</li>
           </ul>
         </div>
       </section>

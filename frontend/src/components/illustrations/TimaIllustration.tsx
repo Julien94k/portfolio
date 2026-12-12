@@ -6,7 +6,7 @@ export function TimaIllustration() {
       className="ill"
       viewBox="0 0 520 320"
       role="img"
-      aria-label="Schéma : un e-mail client et sa pièce jointe passent par un LLM, qui produit un brouillon de mission. Les champs factuels sont pré-remplis, le champ Avis reste vide pour le recruteur."
+      aria-label="Un modèle de langage extrait les informations de l’e-mail du client et de sa pièce jointe pour préparer une fiche de mission. Le recruteur garde la main sur le champ Avis."
     >
       <rect className="ill-paper" x="28" y="104" width="128" height="88" rx="6" />
       <polyline className="ill-line" points="28,108 92,154 156,108" />

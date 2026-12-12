@@ -5,16 +5,16 @@ export const projects: Project[] = [
   {
     slug: 'tima',
     name: 'Tima',
-    headline: ['Un LLM en production.', 'Les e-mails des clients deviennent des missions.'],
+    headline: ['Tima, le logiciel de recrutement de Takima', 'Mon stage de développeur full-stack'],
     illustration: 'tima',
     title: 'Tima, l’outil de recrutement de Takima',
     summary:
-      'Mon stage de fin d’études, sur un logiciel utilisé chaque jour par des recruteurs : LLM en production, sécurité de l’API, et quelques ratés instructifs.',
+      'Chez Takima, j’ai automatisé une partie de la saisie des fiches de mission et renforcé les contrôles d’accès aux dossiers des candidats.',
     tagline:
-      'Quatre mois sur un produit en production, utilisé chaque jour par de vrais recruteurs, après deux mois de formation interne. La question qui m’a suivi tout le stage : comment livrer ce qui compte sans casser ce qui marche ?',
+      'Pendant mon stage de fin d’études chez Takima, j’ai travaillé quatre mois sur Tima. J’ai notamment aidé les recruteurs à préparer leurs fiches de mission à partir des e-mails des clients.',
     context: 'Stage de fin d’études chez Takima',
-    period: 'juin – septembre 2026, après la formation interne',
-    role: 'Développeur full-stack dans l’équipe Tima, encadré par une tech lead',
+    period: 'juin – septembre 2026',
+    role: 'Développeur full-stack stagiaire dans l’équipe Tima',
     stack: [
       'Java 25',
       'Spring Boot 3.5',
@@ -32,64 +32,64 @@ export const projects: Project[] = [
     links: [],
     sections: [
       {
-        heading: 'Le produit',
+        heading: 'Comment les recruteurs utilisent Tima',
         blocks: [
-          'Tima est un ATS, un logiciel de suivi des candidatures. Un recruteur y crée un poste, y rattache des candidats, puis les fait avancer d’étape en étape : premier contact, entretien de motivation, entretien technique, décision. À chaque étape, les intervenants planifient un rendez-vous, écrivent au candidat à partir de modèles d’e-mails et consignent leur évaluation.',
-          'L’API Spring Boot porte toutes les règles métier et les autorisations. Le front Next.js n’est qu’une vue. L’envoi des e-mails est délégué à un service séparé qui lit une file Kafka : si la messagerie ralentit, l’application reste réactive.',
-          'Mes utilisateurs étaient mes collègues du pôle recrutement. La boucle entre « il me faudrait ça » et « c’est en production » était courte, et les retours aussi.',
+          'Les recruteurs de Takima utilisent Tima pour suivre les candidatures, du premier contact à la décision finale. Ils peuvent y planifier les entretiens, écrire aux candidats et consulter les évaluations de leurs collègues.',
+          'L’interface est développée en React avec Next.js. L’API Spring Boot gère les règles métier et les droits d’accès. Un service distinct traite les demandes d’envoi d’e-mails via Kafka pour que les recruteurs puissent continuer à travailler même si la messagerie ralentit.',
+          'Comme je travaillais dans la même entreprise que les recruteurs, je pouvais leur demander directement comment ils utilisaient Tima et recueillir leurs retours après chaque mise en production.',
         ],
       },
       {
-        heading: 'Faire travailler un LLM sans lui laisser le dernier mot',
+        heading: 'Préremplir les fiches de mission à partir des e-mails',
         blocks: [
-          'Quand un client envoie un besoin par e-mail, un recruteur devait recopier à la main l’intitulé, la durée, la localisation, les compétences. J’ai conçu la création automatique des missions : le courriel et ses pièces jointes sont soumis à un modèle de langage, qui renvoie un brouillon de mission. Les pièces sont archivées sur un stockage compatible S3. Le recruteur vérifie et complète au lieu de tout ressaisir.',
-          'La difficulté n’est pas d’appeler le modèle, c’est de discipliner une réponse qui n’est jamais deux fois la même. Le modèle reçoit un schéma JSON dérivé de la classe Java attendue. Si la réponse arrive tronquée, on tente de la réparer avant d’abandonner, et une erreur qui vaut la peine d’être retentée est signalée comme telle.',
-          'Même logique pour les comptes rendus d’entretien produits par Gemini pendant les visioconférences : je les récupère par les API Google Meet et Drive, je les découpe en sections et je pré-remplis l’évaluation. Enfin, j’ai rendu le fournisseur de LLM interchangeable par configuration. La bascule d’OpenAI vers OpenRouter s’est faite sans toucher au code, avec un retour arrière possible.',
-          'Une règle s’est dégagée au fil des tickets : l’IA pré-remplit le factuel, elle ne donne jamais un avis. Tout ce qui relève du jugement du recruteur reste vide par défaut.',
+          'Pour chaque nouvelle mission, les recruteurs recopiaient l’intitulé, la durée, le lieu et les compétences demandées depuis un e-mail ou ses pièces jointes. J’ai intégré un modèle de langage avec Spring AI pour extraire ces informations et préparer un brouillon que le recruteur peut corriger avant de le valider.',
+          'Pour que l’application puisse exploiter les réponses du modèle, j’ai défini le format attendu à partir d’une classe Java. Le modèle reçoit ce format sous forme de schéma JSON. Si la réponse est incomplète, l’application tente de la reconstituer et signale les erreurs qui justifient un nouvel essai.',
+          'J’ai aussi utilisé les API de Google Meet et Drive pour récupérer les comptes rendus d’entretien générés par Gemini. Tima reprend les éléments factuels dans la fiche d’évaluation et laisse au recruteur le soin de rédiger son appréciation.',
+          'Enfin, j’ai rendu le choix du fournisseur configurable. L’équipe a ainsi pu passer d’OpenAI à OpenRouter sans modifier le code.',
         ],
       },
       {
-        heading: 'La fonctionnalité prête qui ne servait à personne',
+        heading: 'Anticiper la mise en production',
         blocks: [
-          'C’est aussi sur ces comptes rendus que je me suis le plus planté. J’avais demandé à ma tech lead, qui fait passer des entretiens, quels champs elle voulait voir pré-remplis, j’avais croisé avec d’autres interviewers, et j’avais fini en avance.',
-          'Sauf que je n’avais activé les API Meet et Drive qu’en développement. La seule personne qui pouvait le faire en production venait de partir trois semaines en congé. La fonctionnalité a attendu deux semaines pour une demande que j’aurais pu envoyer avant son départ.',
-          'Depuis, une fonctionnalité n’est pas finie pour moi tant qu’elle n’est pas déployable. Le code n’est qu’une partie du travail.',
+          'Pour choisir les champs à préremplir, j’ai consulté ma responsable technique et plusieurs collègues qui menaient des entretiens. Le développement était terminé en avance, mais j’avais oublié de demander l’activation des API Google Meet et Drive en production.',
+          'La personne habilitée à les activer était en congé. Cet oubli a retardé la mise en ligne de deux semaines.',
+          'Depuis, je vérifie dès le début d’une tâche les accès nécessaires au déploiement et les démarches qui dépendent d’une autre équipe.',
         ],
       },
       {
-        heading: 'Sécuriser l’API objet par objet',
+        heading: 'Contrôler l’accès aux dossiers des candidats',
         blocks: [
-          'Certains points d’entrée étaient réservés aux utilisateurs connectés, mais ne vérifiaient pas que l’utilisateur avait le droit d’agir sur le candidat précis visé. Un contrôle par rôle ne suffit pas : deux recruteurs de même rôle ne suivent pas les mêmes candidats.',
-          'J’ai ajouté un contrôle d’accès au niveau de l’objet, avec des gardes réutilisables et une permission dédiée, puis audité tous les points d’entrée concernés pour n’en oublier aucun. J’ai aussi conçu un formulaire d’inscription public pour les freelances : ouvert sans authentification, il n’accepte qu’une liste fermée de champs, pour qu’on ne puisse pas s’attribuer un statut ou un rôle en ajoutant un champ à la requête.',
-          'Chaque règle d’accès est accompagnée d’un test qui échoue si on la retire. C’est la seule façon que j’ai trouvée d’être sûr qu’une règle de sécurité existe encore six mois plus tard.',
+          'Deux recruteurs peuvent avoir le même rôle dans Tima et suivre des candidats différents. Pour chaque opération, l’API doit donc vérifier que la personne connectée est autorisée à intervenir sur le dossier concerné.',
+          'J’ai créé des contrôles réutilisables avec Spring Security et passé en revue les routes concernées. Pour le formulaire public d’inscription des freelances, j’ai également défini la liste des champs autorisés afin de réserver l’attribution des rôles à l’équipe interne.',
+          'J’ai écrit un test pour chaque règle d’accès. Si une modification supprime un contrôle, le test correspondant échoue.',
         ],
       },
       {
-        heading: 'Deux prénoms identiques qui ne l’étaient pas',
+        heading: 'Pourquoi certains prénoms accentués restaient introuvables',
         blocks: [
-          'Un bug de recherche : certains candidats au prénom accentué restaient introuvables. Impossible à reproduire sur mon poste. J’ai soupçonné ma requête, ma machine, l’encodage de la base, et perdu presque une journée.',
-          'La cause n’était nulle part dans le code. Unicode autorise deux façons d’écrire « é » : un seul caractère, ou un « e » suivi d’un accent combinant. À l’écran, rien ne les distingue. En mémoire, ce ne sont pas les mêmes octets.',
+          'Les recruteurs ne retrouvaient pas certains candidats en cherchant leur prénom. Sur mon poste, la même recherche fonctionnait. J’ai vérifié la requête et l’encodage de la base avant de comparer les caractères eux-mêmes.',
+          'En Unicode, un « é » peut s’écrire avec un seul caractère ou avec un « e » suivi d’un accent. Les deux formes sont identiques à l’écran, mais le moteur de recherche les traitait différemment.',
           {
             language: 'java',
-            caption: 'Normaliser avant de retirer les accents : les deux écritures donnent le même résultat.',
+            caption: 'La normalisation donne la même représentation aux deux formes avant la suppression des accents.',
             code: 'String normalized = Normalizer.normalize(search, Normalizer.Form.NFD)\n        .replaceAll("\\\\p{InCombiningDiacriticalMarks}", "");',
           },
-          'Plutôt qu’une rustine dépendante de l’environnement, j’ai normalisé systématiquement le texte avant de le désaccentuer, et ajouté un test qui éprouve les deux écritures. Je ne regarde plus un champ texte accentué de la même façon.',
+          'J’ai normalisé le texte avant de supprimer les accents et ajouté un test qui vérifie que les deux écritures donnent les mêmes résultats.',
         ],
       },
       {
-        heading: 'Un client de plus, une seule base de code',
+        heading: 'Suivre plusieurs candidatures pour une même personne',
         blocks: [
-          'Tima sert plusieurs instances depuis le même code, chacune avec des comportements réglés par configuration. Quand un nouveau client est arrivé, sa demande principale paraissait simple : pouvoir rattacher un candidat à plusieurs postes.',
-          'Notre première version a fait apparaître des bugs partout. Le changement touchait le screening, les entretiens, le tableau de bord, la fiche candidat. On a repris la conception à zéro, listé chaque écran concerné, puis repris les écrans un par un. Le chantier a été bien plus lourd qu’annoncé.',
-          'La leçon a été inconfortable : sur une évolution aussi transverse, le temps qu’on ne passe pas à cadrer au départ, on le repaie ensuite écran par écran.',
+          'Une entreprise cliente souhaitait pouvoir associer un candidat à plusieurs postes. Nous devions intégrer cette possibilité tout en conservant le fonctionnement habituel de Tima pour les autres équipes.',
+          'Notre première version a révélé que plusieurs écrans supposaient qu’un candidat ne postulait qu’à un seul poste. Nous avons repris ensemble le parcours de candidature, puis adapté la fiche candidat, les entretiens et le tableau de bord.',
+          'J’avais sous-estimé le nombre d’écrans concernés. Pour estimer une évolution de ce type, je commence désormais par suivre le parcours de l’utilisateur et repérer chaque endroit où l’application utilise la donnée qui va changer.',
         ],
       },
       {
         heading: 'Ce que j’en retiens',
         blocks: [
-          'Ce que je fais bien : entrer vite dans une grosse base de code inconnue, en partant du comportement observable et des tests existants plutôt qu’en lisant ligne à ligne. Tenir la barre sur les tests et la non-régression. Mener une fonctionnalité jusqu’au bout.',
-          'Ce que je travaille : mieux estimer la charge d’une tâche, prendre de la hauteur sur l’architecture avant de coder, et penser à la mise en production dès le début plutôt qu’à la fin.',
+          'En rejoignant l’équipe, j’ai dû apprendre à me repérer dans une application que je ne connaissais pas. La méthode qui m’a le plus aidé a été de partir d’une action à l’écran, de suivre la requête jusqu’à l’API, puis de lire les tests associés.',
+          'Au fil du stage, j’ai pu prendre en charge des fonctionnalités complètes, depuis les migrations de base de données avec Flyway jusqu’aux écrans React.',
         ],
       },
     ],
@@ -98,15 +98,15 @@ export const projects: Project[] = [
   {
     slug: 'manguessr',
     name: 'ManGuessr',
-    headline: ['Devinez l’anime du jour.', 'Sans pouvoir tricher avec le navigateur.'],
+    headline: ['ManGuessr', 'Un anime ou un manga à deviner chaque jour'],
     title: 'ManGuessr',
     summary:
-      'Un jeu de devinettes anime et manga, avec un défi par jour. Le plus difficile : empêcher de tricher avec les outils du navigateur.',
+      'J’ai créé un jeu de devinettes sur les animes et les mangas. Le serveur prépare les indices et vérifie les réponses pour que les noms des fichiers ne dévoilent pas la solution.',
     tagline:
-      'Un jeu de devinettes sur l’univers anime et manga, avec un défi par jour, le même pour tout le monde. En ligne, et servi depuis mon Raspberry Pi.',
+      'Pouvez-vous reconnaître un anime à son générique ou un manga à sa couverture floutée ? Chaque jour, ManGuessr propose les mêmes défis à tous les joueurs.',
     context: 'Projet personnel',
     period: '2026',
-    role: 'Seul, de la conception à l’exploitation',
+    role: 'Conception, développement et hébergement',
     stack: [
       'Java 21',
       'Spring Boot 3',
@@ -134,38 +134,38 @@ export const projects: Project[] = [
       {
         heading: 'Le jeu',
         blocks: [
-          'Inspiré d’AniGuessr. Chaque jour, un défi par mode, identique pour tous les joueurs, plus un mode illimité. On reconnaît une œuvre à partir d’images de plus en plus parlantes, on retrouve la série de quatre personnages, on devine un anime à son générique, on déduit un titre par comparaison d’attributs façon Wordle, ou on identifie une jaquette de manga de moins en moins floue.',
-          'Autour du jeu : comptes, séries de victoires, classement, statistiques de profil et partage du score.',
+          'Je me suis inspiré d’AniGuessr pour créer plusieurs modes de jeu. Vous pouvez reconnaître une série à partir de quatre personnages, deviner un titre en comparant ses caractéristiques à celles de vos réponses précédentes ou vous aider d’images de plus en plus précises.',
+          'Chaque mode propose un défi quotidien et vous pouvez aussi jouer en illimité. Avec un compte, vous retrouvez vos statistiques, vos séries de victoires et votre place au classement.',
         ],
       },
       {
-        heading: 'Un moteur de parties qui accepte de nouveaux modes',
+        heading: 'Un moteur commun à tous les modes de jeu',
         blocks: [
-          'Chaque mode implémente la même interface : quelles œuvres il peut tirer, ce que le client a le droit de voir, comment valider une réponse. Le cycle de vie d’une partie et le calcul du score restent au même endroit, et le score est toujours recalculé côté serveur. Ajouter un mode ne touche pas au reste.',
-          'Le catalogue vient de trois API publiques, AniList en GraphQL, MangaDex et AnimeThemes, ingérées avec une limite de débit propre à chaque source et un regroupement des saisons d’une même série.',
+          'J’ai regroupé la gestion des parties et le calcul du score côté serveur. Pour ajouter un mode, il me suffit de définir les œuvres à sélectionner, les indices à afficher et les règles de validation des réponses.',
+          'Je construis le catalogue à partir de trois API publiques, AniList, MangaDex et AnimeThemes. Lors de l’import, le serveur regroupe les saisons d’une même série et respecte les limites de requêtes propres à chaque source.',
         ],
       },
       {
-        heading: 'Empêcher de tricher avec les outils du navigateur',
+        heading: 'Éviter de révéler la réponse dans les indices',
         blocks: [
-          'Dans un jeu de devinettes, l’URL d’une image ou le nom d’un fichier audio peut donner la réponse. Tous les médias passent donc par un proxy qui délivre des jetons signés : rien dans ce que reçoit le navigateur ne trahit l’œuvre.',
-          'Les images sont floutées ou recadrées côté serveur, puis mises en cache sur disque. Le navigateur ne reçoit jamais la version nette avant la fin de la partie.',
+          'Le nom d’un fichier audio ou l’adresse d’une image suffit parfois à donner la réponse. J’ai donc mis en place un proxy qui utilise des jetons signés pour masquer les adresses d’origine.',
+          'Le serveur recadre ou floute les images avant de les envoyer au navigateur. Pour une couverture floutée, par exemple, le joueur ne reçoit l’image nette qu’à la fin de la partie.',
         ],
       },
       {
-        heading: 'Tenir sur un Raspberry Pi',
+        heading: 'Réduire le temps de chargement sur Raspberry Pi',
         blocks: [
-          'Flouter une image coûte cher sur un processeur ARM. J’utilise un flou séparable appliqué en plusieurs passes, qui reste peu coûteux même sur le Pi.',
-          'Les images d’une partie sont préparées en arrière-plan dès sa création, et celles du défi du jour dès qu’il est tiré. La première image passe d’environ 0,9 seconde à quelques millisecondes. La liste des modes disponibles est mise en cache : la page d’accueil est passée de 1,6 seconde à 6 millisecondes.',
+          'Le traitement des images sollicitait beaucoup le processeur du Raspberry Pi. J’ai choisi un algorithme qui applique le flou en plusieurs passes et je conserve les images obtenues sur disque.',
+          'En préparant les indices dès la création de la partie, j’ai ramené le temps de chargement de la première image d’environ 0,9 seconde à quelques millisecondes. La mise en cache de la liste des modes a aussi réduit le temps de chargement de l’accueil de 1,6 seconde à 6 millisecondes.',
         ],
       },
       {
-        heading: 'Ouvert sur Internet',
+        heading: 'Héberger un jeu accessible au public',
         blocks: [
-          'Le site passe par un tunnel Cloudflare : il n’a besoin d’aucun port ouvert sur ma box. nginx limite le débit par visiteur (connexion, création de parties, reste de l’API) et pose les en-têtes de sécurité : CSP, HSTS, interdiction d’affichage dans un cadre. Le backend tourne sans les droits root.',
-          'Un piège trouvé pendant l’audit : derrière le tunnel, nginx voit toutes les requêtes venir de la même adresse, celle de cloudflared. Une limite de débit par adresse IP aurait bloqué tout le monde d’un coup. Elle se base donc sur l’en-tête CF-Connecting-IP, que Cloudflare écrase et qu’un client ne peut pas falsifier.',
-          'Un autre, plus bête : la redirection vers HTTPS reposait sur le schéma de la requête, toujours « http » côté Pi. Résultat, l’accès depuis le réseau local était redirigé et cassé. Elle se base maintenant sur l’en-tête CF-Visitor, absent en accès local.',
-          'Le projet compte 263 tests JUnit 5, unitaires et d’intégration, exécutés par GitHub Actions à chaque push.',
+          'J’héberge ManGuessr chez moi et je le rends accessible via un tunnel Cloudflare. J’ai configuré nginx pour limiter le nombre de connexions et de créations de parties par visiteur.',
+          'Lors des tests, j’ai constaté que nginx attribuait la même adresse à tous les joueurs, celle du tunnel. Un seul joueur risquait donc de bloquer les autres. J’ai corrigé la configuration pour tenir compte de l’adresse du visiteur transmise par Cloudflare.',
+          'J’ai également adapté la redirection vers HTTPS pour qu’elle fonctionne avec le tunnel tout en préservant l’accès depuis mon réseau local.',
+          'À chaque envoi de code, GitHub Actions exécute les 263 tests unitaires et d’intégration du projet avec JUnit 5.',
         ],
       },
     ],
@@ -173,45 +173,45 @@ export const projects: Project[] = [
   {
     slug: 'pianolearn',
     name: 'PianoLearn',
-    headline: ['Le piano, branché en USB.', 'Une appli qui écoute le vrai clavier.'],
+    headline: ['PianoLearn', 'Apprendre le piano avec un clavier relié à son téléphone'],
     title: 'PianoLearn',
     summary:
-      'J’apprends le piano sur un Yamaha P-145. J’ai écrit l’appli qui va avec : le téléphone écoute le vrai clavier branché en USB.',
+      'J’ai créé une application Android pour travailler mes morceaux sur mon Yamaha P-145. Elle reconnaît les notes que je joue et m’aide à reprendre les passages difficiles.',
     tagline:
-      'Une appli Android pour apprendre le piano sur un vrai clavier : notes qui tombent, partition, cours, et un serveur sur mon Raspberry Pi qui transforme un enregistrement en morceau jouable.',
+      'Quand je branche mon piano numérique à mon téléphone en USB, PianoLearn suit ce que je joue. Je peux ralentir un morceau, travailler chaque main séparément ou attendre de jouer la bonne note pour avancer.',
     context: 'Projet personnel',
     period: '2026',
-    role: 'Seul',
+    role: 'Conception et développement de l’application Android',
     stack: ['React Native', 'Expo', 'TypeScript', 'Kotlin (module natif)', 'Python', 'Gemini'],
     links: [],
     image: {
       src: '/images/pianolearn-lecteur.webp',
-      alt: 'Le lecteur de PianoLearn sur « Lettre à Élise » : partition en haut, notes qui tombent vers un clavier, réglages main droite, main gauche, deux mains.',
+      alt: 'Le lecteur de PianoLearn sur « Lettre à Élise » : partition en haut, notes qui défilent vers le clavier et réglages pour travailler chaque main séparément.',
       width: 640,
       height: 1360,
       kind: 'phone',
     },
     sections: [
       {
-        heading: 'Ce que fait l’appli',
+        heading: 'Comment je travaille un morceau',
         blocks: [
-          'Le piano se branche au téléphone par un câble USB. En jeu libre, les notes jouées s’affichent en direct : nom, portée, accord reconnu, pédale. Le lecteur ouvre un fichier MIDI avec des notes qui tombent et la partition, de 25 à 150 % de la vitesse, en boucle sur un passage, main droite, main gauche ou les deux, avec un mode qui attend la bonne note.',
-          'À côté, quatorze modules de cours, du nom des notes jusqu’aux accords et aux rythmes avancés, avec des exercices joués sur le vrai clavier et des révisions espacées dans le temps.',
+          'J’ouvre un fichier MIDI et je suis la partition ou les notes qui défilent à l’écran. Quand un passage me pose problème, je peux le répéter en boucle et régler le tempo entre 25 et 150 % de sa valeur d’origine.',
+          'En jeu libre, l’application affiche les notes et les accords que je joue. J’ai aussi préparé quatorze modules de cours avec des exercices au clavier et des révisions espacées, de la lecture des notes aux rythmes avancés.',
         ],
       },
       {
-        heading: 'Une seule horloge',
+        heading: 'Synchroniser le son et la partition',
         blocks: [
-          'Le piège d’une appli de piano, c’est le décalage entre ce qu’on entend et ce qu’on voit. Comme les applis dédiées, PianoLearn n’a qu’une horloge, celle du séquenceur. Sur Android, il tourne dans le fil audio natif, écrit en Kotlin : il joue les notes au moment exact où elles doivent être entendues et donne la position réelle, que l’écran affiche.',
-          'Le JavaScript ne s’occupe que des règles, comme le mode attente, la boucle ou le score. La même logique existe en TypeScript pour l’aperçu web et les tests, et les deux doivent rester identiques.',
-          'Ce module natif a une conséquence : l’appli ne tourne pas dans Expo Go, il faut construire un APK. Le SDK Android ne s’installe pas sur un Raspberry Pi, alors la compilation passe par le service cloud d’Expo.',
+          'Si la partition avance avec un léger retard sur le son, il devient difficile de suivre le morceau. Pour synchroniser le son et la partition, j’ai développé un séquenceur audio en Kotlin. Il joue les notes et indique à l’interface où placer le curseur.',
+          'Le code JavaScript gère les boucles, le score et le mode qui attend la bonne note. Pour l’aperçu web et les tests, je maintiens une version du séquenceur en TypeScript qui doit se comporter comme la version Android.',
+          'Comme Expo Go ne prend pas en charge mon module natif, je compile l’application Android au format APK avec le service de compilation d’Expo.',
         ],
       },
       {
-        heading: 'Transformer un enregistrement en morceau',
+        heading: 'Transcrire un enregistrement de piano',
         blocks: [
-          'On peut envoyer un enregistrement de piano, en MP3, WAV, OGG ou FLAC. Un petit serveur sur mon Raspberry Pi le transcrit en notes avec Basic Pitch, un modèle open source de Spotify, en quelques secondes. Le serveur refuse toute adresse extérieure au réseau local.',
-          'Un assistant Gemini répond aux questions de théorie et cherche des morceaux sur des catalogues de fichiers MIDI, puis les adapte au niveau voulu : mélodie seule pour débuter, puis basse, puis seconde voix. Chacun utilise sa propre clé, stockée seulement sur le téléphone.',
+          'Je peux aussi importer un enregistrement audio. Sur mon réseau local, un serveur installé sur mon Raspberry Pi le transcrit en notes en quelques secondes grâce à Basic Pitch, un modèle open source de Spotify.',
+          'J’ai intégré un assistant Gemini qui répond aux questions de théorie musicale et cherche des fichiers MIDI. Pour simplifier un morceau, il peut isoler la mélodie, puis ajouter progressivement la basse et une seconde voix. La clé d’API de chaque utilisateur reste sur son téléphone.',
         ],
       },
     ],
@@ -219,16 +219,16 @@ export const projects: Project[] = [
   {
     slug: 'jobradar',
     name: 'JobRadar',
-    headline: ['Les offres d’emploi, réunies et triées.', 'Un LLM les note, mon téléphone sonne pour les meilleures.'],
+    headline: ['JobRadar', 'Un outil pour trier les offres et suivre mes candidatures'],
     illustration: 'jobradar',
     title: 'JobRadar',
     summary:
-      'Mon outil pour chercher des offres d’emploi : il les collecte, les note selon mon profil avec un LLM, et me prévient des meilleures sur mon téléphone.',
+      'JobRadar regroupe les offres de plusieurs sites, élimine les doublons et me prévient quand une annonce correspond à mon profil.',
     tagline:
-      'Une veille d’offres d’emploi auto-hébergée. Elle collecte plusieurs sources, retire les doublons et note les offres selon mon profil.',
+      'J’ai développé JobRadar pour suivre ma recherche d’emploi au même endroit. Je peux comparer les offres, voir pourquoi elles correspondent à mon profil et suivre mes candidatures.',
     context: 'Projet personnel',
     period: '2026',
-    role: 'Seul',
+    role: 'Conception, développement et hébergement',
     stack: [
       'Java 21',
       'Spring Boot 3.4',
@@ -244,24 +244,24 @@ export const projects: Project[] = [
     links: [],
     sections: [
       {
-        heading: 'Le problème',
+        heading: 'Repérer les annonces publiées sur plusieurs sites',
         blocks: [
-          'Chercher un emploi, c’est relire chaque jour les mêmes annonces sur plusieurs sites, souvent publiées en double. JobRadar interroge les API officielles de France Travail, Adzuna et Jooble selon un calendrier, et ne garde qu’une fois une annonce publiée à plusieurs endroits. Pour les reconnaître, il compare une empreinte de l’entreprise et de l’intitulé, normalisés : accents, mentions H/F, forme juridique.',
+          'En cherchant un CDI, je retrouvais souvent la même annonce sur plusieurs sites. JobRadar consulte régulièrement les API de France Travail, Adzuna et Jooble. Pour repérer les doublons, il compare le nom de l’entreprise et l’intitulé du poste en ignorant les accents, les formes juridiques et les mentions « H/F ».',
         ],
       },
       {
-        heading: 'Un LLM, mais pas pour tout',
+        heading: 'Classer les offres en deux étapes',
         blocks: [
-          'Envoyer chaque offre à un modèle de langage coûterait cher et irait vite au bout des quotas gratuits. La notation se fait donc en deux temps. D’abord des mots-clés pondérés, gratuits et instantanés : le titre compte double, et une annonce qui exige trop d’années d’expérience est pénalisée. Ensuite, seules les offres prometteuses partent au modèle, par lots de dix, qui renvoie une note, un résumé, des points forts et des points faibles.',
-          'Avec un quota gratuit de vingt requêtes par jour, cela couvre deux cents offres. Quand le quota est épuisé, tout s’arrête proprement, et les offres restantes sont notées au passage suivant.',
-          'Le client parle le format d’API d’OpenAI : Gemini, OpenRouter ou OpenAI s’échangent par configuration, comme sur Tima. Les réponses sont validées et bornées, et une saturation du fournisseur déclenche des relances espacées.',
+          'Pour limiter le coût de l’analyse, j’ai mis en place un premier tri par mots-clés. Un terme présent dans le titre compte double et les postes qui demandent trop d’expérience sont moins bien classés. Un modèle de langage analyse ensuite les offres les plus pertinentes par lots de dix.',
+          'Pour chaque offre, le modèle résume le poste et justifie sa note en indiquant les points qui correspondent à mon profil et les écarts. Avec un quota de vingt requêtes par jour, je peux traiter jusqu’à deux cents annonces. Les autres attendent le prochain passage.',
+          'Comme chez Takima, je peux choisir entre Gemini, OpenRouter et OpenAI en modifiant la configuration. JobRadar vérifie le format des réponses et espace les nouvelles tentatives si le service est saturé.',
         ],
       },
       {
-        heading: 'Une source en panne n’arrête pas les autres',
+        heading: 'Continuer la collecte en cas de panne',
         blocks: [
-          'Chaque source implémente la même interface. Une source sans clé est simplement désactivée, une source en erreur n’empêche jamais les autres de tourner. Les appels aux API externes sont testés avec des réponses simulées, et la base avec un vrai PostgreSQL lancé par Testcontainers.',
-          'Les meilleures offres déclenchent une notification ntfy sur mon téléphone, avec le lien direct. C’est le même mécanisme qui me prévient quand quelqu’un écrit depuis ce site.',
+          'J’ai isolé les connecteurs pour que la collecte continue si un site est indisponible ou si sa clé d’API manque. Pour les tests, je simule les réponses des sites d’emploi et j’utilise Testcontainers pour démarrer une base PostgreSQL.',
+          'Quand une annonce obtient une bonne note, je reçois sur mon téléphone une notification avec un lien direct vers l’offre. J’utilise le même service, ntfy, pour être averti des messages envoyés depuis ce portfolio.',
         ],
       },
     ],
@@ -269,16 +269,16 @@ export const projects: Project[] = [
   {
     slug: 'portfolio',
     name: 'Ce portfolio',
-    headline: ['Le site que vous lisez.', 'Le serveur ne fait que ce qui a besoin d’un serveur.'],
+    headline: ['Mon portfolio', 'Un bureau interactif en 3D hébergé sur Raspberry Pi'],
     illustration: 'portfolio',
     title: 'Ce portfolio',
     summary:
-      'Le site que vous lisez. Le serveur ne fait que ce qui a besoin d’un serveur : le reste est du HTML pré-généré.',
+      'J’ai créé un bureau interactif en 3D pour présenter mes projets. Les fiches restent accessibles même si le navigateur ne peut pas afficher la scène.',
     tagline:
-      'Un portfolio dans la stack de mon stage, où le serveur ne fait que ce qui a besoin d’un serveur. Auto-hébergé, comme le reste.',
+      'J’ai développé ce portfolio avec React et Spring Boot, les technologies que j’utilisais chez Takima. Je l’héberge chez moi sur un Raspberry Pi 5.',
     context: 'Projet personnel',
     period: 'octobre 2026',
-    role: 'Seul',
+    role: 'Conception, développement et hébergement',
     stack: [
       'Java 25',
       'Spring Boot 3.5',
@@ -296,40 +296,40 @@ export const projects: Project[] = [
     links: [{ label: 'Code source', href: 'https://github.com/Julien94k/portfolio' }],
     sections: [
       {
-        heading: 'Le serveur ne sert que ce qui a besoin d’un serveur',
+        heading: 'Afficher les projets même si l’API est indisponible',
         blocks: [
-          'Le contenu d’un portfolio change quelques fois par an. Le servir depuis une base de données à chaque visite aurait ajouté de la mémoire consommée, du code exposé et une page blanche le jour où l’API tombe.',
-          'Le texte vit donc dans le code du front. Au build, chaque page est rendue en HTML statique par React : elle s’affiche avant même que le JavaScript soit chargé, et reste en ligne si l’API est arrêtée.',
-          'L’API Spring Boot ne s’occupe que du formulaire de contact, de la lecture des messages, et des mesures du Raspberry Pi affichées sur l’accueil. Là, un serveur a une vraie raison d’exister : valider, filtrer, stocker, protéger l’accès, lire la machine.',
+          'Le contenu de mes pages change peu entre deux visites. J’ai donc choisi de générer les pages à chaque nouvelle version du site.',
+          'React génère les pages HTML à partir du contenu du projet. Vous pouvez ainsi lire mon parcours avant la fin du chargement du JavaScript, même si l’API est indisponible.',
+          'J’utilise l’API Spring Boot pour recevoir et consulter les messages du formulaire de contact et afficher les mesures du Raspberry Pi sur la page d’accueil.',
         ],
       },
       {
-        heading: 'Un formulaire de contact qui ne se fait pas spammer',
+        heading: 'Limiter les messages indésirables',
         blocks: [
-          'Pas d’adresse e-mail en clair sur le site, pour ne pas la donner aux robots. Le formulaire filtre en plusieurs couches. nginx limite le nombre d’envois par visiteur. Un champ invisible piège les robots qui remplissent tout, et un envoi plus rapide qu’un humain est ignoré. Dans les deux cas, l’API répond comme si de rien n’était, pour ne rien leur apprendre. Enfin, un plafond quotidien global empêche de remplir la base en changeant d’adresse.',
-          'Quand un message arrive, mon téléphone reçoit une notification ntfy. Elle ne contient ni le nom ni le texte, seulement le lien vers l’administration. Les messages sont supprimés automatiquement au bout d’un an.',
+          'Le formulaire permet de me contacter sans publier mon adresse e-mail. Pour limiter les envois automatisés, j’ai combiné un plafond par visiteur, une limite quotidienne et des contrôles sur le temps de saisie et le remplissage d’un champ invisible.',
+          'À chaque message, je reçois sur mon téléphone une notification ntfy qui contient uniquement un lien vers mon espace d’administration. Les messages sont automatiquement supprimés au bout d’un an.',
         ],
       },
       {
-        heading: 'Tout refuser, puis ouvrir au cas par cas',
+        heading: 'Protéger l’accès aux messages',
         blocks: [
-          'Spring Security refuse toute route qui n’est pas explicitement listée. L’administration s’authentifie en HTTP Basic à chaque requête, avec un mot de passe haché en BCrypt et sans session : le navigateur n’envoie jamais d’identifiants de lui-même, il n’y a donc rien à exploiter par CSRF.',
-          'Comme sur Tima, chaque règle d’accès a son test : sans identifiants, mauvais mot de passe, route non déclarée, champ ajouté au formulaire pour tenter de marquer un message comme lu. Les tests d’intégration tournent sur un vrai PostgreSQL lancé par Testcontainers, pas sur une base en mémoire qui se comporte autrement.',
-          'Côté nginx : politique de sécurité du contenu stricte (aucun script en ligne, aucune ressource tierce, polices comprises), HSTS, refus d’affichage dans un cadre. L’API et la base n’ont aucun port publié.',
+          'J’ai configuré Spring Security pour bloquer par défaut les routes de l’API. L’espace d’administration exige une authentification à chaque requête et le mot de passe est haché avec BCrypt.',
+          'Comme chez Takima, j’ai écrit des tests pour chaque règle d’accès. Ils couvrent notamment les identifiants absents ou incorrects et les tentatives de modification du statut d’un message depuis le formulaire public. Les tests d’intégration utilisent PostgreSQL avec Testcontainers.',
+          'Seul nginx est accessible depuis l’extérieur. J’ai aussi configuré une politique de sécurité qui limite le chargement des ressources à celles du site, y compris les polices.',
         ],
       },
       {
-        heading: 'Un bureau en 3D qui ne ralentit pas l’accueil',
+        heading: 'Charger la scène 3D à la première interaction',
         blocks: [
-          'L’accueil est mon bureau, dessiné en code avec three.js : chaque objet ouvre la fiche d’un projet, et la lumière suit l’heure qu’il est à Paris. Sur téléphone, le bureau ne prend que le haut de l’écran, et la fiche s’ouvre juste en dessous.',
-          'La scène pèse plus que tout le reste du site. Le HTML pré-généré montre donc une affiche de la scène, avec les étiquettes à leur place ; three.js n’est téléchargé qu’au premier mouvement de souris, défilement ou toucher, puis remplace l’affiche en fondu. Le cadrage de la scène reproduit celui de l’affiche à tous les formats, pour que rien ne saute. Sans WebGL, l’affiche reste et les fiches s’ouvrent quand même.',
+          'J’ai modélisé mon bureau avec three.js. Chaque objet permet de découvrir un projet et l’éclairage varie selon l’heure à Paris. Sur téléphone, la fiche du projet s’ouvre sous le bureau.',
+          'La scène 3D est la partie du site la plus lourde à télécharger. L’accueil affiche d’abord une image fixe avec des étiquettes interactives. Dès que vous bougez la souris, faites défiler la page ou touchez l’écran, le navigateur charge three.js et remplace progressivement l’image par la scène. Si WebGL est indisponible, les étiquettes restent utilisables.',
         ],
       },
       {
-        heading: 'Sobre sous le bureau',
+        heading: 'Présenter les projets et leur hébergement',
         blocks: [
-          'Sous le bureau, le site reste sobre : une colonne centrée, une seule police (Onest), du texte gris où l’essentiel passe en noir, et des cartes blanches posées sur un fond cassé. Mes applis sont montrées dans un cadre de navigateur ou de téléphone, dessiné en CSS ; les projets sans capture montrable ont un schéma dessiné à la main.',
-          'Les mesures du Raspberry Pi, température, durée depuis le dernier démarrage et charge, sont lues dans /sys et /proc par l’API au moment de la visite, et affichées en grands chiffres comme une fiche technique.',
+          'Pour montrer mes applications, j’ai intégré des captures dans des cadres de navigateur ou de téléphone dessinés en CSS. Pour Tima, j’ai préféré illustrer le fonctionnement de la saisie automatique avec un schéma afin de préserver la confidentialité des données.',
+          'Vous pouvez aussi consulter la température, la charge et la durée de fonctionnement du Raspberry Pi qui héberge ce site. L’API lit ces données directement dans les fichiers système de Linux.',
         ],
       },
     ],

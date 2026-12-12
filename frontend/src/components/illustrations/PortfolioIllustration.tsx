@@ -5,7 +5,7 @@ export function PortfolioIllustration() {
       className="ill"
       viewBox="0 0 520 320"
       role="img"
-      aria-label="Schéma : une fenêtre de navigateur affiche des pages HTML pré-générées ; seul le formulaire de contact passe par l’API Spring Boot, qui écrit dans PostgreSQL."
+      aria-label="Le navigateur affiche les pages HTML générées à l’avance. Le formulaire transmet les messages à l’API Spring Boot qui les enregistre dans PostgreSQL."
     >
       <rect className="ill-paper" x="28" y="44" width="246" height="210" rx="8" />
       <line className="ill-line" x1="28" y1="72" x2="274" y2="72" />

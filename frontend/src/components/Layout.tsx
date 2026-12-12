@@ -51,7 +51,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="wrap">
           <div className="site-footer-inner">
-            <p>Servi depuis un Raspberry Pi 5 posé chez moi. Mis à jour le {__BUILD_DATE__}.</p>
+            <p>Dernière mise à jour le {__BUILD_DATE__}.</p>
             <div className="site-footer-links">
               <a href={profile.repository}>Code source du site</a>
               <a href={profile.linkedin}>LinkedIn</a>

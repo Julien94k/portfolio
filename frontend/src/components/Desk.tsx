@@ -178,7 +178,7 @@ export function Desk() {
           <source media={narrowQuery} srcSet={`/images/bureau-mobile.webp?v=${posterVersion}`} width={900} height={1000} />
           <img
             src={`/images/bureau.webp?v=${posterVersion}`}
-            alt="Mon bureau dessiné en 3D : une enveloppe Tima, un manga sur l’étagère, un clavier de piano, un téléphone, un carnet, deux écrans et un Raspberry Pi."
+            alt="Mon bureau en 3D : une enveloppe Tima, un manga sur l’étagère, un clavier de piano, un téléphone, un carnet, deux écrans et un Raspberry Pi."
             width={1920}
             height={1477}
             fetchPriority="high"
@@ -216,7 +216,7 @@ export function Desk() {
         )}
 
         <div className="desk-hud">
-          <p>Choisissez un objet pour découvrir son projet.</p>
+          <p>Sélectionnez un objet pour découvrir un projet.</p>
           {/* Place réservée dès le pré-rendu : l’heure arrive sans décaler le texte voisin. */}
           <time dateTime={time?.iso}>{time ? `Île-de-France · ${time.label}` : ''}</time>
         </div>
@@ -270,7 +270,7 @@ export function Desk() {
       <dialog
         className="desk-dialog"
         ref={dialogRef}
-        aria-label={zoom ? `Capture agrandie : ${zoom.label}` : 'Capture agrandie'}
+        aria-label={zoom ? `Capture agrandie : ${zoom.label}` : 'Capture agrandie'}
         onClose={() => setZoom(null)}
       >
         <form method="dialog">
@@ -329,7 +329,7 @@ function DeskVisual({ entry, onZoom }: { entry: DeskEntry; onZoom: (shot: DeskSh
           type="button"
           className="desk-zoom"
           onClick={() => onZoom(shot)}
-          aria-label={`Agrandir la capture : ${shot.label}`}
+          aria-label={`Agrandir la capture : ${shot.label}`}
         >
           {shot.phone ? (
             <PhoneFrame src={shot.src} alt="" width={shot.width} height={shot.height} />

@@ -79,7 +79,7 @@ export const tools: ReadOnlyTool[] = [
   {
     name: 'list_projects',
     title: 'Lister les projets',
-    description: 'Liste les projets du portfolio : slug, nom, résumé, période et technologies.',
+    description: 'Présente chaque projet avec son identifiant, son nom, son résumé, sa période et les technologies utilisées.',
     inputSchema: { type: 'object', properties: {} },
     annotations: { readOnlyHint: true },
     execute: () => listProjects(),
@@ -87,7 +87,7 @@ export const tools: ReadOnlyTool[] = [
   {
     name: 'get_project',
     title: 'Détail d’un projet',
-    description: 'Renvoie le détail publié d’un projet à partir de son slug (voir list_projects).',
+    description: 'Affiche la fiche d’un projet à partir de son identifiant (slug) fourni par list_projects.',
     inputSchema: {
       type: 'object',
       properties: { slug: { type: 'string', description: 'Identifiant du projet, par exemple « tima ».' } },
@@ -99,7 +99,7 @@ export const tools: ReadOnlyTool[] = [
   {
     name: 'get_public_links',
     title: 'Liens publics',
-    description: 'Renvoie les liens publics pour joindre Julien Lim : GitHub, LinkedIn, dépôt du site, formulaire de contact.',
+    description: 'Donne accès à mes profils GitHub et LinkedIn, au dépôt du site et au formulaire de contact.',
     inputSchema: { type: 'object', properties: {} },
     annotations: { readOnlyHint: true },
     execute: () => getPublicLinks(),

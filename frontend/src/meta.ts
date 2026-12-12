@@ -21,21 +21,21 @@ export function metaFor(path: string): PageMeta {
     return {
       title: `${siteName}, développeur full-stack Java et React`,
       description:
-        'Développeur full-stack Java, Spring Boot et React. Stage de six mois chez Takima, sur un logiciel de recrutement en production, et des outils que je me fabrique sur un Raspberry Pi. Je cherche un CDI en Île-de-France.',
+        'Développeur full-stack Java, Spring Boot et React, je recherche un CDI en Île-de-France. Découvrez mon travail sur Tima chez Takima et mes applications hébergées sur Raspberry Pi.',
     }
   }
   if (path === '/parcours') {
     return {
       title: `Parcours · ${siteName}`,
       description:
-        'Expérience chez Takima, compétences avec le contexte où je m’en suis servi, formation : la version CV de mon portfolio.',
+        'Mon stage de développeur full-stack chez Takima, mes compétences en Java et React et ma formation en informatique à l’Université Paris Cité.',
     }
   }
   if (path === '/webmcp') {
     return {
       title: `WebMCP · ${siteName}`,
       description:
-        'Démonstration : trois outils WebMCP en lecture seule pour interroger ce portfolio depuis un agent dans le navigateur, et les limites d’un standard encore expérimental.',
+        'Découvrez comment un assistant peut consulter mes projets et retrouver mes coordonnées dans votre navigateur grâce à WebMCP.',
     }
   }
   if (path === '/admin') {

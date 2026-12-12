@@ -8,8 +8,8 @@ export function ParcoursPage() {
       <header className="parcours-header enter">
         <h1>Mon parcours</h1>
         <p className="lead">
-          La version CV : expérience, compétences et formation. Les projets, eux, sont racontés{' '}
-          <Link href="/#bureau">sur l’accueil</Link>.
+          Diplômé d’un master en informatique de l’Université Paris Cité, je développe des applications web en Java et React. Vous pouvez aussi découvrir{' '}
+          <Link href="/#bureau">mes projets personnels</Link>.
         </p>
       </header>
 
@@ -32,7 +32,7 @@ export function ParcoursPage() {
               </ul>
               {experience.caseStudy && (
                 <p>
-                  <Link href={`/projets/${experience.caseStudy}`}>Lire le récit de ce stage</Link>
+                  <Link href={`/projets/${experience.caseStudy}`}>Découvrir mon travail sur Tima</Link>
                 </p>
               )}
             </article>
