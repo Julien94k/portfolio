@@ -1,24 +1,45 @@
-/* Clair et sobre, comme les portfolios de design engineers : fond cassé, texte presque noir, gris pour
-   le secondaire. Une seule couleur d'accent, réservée aux schémas et au voyant « en direct ». */
+/* Continuité du bureau 3D : palette pierre/sauge le jour, pierre dorée à l’aube et au crépuscule,
+   vert forêt nocturne la nuit (`html[data-light]`, synchronisé avec l’heure de Paris). */
 :root {
   color-scheme: light;
 
-  --fond: #fcfcfb;
-  --surface: #ffffff;
-  --gris: #f3f3f1;
-  --gris-fonce: #ebebe8;
-  --trait: #e6e6e3;
-  --texte: #1a1a19;
-  --texte-doux: #5f5f5a;
+  --fond: #ecefe9;
+  --surface: #f9f8f2;
+  --champ-fond: #ffffff;
+  --gris: #e1e6dd;
+  --gris-fonce: #d4dbd0;
+  --tuile-haut: #edf0ea;
+  --trait: #cbd3c6;
+  --trait-fort: #aeb9a9;
+  --bord-champ: #78847d;
+  --texte: #1a241e;
+  --texte-doux: #48564e;
 
-  --accent: #2b5fd9;
-  --accent-pale: #dfe7fa;
-  --accent-clair: #eef2fc;
+  --accent: #205a4b;
+  --accent-pale: #d3e4da;
+  --accent-clair: #e4efe8;
   --vert: #1f9d55;
 
-  --danger: #c4281c;
+  --danger: #b92419;
   --danger-fond: #fdf1f0;
-  --succes-fond: #eef7f0;
+  --succes-fond: #e6f4ea;
+
+  --bouton: #1c2a23;
+  --bouton-texte: #f9f8f2;
+  --bouton-survol: #205a4b;
+  --entete-fond: rgb(236 239 233 / 0.84);
+  --entete-trait: rgb(26 36 30 / 0.08);
+  --lien-souligne: rgb(26 36 30 / 0.28);
+
+  --pi-fond: linear-gradient(155deg, #1d2e26 0%, #15221c 100%);
+  --pi-texte: #f1f4ed;
+  --pi-doux: #a6b9af;
+  --pi-trait: rgb(255 255 255 / 0.13);
+  --pi-vert: #38d381;
+  --pi-ombre:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 0 0 1px rgb(20 33 27 / 0.9),
+    0 20px 44px -22px rgb(16 30 23 / 0.45);
 
   --police: 'Onest Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
@@ -28,9 +49,70 @@
   --gouttiere: 20px;
   --rayon: 18px;
 
+  --ombre-carte:
+    0 0 0 1px var(--trait),
+    0 1px 2px rgb(24 40 30 / 0.04),
+    0 12px 28px -18px rgb(24 40 30 / 0.12);
   --ombre-cadre: 0 0 0 1px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -16px rgb(0 0 0 / 0.22);
 
   /* Courbes des skills d'Emil Kowalski : les courbes CSS par défaut manquent de franchise. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root[data-light='twilight'] {
+  --fond: #efece5;
+  --surface: #faf8f2;
+  --gris: #e5e1d8;
+  --gris-fonce: #d8d3c8;
+  --tuile-haut: #f2eee6;
+  --trait: #d2ccc0;
+  --trait-fort: #b8b0a1;
+  --texte: #1f221c;
+  --texte-doux: #51544a;
+  --entete-fond: rgb(239 236 229 / 0.84);
+}
+
+:root[data-light='night'] {
+  color-scheme: dark;
+
+  --fond: #121b17;
+  --surface: #192620;
+  --champ-fond: #141f1a;
+  --gris: #21322a;
+  --gris-fonce: #293d34;
+  --tuile-haut: #1f2f28;
+  --trait: #2d4238;
+  --trait-fort: #425d50;
+  --bord-champ: #61796d;
+  --texte: #eff3eb;
+  --texte-doux: #a6b7ae;
+
+  --accent: #63c7a3;
+  --accent-pale: #1d3a30;
+  --accent-clair: #172e26;
+  --vert: #38d381;
+
+  --danger: #ff867d;
+  --danger-fond: #311918;
+  --succes-fond: #173023;
+
+  --bouton: #eff3eb;
+  --bouton-texte: #121b17;
+  --bouton-survol: #dce7de;
+  --entete-fond: rgb(18 27 23 / 0.84);
+  --entete-trait: rgb(239 243 235 / 0.08);
+  --lien-souligne: rgb(239 243 235 / 0.35);
+
+  --ombre-carte:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 0 0 1px var(--trait),
+    0 16px 36px -22px rgb(0 0 0 / 0.65);
+
+  --pi-fond: var(--surface);
+  --pi-texte: var(--texte);
+  --pi-doux: var(--texte-doux);
+  --pi-trait: var(--trait);
+  --pi-vert: var(--vert);
+  --pi-ombre: var(--ombre-carte);
 }

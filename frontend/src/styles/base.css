@@ -84,7 +84,7 @@ li a:not(.lien),
 dd a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: rgb(0 0 0 / 0.25);
+  text-decoration-color: var(--lien-souligne);
   text-underline-offset: 0.2em;
   transition: text-decoration-color 150ms ease;
 }

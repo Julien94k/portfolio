@@ -909,7 +909,7 @@ export function createDesk(scene) {
   ]);
   place(furniture,new THREE.TubeGeometry(cable,24,.023,6,false),'#4e5e55',0,0,0);
   function setTime(date) {
-    const altitude = THREE.MathUtils.radToDeg(getPosition(date, paris.lat, paris.longitude).altitude);
+    const altitude = getPosition(date, paris.lat, paris.longitude).altitude;
     const daylight = THREE.MathUtils.smoothstep(altitude, -9, 10);
     const twilight = 1 - THREE.MathUtils.smoothstep(Math.abs(altitude - 1), 0, 10);
     const sunSlope = Math.tan(THREE.MathUtils.degToRad(THREE.MathUtils.clamp(altitude, 13, 29)));

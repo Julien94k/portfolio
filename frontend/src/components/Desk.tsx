@@ -4,6 +4,7 @@ import { deskAliases, deskObjects, findDeskObject, type DeskEntry, type DeskObje
 import { profile } from '../content/profile'
 import { findProject } from '../content/projects'
 import type { DeskEngine, Layout } from '../desk/engine'
+import { getLightMode, subscribeLightMode } from '../light'
 import { Link } from '../router/router'
 import { PhoneFrame } from './DeviceFrames'
 import { ProjectVisual } from './ProjectVisual'
@@ -83,14 +84,12 @@ export function Desk() {
           layout: (): Layout => (narrow.matches ? 'narrow' : 'wide'),
           reducedMotion: () => reduced.matches,
           initial: selectedRef.current,
+          lightMode: getLightMode,
           onPick: (key) => select(key, null, false),
           onHover: (key) => {
             for (const button of document.querySelectorAll<HTMLElement>('.hotspot')) {
               button.dataset.hover = String(button.dataset.object === key)
             }
-          },
-          onTime: ({ night }) => {
-            document.documentElement.dataset.light = night ? 'night' : 'day'
           },
           onLost: () => {
             engineRef.current = undefined
@@ -130,11 +129,12 @@ export function Desk() {
     return () => window.clearInterval(timer)
   }, [])
 
+  useEffect(() => subscribeLightMode(() => engineRef.current?.refreshLight()), [])
+
   useEffect(
     () => () => {
       engineRef.current?.destroy()
       engineRef.current = undefined
-      delete document.documentElement.dataset.light
     },
     [],
   )

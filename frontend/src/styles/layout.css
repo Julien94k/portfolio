@@ -5,8 +5,8 @@
   z-index: 20;
   padding: 0.5rem 0.9rem;
   border-radius: 8px;
-  background: var(--texte);
-  color: var(--surface);
+  background: var(--bouton);
+  color: var(--bouton-texte);
 }
 
 .skip-link:focus {
@@ -24,10 +24,10 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgb(252 252 251 / 0.82);
+  background: var(--entete-fond);
   backdrop-filter: saturate(160%) blur(16px);
   -webkit-backdrop-filter: saturate(160%) blur(16px);
-  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  border-bottom: 1px solid var(--entete-trait);
 }
 
 .site-header-inner {
@@ -35,7 +35,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
+}
+
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .site-name {
@@ -53,8 +59,8 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--texte);
-  color: var(--surface);
+  background: var(--bouton);
+  color: var(--bouton-texte);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
@@ -65,7 +71,7 @@
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 .site-header .nav-link {
@@ -76,7 +82,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  padding: 0 0.8rem;
+  padding: 0 0.75rem;
   border-radius: 999px;
   color: var(--texte-doux);
   font-size: 15px;
@@ -88,33 +94,65 @@
   background: var(--gris);
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--texte-doux);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--texte);
+  background: var(--gris);
+}
+
 main {
   display: block;
 }
 
-/* Fond du haut de page : une trame de points sur trois halos (accent, vert du voyant, violet), qui
-   s'efface avant les projets. Tout en CSS : aucune image à charger, rien qui gêne la CSP. Le gris du
-   texte garde 4,5:1 même au cœur des halos. */
+/* Fond continu sur toute la hauteur : brume sauge et grain minéral en CSS/SVG data-URI (compatible CSP),
+   adaptés à l’ambiance solaire (jour, crépuscule, nuit). Tout vit sur `body::before` derrière le contenu. */
 body {
   position: relative;
 }
 
 body::before {
   content: '';
-  position: absolute;
+  position: fixed;
   z-index: -1;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1100px;
+  inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle, rgb(0 0 0 / 0.14) 1px, transparent 1.4px) 0 0 / 22px 22px,
-    radial-gradient(38% 55% at 12% 8%, rgb(43 95 217 / 0.2), transparent 70%),
-    radial-gradient(32% 50% at 88% 4%, rgb(31 157 85 / 0.2), transparent 70%),
-    radial-gradient(42% 55% at 62% 38%, rgb(140 100 240 / 0.16), transparent 70%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
-  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.035'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(55% 45% at 10% 18%, rgb(32 90 75 / 0.08), transparent 70%),
+    radial-gradient(48% 42% at 90% 72%, rgb(134 156 138 / 0.14), transparent 72%),
+    linear-gradient(180deg, #e7ebe4 0%, #ecefe9 36%, #eef0eb 100%);
+}
+
+:root[data-light='twilight'] body::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.035'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(54% 44% at 14% 16%, rgb(228 168 108 / 0.18), transparent 72%),
+    radial-gradient(46% 42% at 88% 72%, rgb(118 148 134 / 0.14), transparent 72%),
+    linear-gradient(180deg, #ebe6dc 0%, #efece5 40%, #efeae2 100%);
+}
+
+:root[data-light='night'] body::before {
+  background:
+    radial-gradient(circle, rgb(239 243 235 / 0.055) 1px, transparent 1.25px) 0 0 / 26px 26px,
+    radial-gradient(50% 42% at 14% 20%, rgb(62 146 116 / 0.13), transparent 72%),
+    radial-gradient(45% 40% at 88% 72%, rgb(46 108 92 / 0.14), transparent 72%),
+    linear-gradient(180deg, #141f1a 0%, #121b17 45%, #0f1713 100%);
 }
 
 .site-footer {
@@ -152,8 +190,9 @@ body::before {
 }
 
 @media (max-width: 560px) {
-  /* Le nom ne tient plus à côté du menu : seul le monogramme reste visible, le nom reste lu. */
-  .site-name-text {
+  /* Le nom et le libellé du thème ne tiennent plus à côté du menu : les repères visuels restent, le texte reste lu. */
+  .site-name-text,
+  .theme-toggle-text {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -163,6 +202,10 @@ body::before {
   }
 
   .nav-link {
-    padding: 0 0.65rem;
+    padding: 0 0.6rem;
+  }
+
+  .theme-toggle {
+    padding: 0;
   }
 }

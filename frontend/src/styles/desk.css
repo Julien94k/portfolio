@@ -5,16 +5,35 @@
 
 :root {
   --bureau: #205a4b;
+  --bureau-point: #205a4b;
   --bureau-pale: #dce8dd;
+  --bureau-actif: #1d4a3c;
+  --bureau-bord: #b7c9b9;
   --bureau-encre: #1c2821;
   --bureau-encre-douce: #39463d;
   --bureau-voile: #e7e7d8;
+  --bureau-fond: #c3c8c1;
+  --ombre-fiche:
+    0 0 0 1px rgb(255 255 255 / 0.7),
+    0 12px 38px rgb(28 48 38 / 0.23);
+}
+
+:root[data-light='twilight'] {
+  --bureau-voile: #e8dfd0;
 }
 
 :root[data-light='night'] {
+  --bureau: #63c7a3;
+  --bureau-pale: #1f3c31;
+  --bureau-actif: #d9f3e7;
+  --bureau-bord: #396957;
   --bureau-encre: #f7f2e4;
   --bureau-encre-douce: #dfdfcf;
   --bureau-voile: #17241e;
+  --bureau-fond: #17241e;
+  --ombre-fiche:
+    0 0 0 1px rgb(239 243 235 / 0.12),
+    0 16px 42px rgb(0 0 0 / 0.55);
 }
 
 .desk {
@@ -28,7 +47,8 @@
   max-height: 1100px;
   overflow: hidden;
   container-type: size;
-  background: #c3c8c1;
+  background: var(--bureau-fond);
+  box-shadow: 0 1px 0 var(--entete-trait);
   /* Format de l’affiche large, et facteur qui ramène ses pixels à ceux de la scène (object-fit: cover). */
   --affiche: max(100cqw / 1920, 100cqh / 1477);
 }
@@ -43,6 +63,11 @@
 
 .desk-poster img {
   object-fit: cover;
+}
+
+/* La nuit, l’affiche pré-rendue de jour est adoucie le temps que la scène 3D nocturne arrive. */
+:root[data-light='night'] .desk:not([data-scene='ready']) .desk-poster img {
+  filter: brightness(0.62) saturate(0.88);
 }
 
 .desk-canvas {
@@ -169,7 +194,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--bureau);
+  background: var(--bureau-point);
 }
 
 .hotspot[data-hover='true'] {
@@ -196,7 +221,7 @@
 }
 
 .desk-back span {
-  color: var(--bureau);
+  color: var(--bureau-point);
 }
 
 /* ---------- La fiche d’un objet ---------- */
@@ -211,10 +236,8 @@
   overflow: auto;
   overscroll-behavior: contain;
   border-radius: var(--rayon);
-  background: #f9f8f2;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.7),
-    0 12px 38px rgb(28 48 38 / 0.23);
+  background: var(--surface);
+  box-shadow: var(--ombre-fiche);
 }
 
 .desk-panel-body {
@@ -271,9 +294,9 @@
 }
 
 .desk-switch button[aria-pressed='true'] {
-  border-color: #b7c9b9;
+  border-color: var(--bureau-bord);
   background: var(--bureau-pale);
-  color: #1d4a3c;
+  color: var(--bureau-actif);
 }
 
 .desk-links {
@@ -301,7 +324,7 @@
   margin: 0;
   padding: 0.85rem;
   border-radius: 12px;
-  background: linear-gradient(180deg, #f6f6f4, var(--gris-fonce));
+  background: linear-gradient(180deg, var(--tuile-haut), var(--gris-fonce));
 }
 
 .desk-figure figcaption {

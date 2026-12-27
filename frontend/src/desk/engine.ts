@@ -11,6 +11,7 @@ import {
   type Object3D,
 } from 'three'
 
+import { deskDateForMode, type LightMode } from '../light'
 import { createDesk } from './scene.js'
 
 /**
@@ -56,9 +57,9 @@ export type DeskOptions = {
   reducedMotion: () => boolean
   /** Vue de départ : un objet déjà choisi pendant le chargement de la scène. */
   initial: string | null
+  lightMode: () => LightMode
   onPick: (key: string) => void
   onHover: (key: string | undefined) => void
-  onTime: (time: DeskTime) => void
   onLost: () => void
 }
 
@@ -67,6 +68,8 @@ export type DeskEngine = {
   focus: (key: string | null, animate: boolean) => Promise<void>
   /** Recalcule la vue après un changement de mise en page (fiche ouverte, passage mobile). */
   refresh: () => void
+  /** Met à jour l’éclairage quand le visiteur bascule manuellement entre jour et nuit. */
+  refreshLight: () => void
   destroy: () => void
 }
 
@@ -155,9 +158,8 @@ export function startDesk(options: DeskOptions): DeskEngine {
 
   function refreshTime() {
     const now = new Date()
-    const state = setTime(now)
+    setTime(deskDateForMode(options.lightMode(), now))
     renderer.shadowMap.needsUpdate = true
-    options.onTime({ ...state, iso: now.toISOString() })
     if (!moving) draw()
   }
 
@@ -251,7 +253,7 @@ export function startDesk(options: DeskOptions): DeskEngine {
     canvas.remove()
   }
 
-  return { focus, refresh: resize, destroy }
+  return { focus, refresh: resize, refreshLight: refreshTime, destroy }
 }
 
 /** `--ease-in-out` des jetons, calculée pour la caméra : départ et arrivée en douceur. */

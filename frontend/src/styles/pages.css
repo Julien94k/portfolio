@@ -1,6 +1,6 @@
 /* ---------- Surfaces communes ---------- */
 
-/* Carte blanche posée sur le fond cassé : un filet d'un pixel plutôt qu'une ombre. */
+/* Carte papier posée sur le fond sauge ou forêt : filet fin et léger relief. */
 .specs,
 .quote,
 .contact-card,
@@ -8,9 +8,7 @@
 .next {
   border-radius: var(--rayon);
   background: var(--surface);
-  box-shadow:
-    0 0 0 1px var(--trait),
-    0 1px 2px rgb(0 0 0 / 0.03);
+  box-shadow: var(--ombre-carte);
 }
 
 .tags {
@@ -115,7 +113,7 @@
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border-radius: 12px;
-  background: linear-gradient(180deg, #f6f6f4, var(--gris-fonce));
+  background: linear-gradient(180deg, var(--tuile-haut), var(--gris-fonce));
 }
 
 .media-large {
@@ -173,8 +171,8 @@
   align-items: center;
   height: 30px;
   padding: 0 12px;
-  background: #f7f7f5;
-  border-bottom: 1px solid #ececea;
+  background: var(--gris);
+  border-bottom: 1px solid var(--trait);
 }
 
 .device-browser-dots {
@@ -186,7 +184,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #dcdcd8;
+  background: var(--trait-fort);
 }
 
 .device-browser-url {
@@ -266,6 +264,9 @@
 
 .specs {
   padding: 1.25rem 1.5rem 1.4rem;
+  background: var(--pi-fond);
+  color: var(--pi-texte);
+  box-shadow: var(--pi-ombre);
 }
 
 .specs-head {
@@ -274,7 +275,7 @@
   justify-content: space-between;
   gap: 0.5rem 1rem;
   margin: 0 0 1rem;
-  color: var(--texte-doux);
+  color: var(--pi-doux);
   font-size: 14px;
 }
 
@@ -282,8 +283,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--texte);
+  color: var(--pi-texte);
   font-weight: 500;
+}
+
+.specs .live-dot,
+.specs .live-dot::after {
+  background: var(--pi-vert);
 }
 
 .specs-grid {
@@ -298,12 +304,12 @@
   flex-direction: column-reverse;
   justify-content: flex-end;
   padding-top: 1rem;
-  border-top: 1px solid var(--trait);
+  border-top: 1px solid var(--pi-trait);
 }
 
 .specs-grid dt {
   margin-top: 0.3rem;
-  color: var(--texte-doux);
+  color: var(--pi-doux);
   font-size: 13px;
 }
 
@@ -317,7 +323,7 @@
 }
 
 .specs-grid .unit {
-  color: var(--texte-doux);
+  color: var(--pi-doux);
   font-size: 0.5em;
   font-weight: 500;
   letter-spacing: 0;
@@ -325,7 +331,7 @@
 
 .specs-note {
   margin: 1.1rem 0 0;
-  color: var(--texte-doux);
+  color: var(--pi-doux);
   font-size: 13px;
 }
 
@@ -334,6 +340,7 @@
 .quote {
   margin: 0;
   padding: 2rem 2rem 1.75rem;
+  border-left: 3px solid var(--accent);
 }
 
 .quote blockquote {
@@ -380,7 +387,8 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--gris-fonce);
+  background: var(--accent-pale);
+  color: var(--texte);
   font-size: 12px;
   font-weight: 600;
 }
@@ -553,7 +561,7 @@
 @media (hover: hover) and (pointer: fine) {
   .next:hover {
     box-shadow:
-      0 0 0 1px #d4d4d0,
+      0 0 0 1px var(--trait-fort),
       0 8px 24px -12px rgb(0 0 0 / 0.18);
   }
 }

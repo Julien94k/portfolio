@@ -44,27 +44,24 @@ recommandation et contact ; les sections Projets et Petits outils ont été reti
   Aucune capture de Tima. Pour les refaire : Playwright sur le réseau local, puis WebP qualité 80.
 - **Les applis dans leur appareil** : navigateur pour un site, téléphone pour une appli mobile. Les
   projets sans capture montrable (Tima, JobRadar, ce portfolio) ont un schéma SVG.
-- **Fond du haut de page** : trame de points sur trois halos flous (bleu d'accent, vert du voyant,
-  violet), qui s'efface avant les projets (`body::before` dans `layout.css`). Sur l'accueil, le bureau la recouvre. Choisi par Julien parmi
-  quatre maquettes (points seuls, halo seul, courbes de niveau, points sur halo).
-- **Cartes blanches** posées sur le fond cassé, avec un filet d'un pixel plutôt qu'une ombre. Seuls les
-  appareils ont une vraie ombre portée.
+- **Fond continu et cycle solaire** : le site prolonge la palette du bureau 3D sur toute la hauteur (`body::before` en CSS/SVG `data:`, compatible CSP), sans coupure blanche sous la scène. Un module partagé (`src/light.ts`, `suncalc`, sans `three.js`) pose `html[data-light]` (`day`, `twilight`, `night`) selon l’heure de Paris sur toutes les pages ; un bouton discret dans la barre permet au visiteur de basculer manuellement entre jour et nuit (mémorisé en session).
+- **Cartes papier** posées sur le fond sauge (ou forêt la nuit), avec un filet fin et un léger relief. La fiche matérielle du Raspberry Pi passe en vert sapin sombre le jour pour rythmer l’accueil ; seuls les appareils gardent une vraie ombre portée.
 
 ## Couleurs
 
-Thème clair uniquement, monochrome, une seule couleur d'accent.
+Trois ambiances synchronisées sur la hauteur du soleil à Paris (`html[data-light]`), autour d’un seul accent vert sapin harmonisé avec le bureau.
 
-| Jeton | Valeur | Rôle |
-|---|---|---|
-| `--fond` | `#FCFCFB` | fond de page, blanc cassé |
-| `--surface` | `#FFFFFF` | cartes, champs |
-| `--gris` | `#F3F3F1` | étiquettes, blocs de code |
-| `--gris-fonce` | `#EBEBE8` | bas du dégradé des tuiles, avatar |
-| `--trait` | `#E6E6E3` | filets, contours des cartes |
-| `--texte` | `#1A1A19` | texte, titres, bouton principal |
-| `--texte-doux` | `#5F5F5A` | texte secondaire (6,3:1 sur le fond, 4,7:1 au cœur des halos) |
-| `--accent` | `#2B5FD9` | schémas, focus, badge de l'admin |
-| `--vert` | `#1F9D55` | voyant « disponible » et « en direct » |
+| Jeton | Jour | Crépuscule | Nuit | Rôle |
+|---|---|---|---|---|
+| `--fond` | `#ECEFE9` | `#EFECE5` | `#121B17` | fond de page (pierre sauge, pierre dorée, forêt nocturne) |
+| `--surface` | `#F9F8F2` | `#FAF8F2` | `#192620` | cartes, fiches du bureau |
+| `--gris` | `#E1E6DD` | `#E5E1D8` | `#21322A` | étiquettes, blocs de code, survol du menu |
+| `--gris-fonce` | `#D4DBD0` | `#D8D3C8` | `#293D34` | bas du dégradé des tuiles |
+| `--trait` | `#CBD3C6` | `#D2CCC0` | `#2D4238` | filets, contours des cartes |
+| `--texte` | `#1A241E` | `#1F221C` | `#EFF3EB` | texte, titres |
+| `--texte-doux` | `#48564E` | `#51544A` | `#A6B7AE` | texte secondaire (≥ 6,5:1 sur le fond et les surfaces) |
+| `--accent` | `#205A4B` | `#205A4B` | `#63C7A3` | schémas, focus, liens d’étude de cas, badge admin |
+| `--vert` | `#1F9D55` | `#1F9D55` | `#38D381` | voyant « disponible » et « en direct » |
 
 ## Typographie
 
@@ -75,7 +72,7 @@ Titres en demi-gras (600), approche serrée (`-0.02em` à `-0.04em`). Nom en 44 
 
 - Boutons (`.button`) : plein et sombre pour l'action principale, contour discret (`.button-quiet`)
   pour la secondaire. Rayon de 10 px.
-- Barre de navigation translucide de 60 px, monogramme « JL », liens en pastille grise au survol.
+- Barre de navigation translucide de 60 px, monogramme « JL », liens en pastille au survol et bouton discret Jour / Nuit.
 - Pastille de disponibilité avec voyant vert en haut de l'accueil.
 - Les liens au milieu d'une phrase sont soulignés d'un trait gris (accessibilité) ; les liens de
   navigation et les liens fléchés (`.lien`) non.
