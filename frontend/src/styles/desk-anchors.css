@@ -21,6 +21,11 @@
   --y: 193;
 }
 
+.hotspot[data-object='dokkan'] {
+  --x: 604;
+  --y: -263;
+}
+
 .hotspot[data-object='portfolio'] {
   --x: -493;
   --y: -41;
@@ -55,6 +60,11 @@
   .hotspot[data-object='jobradar'] {
     --x: -30;
     --y: 186;
+  }
+
+  .hotspot[data-object='dokkan'] {
+    --x: 365;
+    --y: -210;
   }
 
   .hotspot[data-object='portfolio'] {

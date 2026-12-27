@@ -267,6 +267,54 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'dokkan-boss',
+    name: 'Dokkan Boss',
+    headline: ['Dokkan Boss', 'Une application qui lit l’écran et calcule à ma place'],
+    title: 'Dokkan Boss',
+    summary:
+      'Dans Dokkan Battle, il faut prévoir les dégâts des boss. J’ai créé une application Android qui reconnaît le combat affiché et fait le calcul à ma place.',
+    tagline:
+      'Dokkan Battle est un jeu mobile où il faut choisir quel personnage encaissera les attaques du boss. Une bulle posée sur le jeu lit l’écran, reconnaît le combat et estime les dégâts que chaque personnage va recevoir.',
+    context: 'Projet personnel',
+    period: '2026',
+    role: 'Conception et développement de l’application Android et de la mise à jour des données',
+    stack: ['Java', 'Android', 'ML Kit', 'JavaScript', 'Python', 'SQLite'],
+    links: [],
+    illustration: 'dokkan-boss',
+    sections: [
+      {
+        heading: 'Pourquoi je l’ai créée',
+        blocks: [
+          'Pour savoir si un personnage survivra à une attaque, il faut trouver les statistiques du boss, puis faire le calcul. Et il faut recommencer dès que la situation change.',
+          'J’aime automatiser ce qui se répète. Les informations utiles étaient déjà à l’écran ou en ligne, j’ai donc confié la lecture et le calcul à une application.',
+        ],
+      },
+      {
+        heading: 'Reconnaître le combat à l’écran',
+        blocks: [
+          'L’application capture l’écran avec mon accord et en extrait le texte avec ML Kit, directement sur le téléphone. Aucune image n’est envoyée à un serveur.',
+          'La lecture n’est jamais parfaite : une lettre manque ou un mot est coupé. Pour retrouver le bon combat, je compare les mots lus aux noms connus et je donne plus de poids aux mots rares, car un mot présent partout n’aide pas à choisir.',
+          'La vie du boss n’est pas écrite en chiffres. Je la mesure à partir des couleurs de sa barre.',
+        ],
+      },
+      {
+        heading: 'Calculer les dégâts',
+        blocks: [
+          'Quand j’ouvre la fiche d’un personnage pendant un combat, l’application l’identifie, lit sa défense et affiche ce qu’il va recevoir. Le calcul tient compte des types, des réductions de dégâts et des bonus qui dépendent du tour ou des coups déjà encaissés.',
+          'Le résultat reste une estimation, à environ 3 % près. Quand l’application hésite entre plusieurs combats, elle préfère ne rien afficher plutôt que de montrer les chiffres d’un autre boss.',
+        ],
+      },
+      {
+        heading: 'Garder les données à jour',
+        blocks: [
+          'Chaque nuit, un script Python lancé sur mon Raspberry Pi récupère les nouveaux boss et les personnages à partir de données publiées par la communauté des joueurs.',
+          'L’application compare ensuite l’empreinte de chaque fichier et ne télécharge que ceux qui ont changé. Si un fichier arrive abîmé, elle garde les données précédentes.',
+          'Je l’utilise pour moi et je ne la distribue pas. Elle n’a aucun lien avec l’éditeur du jeu.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'portfolio',
     name: 'Ce portfolio',
     headline: ['Mon portfolio', 'Un bureau interactif en 3D hébergé sur Raspberry Pi'],

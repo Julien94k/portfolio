@@ -36,6 +36,7 @@ const overview: Record<Layout, Pose & { ratio: number }> = {
 const closeUps: Record<string, Pose> = {
   tima: { eye: [-2.42, 3.2, 2.77], target: [-2.98, 1.86, 1.19], zoom: 1.18 },
   manga: { eye: [2.17, 4.91, -1.0], target: [1.41, 4.38, -3.69], zoom: 1.19 },
+  dokkan: { eye: [2.95, 4.86, -1.0], target: [3.36, 4.42, -3.77], zoom: 1.25 },
   piano: { eye: [-0.44, 4.49, 2.84], target: [-1.78, 1.93, -0.46], zoom: 1.12 },
   atelier: { eye: [3.2, 4.45, 4.9], target: [1.74, 2.81, -0.41], zoom: 1.12 },
   pi: { eye: [2.76, 3.16, 2.96], target: [2.23, 1.87, 1.4], zoom: 1.24 },

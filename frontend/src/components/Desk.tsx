@@ -12,7 +12,7 @@ import { ProjectVisual } from './ProjectVisual'
 const narrowQuery = '(max-width: 899px), (max-aspect-ratio: 1/1)'
 const reducedQuery = '(prefers-reduced-motion: reduce)'
 /** À changer après chaque `npm run affiches` : les affiches gardent leur nom et sont en cache 7 jours (Cloudflare, navigateurs). */
-const posterVersion = '2026-12-10'
+const posterVersion = '2026-12-27'
 
 type SceneState = 'poster' | 'loading' | 'ready' | 'fallback'
 
@@ -178,7 +178,7 @@ export function Desk() {
           <source media={narrowQuery} srcSet={`/images/bureau-mobile.webp?v=${posterVersion}`} width={900} height={1000} />
           <img
             src={`/images/bureau.webp?v=${posterVersion}`}
-            alt="Mon bureau en 3D : une enveloppe Tima, un manga sur l’étagère, un clavier de piano, un téléphone, un carnet, deux écrans et un Raspberry Pi."
+            alt="Mon bureau en 3D : une enveloppe Tima, un manga et une figurine sur l’étagère, un clavier de piano, un téléphone, un carnet, deux écrans et un Raspberry Pi."
             width={1920}
             height={1477}
             fetchPriority="high"

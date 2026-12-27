@@ -546,6 +546,64 @@ function speakers(parent, x, top, z) {
   tweeter.rotation.x = Math.PI / 2;
 }
 
+// Dokkan Boss : une figurine de combattant, dessinée pour ce bureau (aucun personnage du jeu).
+function figurine(parent) {
+  const item = group(parent, .95, .054, .07, -.32);
+  const gi = '#3f7f86';
+  const trousers = '#35505f';
+  const skin = '#d9a883';
+  const hair = '#2a2b33';
+  const accent = '#c8583a';
+  const joint = (x, y, z, radius, surface) =>
+    place(item, new THREE.SphereGeometry(radius, 14, 10), surface, x, y, z);
+  cylinder(item, .235, .25, .05, '#2b3335', 0, .025);
+  cylinder(item, .215, .215, .012, '#5a6866', 0, .054);
+  for (const side of [-1, 1]) {
+    rod(item, [side * .055,.40,0], [side * .135,.25,.045], .062, trousers);
+    joint(side * .135, .25, .045, .063, trousers);
+    rod(item, [side * .135,.25,.045], [side * .15,.105,0], .056, trousers);
+    box(item, .085, .06, .15, accent, side * .155, .09, .03, .02);
+  }
+  joint(0, .40, 0, .095, trousers);
+  const torso = cylinder(item, .125, .085, .25, gi, 0, .54);
+  torso.scale.z = .72;
+  const belt = cylinder(item, .096, .096, .042, '#e6dcc4', 0, .432);
+  belt.scale.z = .82;
+  rod(item, [.03,.42,.08], [.06,.31,.115], .013, '#e6dcc4');
+  rod(item, [-.05,.655,.082], [.012,.55,.09], .012, '#e6dcc4');
+  rod(item, [.05,.655,.082], [-.012,.55,.09], .012, '#e6dcc4');
+  // Un poing levé, l’autre ramené à la hanche.
+  joint(.135, .635, 0, .058, gi);
+  rod(item, [.135,.635,0], [.225,.70,.05], .042, skin);
+  joint(.225, .70, .05, .043, skin);
+  rod(item, [.225,.70,.05], [.215,.88,.06], .038, skin);
+  rod(item, [.219,.80,.055], [.216,.86,.06], .045, accent);
+  joint(.214, .915, .062, .055, skin);
+  joint(-.135, .635, 0, .058, gi);
+  rod(item, [-.135,.635,0], [-.225,.53,-.01], .042, skin);
+  joint(-.225, .53, -.01, .043, skin);
+  rod(item, [-.225,.53,-.01], [-.145,.475,.11], .038, skin);
+  joint(-.135, .47, .125, .053, skin);
+  rod(item, [0,.65,0], [0,.72,0], .042, skin);
+  const head = joint(0, .785, .012, .096, skin);
+  head.scale.set(.92, 1.06, .95);
+  const cap = joint(0, .815, -.018, .1, hair);
+  cap.scale.set(1, .93, .95);
+  for (const [x, y, z, tilt, lean] of [
+    [-.085,.86,0,.95,0], [-.035,.905,0,.35,.1], [.03,.91,0,-.25,.1], [.08,.87,0,-.85,0],
+    [-.045,.87,-.07,.45,-.8], [.045,.87,-.07,-.45,-.8], [0,.83,-.1,0,-1.4],
+  ]) {
+    const lock = place(item, new THREE.ConeGeometry(.045, .13, 8), hair, x, y, z);
+    lock.rotation.set(lean, 0, tilt);
+  }
+  const band = place(item, new THREE.TorusGeometry(.094, .013, 8, 24), accent, 0, .815, .005);
+  band.rotation.x = Math.PI / 2 + .12;
+  for (const x of [-.034, .034]) box(item, .017, .026, .012, hair, x, .785, .1, .004);
+  rod(item, [-.03,.81,-.09], [-.15,.74,-.13], .012, accent);
+  rod(item, [-.02,.81,-.09], [-.13,.68,-.13], .012, accent);
+  return item;
+}
+
 function roomShelf(scene, z) {
   const shelf = group(scene, 2.40, 3.91, z + .26);
   box(shelf, 3.85, .105, .57, '#65483d', 0, 0, 0, .027);
@@ -574,7 +632,7 @@ function roomShelf(scene, z) {
     });
     paper(shelf, width * .9, height * .96, cover, x, height/2 + .056, .208, false);
   }
-  const vase = group(shelf, 1.15, .054, .05);
+  const vase = group(shelf, 1.56, .054, .05);
   cylinder(vase, .12, .155, .32, '#ad917b', 0, .16);
   cylinder(vase, .119, .105, .015, '#5b5048', 0, .323);
   for (const [x, y] of [[-.12,.62],[.06,.77],[.18,.54]]) {
@@ -601,7 +659,7 @@ function roomShelf(scene, z) {
   });
   const cast = new THREE.MeshBasicMaterial({ map: wash, transparent: true, depthWrite: false, toneMapped: false });
   place(shelf, new THREE.PlaneGeometry(3.43, 1.07), cast, .12, -.46, -.143, false).receiveShadow = false;
-  return { mangaVolume: manga(shelf), led, bounce, cast };
+  return { mangaVolume: manga(shelf), figurine: figurine(shelf), led, bounce, cast };
 }
 
 function createRoom(scene, floorY) {
@@ -823,6 +881,7 @@ export function createDesk(scene) {
   const items = {
     tima: { object: envelope(furniture, top + .02), anchor: [-2.82,top+.09,2.13] },
     manga: { object: shelfLight.mangaVolume, anchor: [1.43,3.83,-3.57] },
+    dokkan: { object: shelfLight.figurine, anchor: [3.35,3.83,-3.57] },
     piano: { object: piano(furniture, top + .02), anchor: [-1.56,top+.16,.58] },
     atelier: { object: pc.item, anchor: [1.76,top+2.17,-.91] },
     pi: { object: board, anchor: [2.44,top+.08,2.34] },

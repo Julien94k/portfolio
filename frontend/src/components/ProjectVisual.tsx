@@ -1,5 +1,6 @@
 import type { Project } from '../content/types'
 import { BrowserFrame, PhoneFrame } from './DeviceFrames'
+import { DokkanBossIllustration } from './illustrations/DokkanBossIllustration'
 import { JobRadarIllustration } from './illustrations/JobRadarIllustration'
 import { PortfolioIllustration } from './illustrations/PortfolioIllustration'
 import { TimaIllustration } from './illustrations/TimaIllustration'
@@ -7,6 +8,7 @@ import { TimaIllustration } from './illustrations/TimaIllustration'
 const illustrations = {
   tima: TimaIllustration,
   jobradar: JobRadarIllustration,
+  'dokkan-boss': DokkanBossIllustration,
   portfolio: PortfolioIllustration,
 }
 

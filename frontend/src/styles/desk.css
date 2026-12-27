@@ -489,6 +489,11 @@
     height: 5px;
   }
 
+  /* La figurine est au bord de l’écran : son étiquette passe au-dessus d’elle, décalée vers la gauche. */
+  .hotspot[data-object='dokkan'] {
+    translate: -78% calc(-50% - 148 * var(--affiche));
+  }
+
   /* Zoom sur un objet : le nom s’efface pour laisser toute la hauteur à l’objet. */
   .desk[data-object] .desk-identity {
     opacity: 0;

@@ -4,7 +4,7 @@
  * écrans de mes services, prises sur mon réseau (`public/images/bureau/`). Aucune capture de Tima.
  */
 
-export type DeskObjectKey = 'tima' | 'manga' | 'piano' | 'jobradar' | 'portfolio' | 'atelier' | 'pi'
+export type DeskObjectKey = 'tima' | 'manga' | 'piano' | 'jobradar' | 'dokkan' | 'portfolio' | 'atelier' | 'pi'
 
 export type DeskShot = {
   src: string
@@ -167,6 +167,29 @@ export const deskObjects: DeskObject[] = [
             alt: 'JobRadar affiche les offres classées par note. Le panneau de droite présente les points forts et les réserves pour l’offre sélectionnée, ainsi que le dossier de candidature.',
           },
         ],
+      },
+    ],
+  },
+  {
+    key: 'dokkan',
+    label: 'Dokkan Boss',
+    entries: [
+      {
+        key: 'dokkan-boss',
+        label: 'Dokkan Boss',
+        type: 'Application Android',
+        title: 'Dokkan Boss',
+        summary:
+          'Je joue à Dokkan Battle, un jeu où il faut prévoir les dégâts des boss. J’ai créé une application qui lit l’écran et fait le calcul à ma place.',
+        detail:
+          'Une bulle reste affichée par-dessus le jeu. Elle reconnaît le combat en cours et, quand j’ouvre la fiche d’un personnage, estime les dégâts qu’il va recevoir.',
+        points: [
+          'La lecture du texte se fait sur le téléphone. Aucune image de l’écran n’est envoyée ailleurs.',
+          'L’application suit la phase, le tour et la vie du boss pendant le combat.',
+          'Chaque nuit, mon Raspberry Pi cherche les nouveaux boss. L’application ne télécharge que les fichiers qui ont changé.',
+        ],
+        stack: ['Java', 'Android', 'ML Kit', 'JavaScript', 'Python'],
+        project: 'dokkan-boss',
       },
     ],
   },

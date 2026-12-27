@@ -15,7 +15,7 @@ d'Emil Kowalski (`emil-design-eng`, `animate`, `animation-performance`), install
 
 L’accueil s’ouvre sur mon bureau dessiné en three.js, choisi par Julien parmi les maquettes de décembre
 2026. Chaque objet porte une étiquette et ouvre une fiche : enveloppe (Tima), manga (ManGuessr,
-trad-manga), clavier (PianoLearn), téléphone (JobRadar), carnet (ce portfolio), écran (L’Atelier),
+trad-manga), figurine (Dokkan Boss, personnage inventé : rien du jeu), clavier (PianoLearn), téléphone (JobRadar), carnet (ce portfolio), écran (L’Atelier),
 Raspberry Pi (serveurs, dashboard, petits outils). Sous le bureau : présentation, parcours, hébergement,
 recommandation et contact ; les sections Projets et Petits outils ont été retirées, car elles doublaient les objets.
 
@@ -43,7 +43,7 @@ recommandation et contact ; les sections Projets et Petits outils ont été reti
   des miniatures quand il y en a plusieurs. Données privées floutées (noms d'entreprises dans JobRadar).
   Aucune capture de Tima. Pour les refaire : Playwright sur le réseau local, puis WebP qualité 80.
 - **Les applis dans leur appareil** : navigateur pour un site, téléphone pour une appli mobile. Les
-  projets sans capture montrable (Tima, JobRadar, ce portfolio) ont un schéma SVG.
+  projets sans capture montrable (Tima, JobRadar, Dokkan Boss, ce portfolio) ont un schéma SVG.
 - **Fond du haut de page** : trame de points sur trois halos flous (bleu d'accent, vert du voyant,
   violet), qui s'efface avant les projets (`body::before` dans `layout.css`). Sur l'accueil, le bureau la recouvre. Choisi par Julien parmi
   quatre maquettes (points seuls, halo seul, courbes de niveau, points sur halo).
