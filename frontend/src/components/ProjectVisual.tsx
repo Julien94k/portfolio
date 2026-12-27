@@ -1,6 +1,5 @@
 import type { Project } from '../content/types'
 import { BrowserFrame, PhoneFrame } from './DeviceFrames'
-import { DokkanBossIllustration } from './illustrations/DokkanBossIllustration'
 import { JobRadarIllustration } from './illustrations/JobRadarIllustration'
 import { PortfolioIllustration } from './illustrations/PortfolioIllustration'
 import { TimaIllustration } from './illustrations/TimaIllustration'
@@ -8,7 +7,6 @@ import { TimaIllustration } from './illustrations/TimaIllustration'
 const illustrations = {
   tima: TimaIllustration,
   jobradar: JobRadarIllustration,
-  'dokkan-boss': DokkanBossIllustration,
   portfolio: PortfolioIllustration,
 }
 
@@ -30,7 +28,7 @@ export function ProjectVisual({
   if (image) {
     const shot = { ...image, alt: decorative ? '' : image.alt }
     return (
-      <div className={`media media-${image.kind}${size}`}>
+      <div className={`media media-${image.kind}${size}${image.closeup ? ' media-closeup' : ''}`}>
         {image.kind === 'phone' ? (
           <PhoneFrame {...shot} />
         ) : (

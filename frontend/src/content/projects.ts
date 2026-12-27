@@ -280,7 +280,14 @@ export const projects: Project[] = [
     role: 'Conception et développement de l’application Android et de la mise à jour des données',
     stack: ['Java', 'Android', 'ML Kit', 'JavaScript', 'Python', 'SQLite'],
     links: [],
-    illustration: 'dokkan-boss',
+    image: {
+      src: '/images/bureau/dokkan-boss-combat.webp',
+      alt: 'Un combat de Dokkan Battle. En haut à gauche, la bulle de Dokkan Boss affiche la phase, la vie du boss et la puissance de ses attaques.',
+      width: 780,
+      height: 1734,
+      kind: 'phone',
+      closeup: true,
+    },
     sections: [
       {
         heading: 'Pourquoi je l’ai créée',
@@ -309,7 +316,7 @@ export const projects: Project[] = [
         blocks: [
           'Chaque nuit, un script Python lancé sur mon Raspberry Pi récupère les nouveaux boss et les personnages à partir de données publiées par la communauté des joueurs.',
           'L’application compare ensuite l’empreinte de chaque fichier et ne télécharge que ceux qui ont changé. Si un fichier arrive abîmé, elle garde les données précédentes.',
-          'Je l’utilise pour moi et je ne la distribue pas. Elle n’a aucun lien avec l’éditeur du jeu.',
+          'Je l’utilise pour moi et je ne la distribue pas. Elle n’a aucun lien avec l’éditeur du jeu, et les images du jeu appartiennent à leurs ayants droit.',
         ],
       },
     ],

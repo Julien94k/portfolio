@@ -46,9 +46,10 @@ export type Project = {
   stack: string[]
   links: Link[]
   /** « phone » : capture verticale d'appli mobile, affichée étroite. */
-  image?: { src: string; alt: string; width: number; height: number; kind: 'screen' | 'phone' }
+  /** « closeup » : téléphone agrandi, coupé en bas, quand l'important est en haut de l'écran. */
+  image?: { src: string; alt: string; width: number; height: number; kind: 'screen' | 'phone'; closeup?: boolean }
   /** Projet sans capture montrable : un schéma dessiné à la place. */
-  illustration?: 'tima' | 'jobradar' | 'dokkan-boss' | 'portfolio'
+  illustration?: 'tima' | 'jobradar' | 'portfolio'
   sections: CaseSection[]
   /** Recommandation affichée à la fin de l'étude de cas, là où elle a le plus de poids. */
   testimonial?: Testimonial
