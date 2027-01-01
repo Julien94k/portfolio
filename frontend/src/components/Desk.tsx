@@ -189,7 +189,7 @@ export function Desk() {
 
         <div className="desk-identity enter">
           <h1 id="hero-titre">{profile.name}</h1>
-          <p>Développeur full-stack Java et React</p>
+          <p>Développeur full-stack Java, React et IA</p>
         </div>
 
         <ul className="desk-hotspots" aria-label="Objets du bureau" hidden={selected !== null}>

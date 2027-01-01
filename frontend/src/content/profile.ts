@@ -2,14 +2,14 @@ import type { Education, Experience, Skill, Testimonial } from './types'
 
 export const profile = {
   name: 'Julien Lim',
-  role: 'Développeur full-stack Java, Spring Boot et React',
+  role: 'Développeur full-stack Java, React et IA',
   location: 'Île-de-France',
   /** Chaque paragraphe met en valeur un passage entre deux segments de texte. */
   intro: [
     [
       'Je suis Julien, ',
       'développeur full-stack spécialisé en Java, Spring Boot et React',
-      '. J’aime comprendre comment les choses fonctionnent et trouver des moyens d’automatiser les tâches qui me prennent du temps au quotidien.',
+      '. J’intègre aussi des modèles et des agents IA dans mes applications. J’aime comprendre comment les choses fonctionnent et trouver des moyens d’automatiser les tâches qui me prennent du temps au quotidien.',
     ],
     [
       'C’est souvent comme ça que naissent mes applications. Je les héberge et les maintiens chez moi sur ',
@@ -32,7 +32,7 @@ export const profile = {
       ' de l’entreprise. Pendant mon stage de fin d’études, j’ai développé une fonctionnalité qui préremplit les fiches de mission à partir des e-mails des clients et de leurs pièces jointes. Les recruteurs peuvent ainsi vérifier et compléter les informations sans tout ressaisir.',
     ],
   ],
-  availability: 'Je recherche un CDI de développeur full-stack en Île-de-France. Je suis disponible dès maintenant.',
+  availability: 'Je recherche un CDI de développeur full-stack ou de développeur IA en Île-de-France. Je suis disponible dès maintenant.',
   linkedin: 'https://www.linkedin.com/in/lim-julien',
   github: 'https://github.com/Julien94k',
   repository: 'https://github.com/Julien94k/portfolio',

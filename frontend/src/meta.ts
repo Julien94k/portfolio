@@ -19,9 +19,9 @@ export const notFoundMeta: PageMeta = {
 export function metaFor(path: string): PageMeta {
   if (path === '/') {
     return {
-      title: `${siteName}, développeur full-stack Java et React`,
+      title: `${siteName}, développeur full-stack Java, React et IA`,
       description:
-        'Développeur full-stack Java, Spring Boot et React, je recherche un CDI en Île-de-France. Découvrez mon travail sur Tima chez Takima et mes applications hébergées sur Raspberry Pi.',
+        'Développeur full-stack Java, React et IA, je recherche un CDI en Île-de-France. Découvrez mon travail sur Tima chez Takima et mes applications hébergées sur Raspberry Pi.',
     }
   }
   if (path === '/parcours') {
